@@ -119,7 +119,7 @@ export function PopoverContent({ className, children, ...p }: PopoverP.PopoverCo
     <PopoverP.Portal>
       <PopoverP.Content
         sideOffset={8}
-        className={cn("z-[70] rounded-[16px] border border-border bg-surface-raised p-3 shadow-3 outline-none animate-pop", className)}
+        className={cn("z-[70] rounded-[16px] border border-ink/[0.08] bg-surface-raised p-3 shadow-3 outline-none animate-pop", className)}
         {...p}
       >
         {children}
@@ -150,7 +150,7 @@ export function DialogContent({
 }) {
   return (
     <DialogP.Portal>
-      <DialogP.Overlay className="fixed inset-0 z-[60] bg-[var(--scrim)] backdrop-blur-[3px] data-[state=open]:animate-fadein" />
+      <DialogP.Overlay className="fixed inset-0 z-[60] bg-[var(--scrim)] data-[state=open]:animate-fadein" />
       <DialogP.Content
         className={cn(
           "fixed z-[61] flex flex-col bg-surface shadow-3 outline-none",
@@ -159,7 +159,7 @@ export function DialogContent({
           side === "bottom" && "inset-x-0 bottom-0 max-h-[92vh] rounded-t-[22px] border-t border-border pb-[env(safe-area-inset-bottom)] data-[state=open]:animate-[sheet-b_260ms_var(--ease-out)_both]",
           !side &&
             cn(
-              "left-1/2 top-1/2 max-h-[88vh] -translate-x-1/2 -translate-y-1/2 rounded-[20px] border border-border data-[state=open]:animate-fadein",
+              "left-1/2 top-1/2 max-h-[88vh] -translate-x-1/2 -translate-y-1/2 rounded-[20px] border border-ink/[0.08] data-[state=open]:animate-fadein",
               wide ? "w-[min(960px,94vw)]" : "w-[min(560px,94vw)]",
             ),
           className,
@@ -333,8 +333,8 @@ export function SliderField({
             aria-invalid={invalid || undefined}
             aria-describedby={invalid ? `${id}-err` : undefined}
             className={cn(
-              "num h-9 rounded-[9px] border bg-surface-raised px-2.5 text-right text-[14px] font-semibold text-ink shadow-1",
-              invalid ? "border-danger" : "border-border-strong/55",
+              "num h-8 rounded-[9px] border bg-surface-raised px-2.5 text-right text-[13.5px] font-semibold text-ink",
+              invalid ? "border-danger" : "border-ink/[0.12] hover:border-ink/25",
               unit ? "pr-9" : "",
               inputWidth,
             )}
@@ -374,12 +374,12 @@ export function SliderField({
         onValueCommit={([v]) => onCommit?.(v)}
         aria-label={typeof label === "string" ? label : undefined}
       >
-        <SliderP.Track className="relative h-2 grow overflow-hidden rounded-full bg-surface-sunken">
-          <SliderP.Range className="absolute h-full rounded-full bg-water-grad" />
+        <SliderP.Track className="relative h-1.5 grow overflow-hidden rounded-full bg-surface-sunken">
+          <SliderP.Range className="absolute h-full rounded-full bg-water" />
         </SliderP.Track>
         <SliderP.Thumb
           aria-label={typeof label === "string" ? label : "Value"}
-          className="block h-5 w-5 rounded-full border-[2.5px] border-water bg-surface-raised shadow-2 transition-transform duration-150 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+          className="block h-[18px] w-[18px] rounded-full border-2 border-water bg-surface-raised shadow-1 transition-transform duration-150 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
         />
       </SliderP.Root>
       {invalid ? (
@@ -412,7 +412,7 @@ export function Section({
   description?: ReactNode;
 }) {
   return (
-    <section id={id} className={cn("rounded-[16px] border border-border bg-surface shadow-1", className)} aria-labelledby={title && id ? `${id}-h` : undefined}>
+    <section id={id} className={cn("rounded-[16px] border border-ink/[0.08] bg-surface shadow-1", className)} aria-labelledby={title && id ? `${id}-h` : undefined}>
       {title ? (
         <header className="flex items-start justify-between gap-3 px-4 pb-2 pt-3.5">
           <div className="min-w-0">

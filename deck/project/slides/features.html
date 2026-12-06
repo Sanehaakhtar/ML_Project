@@ -1,0 +1,21 @@
+<section id="features" data-transition="fade">
+<p class="eb a" style="--i:0">08 What the model sees</p>
+<h2 class="disp a" style="--i:1"><span class="acc">146</span> facts about each season.</h2>
+<div class="a" style="--i:2;display:flex;width:1680px;height:96px;margin-top:64px;border-radius:6px;overflow:hidden">
+<div class="bar" style="width:23px;background:#16202C"></div>
+<div class="bar" style="width:58px;background:#B9AE97"></div>
+<div class="bar" style="width:81px;background:#2F6FA8"></div>
+<div class="bar" style="width:69px;background:#5E6670"></div>
+<div class="bar" style="width:1449px;background:#D9772B;display:flex;align-items:center;padding-left:36px;box-sizing:border-box"><p class="mono" style="color:#10161D">126 facts from 14 two-week periods</p></div>
+</div>
+<div class="row" style="gap:20px;margin-top:36px">
+<div class="card grow a" style="--i:3;border-top:8px solid #16202C;padding:22px 24px"><p class="h">Farming (2)</p><p class="t" style="font-size:24px">Water use and how wet the soil is at the start</p></div>
+<div class="card grow a" style="--i:4;border-top:8px solid #B9AE97;padding:22px 24px"><p class="h">Soil (5)</p><p class="t" style="font-size:24px">How much water the soil holds and drains</p></div>
+<div class="card grow a" style="--i:5;border-top:8px solid #2F6FA8;padding:22px 24px"><p class="h">Watering (7)</p><p class="t" style="font-size:24px">How much water, how often, and the longest wait</p></div>
+<div class="card grow a" style="--i:6;border-top:8px solid #5E6670;padding:22px 24px"><p class="h">Weather (6)</p><p class="t" style="font-size:24px">Rain, drying and hot days in the season</p></div>
+<div class="card grow a" style="--i:7;border-top:8px solid #D9772B;padding:22px 24px"><p class="h">Two weeks (126)</p><p class="t" style="font-size:24px">Water, rain and heat for every two weeks</p></div>
+</div>
+<p class="chip acc a" style="--i:8;margin-top:36px;align-self:flex-start">No answer leaks into the inputs</p>
+<div class="ft"><p class="mono">The model predicts crop yield in kg per hectare</p><div class="pn"></div></div>
+<aside>Each simulation becomes one row with a yield label. Twenty features describe the season as a whole: two for management, five for soil, seven for the irrigation schedule and six for weather. The other 126 come from fourteen two-week windows, because water at flowering matters far more than water at sowing. We never feed simulator outputs such as biomass back in as inputs, because that would leak the answer.</aside>
+</section>

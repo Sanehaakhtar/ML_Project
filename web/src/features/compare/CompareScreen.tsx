@@ -16,7 +16,7 @@ import { MapSlot } from "@/components/map/MapSlot";
 import { SecondaryMap } from "@/components/map/SecondaryMap";
 import { METRIC_DEFS } from "@/components/map/useFieldVisuals";
 import { niceDomain } from "@/components/map/palette";
-import { Chip, MetricValueView, Provenance, SolverBadge, Skeleton, SOLVER_COPY, StatePanel } from "@/components/status";
+import { Chip, MetricValueView, Provenance, SolverBadge, Skeleton, SOLVER_COPY, StatePanel, EmptyState } from "@/components/status";
 import { Segmented, Eyebrow } from "@/components/ui/primitives";
 import { Button } from "@/components/ui/Button";
 import { Card, CardBody, CardHeader } from "@/components/ui/Card";
@@ -96,11 +96,9 @@ export function CompareScreen() {
         <CompareTabs />
         <div className="mx-auto w-full max-w-[1400px] p-4 md:p-8">
           <PageHeader />
-          <div className="mt-8 max-w-[620px]">
-            <StatePanel state="empty" art="compare" title="Nothing to compare yet" action={{ label: "Find the best plan first", onClick: () => sel.go("workspace") }}>
-              Compare puts today's routine, smarter timing and the recommended plan side by side, solved under the same weather, water and costs. Run a plan on the Plan step, or open a shared link.
-            </StatePanel>
-          </div>
+          <EmptyState art="compare" title="Nothing to compare yet" action={{ label: "Find the best plan first", onClick: () => sel.go("workspace") }}>
+            Compare puts today's routine, smarter timing and the recommended plan side by side, solved under the same weather, water and costs. Run a plan on the Plan step, or open a shared link.
+          </EmptyState>
         </div>
       </div>
     );
@@ -196,7 +194,7 @@ function PlanCards({ byKind, loading, error }: { byKind: Map<PlanKind, RunResult
             <article
               className={cn(
                 "relative flex h-full flex-col gap-4 rounded-[20px] border bg-surface p-5 shadow-1 transition-[box-shadow,border-color] duration-200 animate-rise",
-                recommended ? "border-water/45 shadow-glow" : "border-border",
+                recommended ? "border-wheat/55 shadow-2" : "border-ink/[0.08]",
                 active && !recommended && "border-border-strong",
               )}
               style={{ animationDelay: `${i * 70}ms` }}
@@ -366,7 +364,7 @@ function PairedMaps({
         <MapTag run={rightRun} side="right" />
       </div>
       <div className="pointer-events-none absolute inset-y-0 z-[16] w-0.5 bg-surface shadow-2" style={{ left: `${split}%` }} aria-hidden />
-      <label className="absolute bottom-3 left-1/2 z-[17] flex w-[min(360px,80%)] -translate-x-1/2 items-center gap-2 rounded-full border border-border bg-surface/95 px-3 py-1.5 text-[12px] shadow-2 backdrop-blur">
+      <label className="absolute bottom-3 left-1/2 z-[17] flex w-[min(360px,80%)] -translate-x-1/2 items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5 text-[12px] shadow-2">
         <span className="font-medium text-ink">{leftRun ? planName(leftRun.plan_kind) : ""}</span>
         <input type="range" min={5} max={95} value={split} onChange={(e) => setSplit(Number(e.target.value))} className="flex-1 accent-[var(--water)]" aria-label="Swipe position" />
         <span className="font-medium text-ink">{rightRun ? planName(rightRun.plan_kind) : ""}</span>

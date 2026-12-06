@@ -4,6 +4,7 @@
  * (run metrics + the comparison service's deltas). States: none, solving, loading, error,
  * no plan (infeasible / unknown / invalid), inputs changed, saved result, current.
  */
+import { BREAKPOINTS, useMediaQuery } from "@/app/environment";
 import { useMemo, useState } from "react";
 import { ArrowRight, ChevronDown, History, PlayCircle, RotateCcw, Sparkles, TriangleAlert } from "lucide-react";
 import { useSelection } from "@/app/selection";
@@ -12,7 +13,7 @@ import { useComparison } from "@/lib/api/queries";
 import type { ActionCategory, PlanKind, RunResult } from "@/lib/api/types";
 import { formatDateTime, formatPKRCompact, shortId, titleCase } from "@/lib/formatting";
 import { planName } from "@/lib/glossary";
-import { Chip, Progress, Provenance, Skeleton, SOLVER_COPY, StatePanel } from "@/components/status";
+import { Chip, Provenance, Skeleton, SOLVER_COPY, StatePanel } from "@/components/status";
 import { Button } from "@/components/ui/Button";
 import { MetricTile } from "@/components/ui/MetricTile";
 import { Explain, Term } from "@/components/ui/Term";
@@ -21,6 +22,7 @@ import { useLadderRuns } from "@/features/compare/useLadder";
 import { cn } from "@/lib/cn";
 import { comparisonDeltas, deltaFor, headlineMetrics } from "./ResultStrip";
 import { useRunContext } from "./useRunContext";
+import { SolveProgress } from "./SolveProgress";
 import { useScenario } from "./useScenario";
 import { CATEGORY_META } from "./categories";
 
@@ -37,7 +39,7 @@ export function ResultPanel({ className }: { className?: string }) {
   const rows = useMemo(() => headlineMetrics(r), [r]);
   const row = (k: string) => rows.find((x) => x.key === k)!;
 
-  if (s.phase === "running" && (!sel.runId || !r || r.scenario_revision_id !== s.active?.revisionId)) return <Solving className={className} />;
+  if (s.phase === "running" && (!sel.runId || !r || r.scenario_revision_id !== s.active?.revisionId)) return <SolveProgress className={className} />;
   if (!sel.runId) return <NoPlanYet className={className} />;
   if (ctx.run.isLoading) return <div className={cn("flex flex-col gap-3 p-5", className)} aria-busy data-testid="result-panel" data-state="busy"><Skeleton className="h-6 w-40" /><Skeleton className="h-16 w-56" /><Skeleton className="h-28" /><Skeleton className="h-28" /></div>;
   if (ctx.run.error || !r)
@@ -77,7 +79,7 @@ export function ResultPanel({ className }: { className?: string }) {
       ) : (
         <>
           <MetricTile size="hero" label={crop ? `${titleCase(crop)} harvested` : "Crop harvested"} term="production" metric={row("production").metric} delta={delta("production", true)} testId="hero-production" />
-          <div className="grid grid-cols-2 gap-x-4 gap-y-5 rounded-[16px] border border-border bg-surface-muted/50 p-4" data-testid="result-strip">
+          <div className="grid grid-cols-2 gap-x-4 gap-y-5 rounded-[20px] border border-border bg-surface-muted/50 p-4" data-testid="result-strip">
             <MetricTile size="sm" label="Money for new works" term="capex" metric={row("capex").metric} hint={ctx.request ? `budget ${formatPKRCompact(ctx.request.capital_budget_pkr)}` : undefined} />
             <MetricTile size="sm" label="Running cost" term="opex" metric={row("opex").metric} hint={ctx.request ? `budget ${formatPKRCompact(ctx.request.operating_budget_pkr)}` : undefined} />
             <MetricTile size="sm" label="Tail-end fair share" term="tailService" metric={row("tail").metric} delta={delta("tail")} />
@@ -273,13 +275,14 @@ function PlanActions({ run, byId, loading }: { run: RunResult; byId: ReturnType<
 
 function NoPlanYet({ className }: { className?: string }) {
   const s = useScenario();
+  const tablet = useMediaQuery(BREAKPOINTS.tablet);
   return (
     <div className={cn("flex flex-col gap-4 p-5", className)} data-testid="result-panel" data-state="empty">
       <SpotArt kind="plan" className="h-16 w-16" />
       <div>
         <h3 className="display text-[22px] leading-tight text-ink">No plan yet</h3>
         <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-secondary">
-          Pick the season, how short water is and how much money there is, then <strong className="font-semibold text-ink">Find the best plan</strong>. AabFlow solves three plans under identical conditions:
+          Pick the season, how short water is and how much money there is, then <strong className="font-semibold text-ink">Find the best plan</strong>. FairFlow solves three plans under identical conditions:
         </p>
       </div>
       <ol className="flex flex-col gap-2 text-[13px]">
@@ -297,33 +300,14 @@ function NoPlanYet({ className }: { className?: string }) {
           </li>
         ))}
       </ol>
-      <Button variant="hero" size="lg" icon={<Sparkles size={16} />} onClick={() => void s.run()} busy={s.busy} disabled={!s.draft || !s.draft.weather_scenario_ids.length} data-testid="result-run">
-        Find the best plan
-      </Button>
+      {tablet ? (
+        <Button variant="hero" size="lg" icon={<Sparkles size={16} />} onClick={() => void s.run()} busy={s.busy} disabled={!s.draft || !s.draft.weather_scenario_ids.length} data-testid="result-run">
+          Find the best plan
+        </Button>
+      ) : (
+        <p className="text-[12.5px] text-ink-tertiary">Use the Find the best plan button under Plan settings.</p>
+      )}
     </div>
   );
 }
 
-function Solving({ className }: { className?: string }) {
-  const s = useScenario();
-  return (
-    <div className={cn("flex flex-col gap-4 p-5", className)} data-testid="result-panel" data-state="busy" role="status" aria-live="polite">
-      <SpotArt kind="busy" className="h-16 w-16" />
-      <div>
-        <h3 className="display text-[22px] leading-tight text-ink">Finding the best plan…</h3>
-        <p className="mt-1.5 text-[13.5px] leading-relaxed text-ink-secondary">Each plan is solved and then every litre is re-traced day by day before it is shown. This usually takes a few seconds.</p>
-      </div>
-      <ul className="flex flex-col gap-3">
-        {s.activeJobs.map((j) => (
-          <li key={j.jobId}>
-            <div className="mb-1 flex items-center justify-between text-[12.5px]">
-              <span className="font-medium text-ink">{j.planKind ? planName(j.planKind) : j.label}</span>
-              <span className="text-ink-tertiary">{j.stage ?? j.state}</span>
-            </div>
-            <Progress value={j.progress} label={`${j.label} progress`} />
-          </li>
-        ))}
-      </ul>
-    </div>
-  );
-}

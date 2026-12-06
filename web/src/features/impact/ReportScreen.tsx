@@ -14,7 +14,7 @@ import type { PlanKind, RunResult } from "@/lib/api/types";
 import { formatDate, formatDateTime, formatMass, formatNumber, formatPKR, formatPercent, shortId, titleCase } from "@/lib/formatting";
 import { cn } from "@/lib/cn";
 import { useFieldLabel } from "./viewKit";
-import { Chip, MetricValueView, SolverBadge, Skeleton, StatePanel, JobBadge, ReviewFlagChips } from "@/components/status";
+import { Chip, MetricValueView, SolverBadge, Skeleton, EmptyState, StatePanel, JobBadge, ReviewFlagChips } from "@/components/status";
 import { Button, buttonClass } from "@/components/ui/Button";
 import { Eyebrow, Segmented } from "@/components/ui/primitives";
 import { useScenario, PLAN_LABEL } from "@/features/workspace/useScenario";
@@ -29,7 +29,7 @@ import { toast } from "@/components/ui/Toast";
 type Decision = "proposed" | "reviewed" | "accepted" | "rejected";
 /** Local user's decision per action and run — not an authorization or work order (PRD §8.1). */
 const useDecisions = create<{ d: Record<string, Decision>; set: (k: string, v: Decision) => void }>()(
-  persist((set) => ({ d: {}, set: (k, v) => set((s) => ({ d: { ...s.d, [k]: v } })) }), { name: "aabflow-decisions" }),
+  persist((set) => ({ d: {}, set: (k, v) => set((s) => ({ d: { ...s.d, [k]: v } })) }), { name: "fairflow-decisions" }),
 );
 
 export function ReportScreen() {
@@ -51,9 +51,9 @@ export function ReportScreen() {
   const job = jobs.find((j) => j.operation === "report" && j.resultRef === reportId) ?? jobs.find((j) => j.operation === "report" && !j.dismissed && j.pilotKey === sel.pilotKey);
 
   useEffect(() => {
-    document.title = run.data ? `AabFlow action plan · ${sel.pilotId} · ${shortId(run.data.run_id)}` : "AabFlow";
+    document.title = run.data ? `FairFlow action plan · ${sel.pilotId} · ${shortId(run.data.run_id)}` : "FairFlow";
     return () => {
-      document.title = "AabFlow";
+      document.title = "FairFlow";
     };
   }, [run.data, sel.pilotId]);
 
@@ -91,11 +91,9 @@ export function ReportScreen() {
       <ImpactNav />
       <div className="min-h-0 flex-1 overflow-y-auto bg-canvas print:overflow-visible print:bg-white">
         {!sel.runId ? (
-          <div className="mx-auto max-w-[560px] p-6 pt-10">
-            <StatePanel state="empty" art="plan" title="No plan to report yet" action={{ label: "Find the best plan first", onClick: () => sel.go("workspace") }}>
-              The action plan for the committee is generated from a completed, validated plan: what to do, when, what it costs and who it affects.
-            </StatePanel>
-          </div>
+          <EmptyState art="plan" title="No plan to report yet" action={{ label: "Find the best plan first", onClick: () => sel.go("workspace") }}>
+            The action plan for the committee is generated from a completed, validated plan: what to do, when, what it costs and who it affects.
+          </EmptyState>
         ) : run.isLoading ? (
           <div className="mx-auto max-w-[920px] space-y-3 p-6">
             <Skeleton className="h-24" />
@@ -283,7 +281,7 @@ function DataDownloads({ runId, run }: { runId: string; run: RunResult }) {
     if (!ready) return;
     const head = ["field_id", "date", "gross_depth_mm", "policy_family"];
     const lines = [head.join(","), ...ready.schedules.map((r) => [r.field_id, r.date, r.gross_depth_mm, r.policy_family].map(csvCell).join(","))];
-    saveBlob(`aabflow_schedule_${runId}.csv`, lines.join("\n") + "\n", "text/csv;charset=utf-8");
+    saveBlob(`fairflow_schedule_${runId}.csv`, lines.join("\n") + "\n", "text/csv;charset=utf-8");
   };
   const downloadJson = () => {
     const o = run as unknown as Record<string, unknown>;
@@ -291,7 +289,7 @@ function DataDownloads({ runId, run }: { runId: string; run: RunResult }) {
     const meta: Record<string, unknown> = {};
     for (const k of keys) if (k in o) meta[k] = o[k];
     if (ready) meta.action_plan = { plan_kind: ready.plan_kind, action_count: ready.actions.length, schedule_events: ready.schedules.length, status_note: ready.status_note, actions: ready.actions };
-    saveBlob(`aabflow_run_${runId}.json`, JSON.stringify(meta, null, 2), "application/json");
+    saveBlob(`fairflow_run_${runId}.json`, JSON.stringify(meta, null, 2), "application/json");
   };
   return (
     <>

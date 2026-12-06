@@ -39,13 +39,13 @@ export function AskBox({ fallbackHref, className }: { fallbackHref?: string | nu
       <form onSubmit={submit} className="flex items-center gap-2 rounded-[20px] border border-border-strong/40 bg-surface-raised p-2 pl-4 shadow-2 focus-within:border-water focus-within:shadow-glow">
         <MessagesSquare size={20} className="shrink-0 text-water" aria-hidden />
         <label htmlFor="landing-ask" className="sr-only">
-          Ask AabFlow anything
+          Ask FairFlow anything
         </label>
         <input
           id="landing-ask"
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Ask AabFlow anything…"
+          placeholder="Ask FairFlow anything…"
           dir="auto"
           className="min-w-0 flex-1 bg-transparent py-2.5 text-[16px] text-ink outline-none placeholder:text-ink-tertiary"
           data-testid="ask-input"

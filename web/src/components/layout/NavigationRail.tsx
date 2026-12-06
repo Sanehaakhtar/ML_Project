@@ -1,9 +1,10 @@
 /**
  * Primary navigation: the five journey steps (app/journey.tsx). Desktop shows them as a
- * numbered path in the top bar; mobile uses a bottom bar. Labels are plain; the PRD names
- * stay in tooltips and the command menu.
+ * segmented control in the top bar with a sliding indicator; mobile uses a bottom bar.
+ * Labels are plain; the PRD names stay in tooltips and the command menu.
  */
 import { NavLink } from "react-router";
+import { motion } from "motion/react";
 import { useSelection, type Screen } from "@/app/selection";
 import { JOURNEY } from "@/app/journey";
 import { cn } from "@/lib/cn";
@@ -21,37 +22,33 @@ export interface NavItem {
 
 export const NAV: NavItem[] = JOURNEY.map((j) => ({ screen: j.screen, also: j.also, label: j.label, icon: j.icon, shortcut: j.shortcut }));
 
-export function JourneyNav({ compact, className }: { compact?: boolean; className?: string }) {
+const SLIDE = { type: "spring", stiffness: 520, damping: 40 } as const;
+
+/** The five steps as one segmented control: the white thumb slides to the current step. */
+export function JourneyNav({ className }: { className?: string }) {
   const sel = useSelection();
-  const cur = JOURNEY.findIndex((j) => j.screen === sel.screen || j.also?.includes(sel.screen));
   return (
     <nav aria-label="Primary" className={cn("no-print", className)} data-tour="journey-nav">
-      <ol className="flex items-center gap-0.5 rounded-[14px] border border-border/80 bg-surface-muted/70 p-1">
-        {JOURNEY.map((j, i) => {
-          const active = i === cur;
+      <ol className="flex items-center gap-0.5 rounded-full bg-surface-muted p-[3px] ring-1 ring-inset ring-ink/[0.06]">
+        {JOURNEY.map((j) => {
+          const active = sel.screen === j.screen || !!j.also?.includes(sel.screen);
           return (
-            <li key={j.screen} className="flex items-center">
+            <li key={j.screen} className="flex">
               <Tooltip content={`${j.question} · ${j.precise} · ${j.shortcut}`} side="bottom">
                 <NavLink
                   to={sel.hrefFor(j.screen)}
                   aria-current={active ? "page" : undefined}
                   className={cn(
-                    "group relative flex h-9 items-center gap-2 rounded-[10px] text-[13.5px] font-medium text-ink-secondary transition-[background-color,color,box-shadow] duration-150 hover:bg-surface hover:text-ink",
-                    compact ? "px-2.5" : "px-3",
-                    active && "bg-surface text-ink shadow-2 hover:bg-surface",
+                    "relative flex h-8 items-center gap-1.5 rounded-full px-2.5 xl:px-3 text-[12.5px] font-semibold tracking-[-0.005em] transition-colors duration-200",
+                    active ? "text-ink" : "text-ink-secondary hover:text-ink",
                   )}
                   data-testid={`nav-${j.screen}`}
                 >
-                  <span
-                    className={cn(
-                      "num grid h-5 w-5 shrink-0 place-items-center rounded-full text-[11px] font-bold transition-colors",
-                      active ? "bg-water text-on-water" : i < cur ? "bg-water-soft text-water-deep" : "bg-surface-sunken text-ink-tertiary",
-                    )}
-                    aria-hidden
-                  >
+                  {active ? <motion.span layoutId="journey-thumb" transition={SLIDE} className="absolute inset-0 rounded-full bg-surface shadow-[0_1px_3px_rgb(60_48_20/0.14)] ring-1 ring-ink/[0.05]" aria-hidden /> : null}
+                  <span className={cn("num relative grid h-[17px] w-[17px] place-items-center rounded-full text-[10.5px] font-semibold transition-colors duration-200", active ? "bg-water text-on-water" : "bg-ink/[0.07] text-ink-secondary")} aria-hidden>
                     {j.step}
                   </span>
-                  <span className={cn(active && "font-semibold")}>{j.label}</span>
+                  <span className={cn("relative", !active && "hidden xl:inline")}>{j.label}</span>
                 </NavLink>
               </Tooltip>
             </li>
@@ -66,7 +63,7 @@ export function JourneyNav({ compact, className }: { compact?: boolean; classNam
 export function BottomNav() {
   const sel = useSelection();
   return (
-    <nav aria-label="Primary" className="no-print grid h-16 shrink-0 grid-cols-5 border-t border-border bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+    <nav aria-label="Primary" className="no-print grid h-16 shrink-0 grid-cols-5 border-t border-border bg-surface pb-[env(safe-area-inset-bottom)]">
       {JOURNEY.map((j) => {
         const active = sel.screen === j.screen || j.also?.includes(sel.screen);
         return (
@@ -76,7 +73,7 @@ export function BottomNav() {
             aria-current={active ? "page" : undefined}
             className={cn("relative flex flex-col items-center justify-center gap-1 text-ink-secondary transition-colors", active && "text-water-deep")}
           >
-            {active ? <span className="absolute top-0 h-[3px] w-8 rounded-b-full bg-water" aria-hidden /> : null}
+            {active ? <motion.span layoutId="bottom-nav-bar" transition={SLIDE} className="absolute top-0 h-[3px] w-8 rounded-b-full bg-water" aria-hidden /> : null}
             {j.icon}
             <span className={cn("text-[11.5px] leading-none", active ? "font-semibold" : "font-medium")}>{j.label}</span>
           </NavLink>

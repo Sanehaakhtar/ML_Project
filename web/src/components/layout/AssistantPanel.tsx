@@ -1,14 +1,15 @@
 /**
- * Assistant slot (docs/UI_SYSTEM.md › Assistant slot). The "Ask AabFlow" button in the top
- * bar opens this region. On wide screens it docks on the right (420 px) in place of the
- * inspector and never covers the plan settings or the run button (PRD §9.3); on smaller
- * screens it is a full-height sheet. It renders the copilot feature's `CopilotPanel`,
+ * Assistant slot (docs/UI_SYSTEM.md › Assistant slot). The "Ask FairFlow" button in the top
+ * bar opens this region. On wide screens it is a slide-over on the right (420 px, resizable)
+ * that floats above the map and leaves every panel at full size; it is closed by default.
+ * On smaller screens it is a full-height sheet. It renders the copilot feature's `CopilotPanel`,
  * which reads its context (pilot, run, field, date, screen) from the URL selection.
  */
 import { useEffect } from "react";
 import { Maximize2, Minimize2, Sparkles, X } from "lucide-react";
 import { useUI } from "@/app/store";
 import { CopilotPanel } from "@/features/copilot/CopilotPanel";
+import { AssistantDot, useAssistantState } from "@/features/copilot/CopilotLauncher";
 import { IconButton } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 
@@ -27,6 +28,7 @@ export function AssistantHeader({ onClose }: { onClose?: () => void }) {
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
   }, [full, set]);
+  const assistant = useAssistantState();
   return (
     <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border px-4">
       <div className="flex min-w-0 items-center gap-2.5">
@@ -34,8 +36,14 @@ export function AssistantHeader({ onClose }: { onClose?: () => void }) {
           <Sparkles size={16} />
         </span>
         <div className="min-w-0">
-          <h2 className="text-[14px] font-semibold leading-tight text-ink">Ask AabFlow</h2>
-          <p className="truncate text-[11.5px] leading-tight text-ink-tertiary">Answers cite the saved runs they come from</p>
+          <h2 className="flex items-center gap-2 text-[14px] font-semibold leading-tight text-ink">
+            Ask FairFlow
+            <span className="flex items-center gap-1.5 text-[12px] font-normal text-ink-tertiary" title={assistant.label}>
+              <AssistantDot tone={assistant.tone} />
+              {assistant.tone === "online" ? "Online" : assistant.tone === "offline" ? "Offline" : "Checking"}
+            </span>
+          </h2>
+          <p className="truncate text-[12px] leading-tight text-ink-tertiary">Answers cite the saved runs they come from</p>
         </div>
       </div>
       <div className="flex shrink-0 items-center gap-1">
@@ -60,7 +68,7 @@ export function AssistantHeader({ onClose }: { onClose?: () => void }) {
 
 export function AssistantPanel({ className, onClose, header = true }: { className?: string; onClose?: () => void; header?: boolean }) {
   return (
-    <aside aria-label="Ask AabFlow" className={cn("flex h-full min-h-0 flex-col border-l border-border bg-surface", className)} data-testid="assistant-slot">
+    <aside aria-label="Ask FairFlow" className={cn("flex h-full min-h-0 flex-col border-l border-border bg-surface", className)} data-testid="assistant-slot">
       {header ? <AssistantHeader onClose={onClose} /> : null}
       <div className="min-h-0 flex-1">
         <CopilotPanel />

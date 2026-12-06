@@ -16,10 +16,10 @@ export function Card({
   return (
     <Tag
       className={cn(
-        "rounded-[18px] border",
+        "rounded-[20px] border",
         tone === "default" && "border-border bg-surface shadow-1",
         tone === "quiet" && "border-border/70 bg-surface-muted/60",
-        tone === "hero" && "border-water/25 bg-surface shadow-2 bg-dawn",
+        tone === "hero" && "border-water/30 bg-surface shadow-2",
         tone === "accent" && "border-wheat/35 bg-wheat-soft/45",
         className,
       )}

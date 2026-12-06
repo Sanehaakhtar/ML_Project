@@ -419,7 +419,7 @@ function CardChrome({
     <section aria-labelledby={id} className="flex min-h-0 flex-1 flex-col gap-3">
       {progress !== null ? (
         <div className="-mx-5 -mt-5 mb-1 h-1 overflow-hidden rounded-t-[22px] bg-surface-sunken" aria-hidden>
-          <div className="h-full bg-water-grad" style={{ width: `${Math.min(100, progress * 100)}%` }} />
+          <div className="h-full bg-water" style={{ width: `${Math.min(100, progress * 100)}%` }} />
         </div>
       ) : null}
       <div className="flex items-start justify-between gap-3">
@@ -493,7 +493,7 @@ function FinishActions({ ctx }: { ctx: TourCtx }) {
         }}
         data-testid="tour-finish-plan"
       >
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-water-grad text-on-water" aria-hidden>
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-[10px] bg-water text-on-water" aria-hidden>
           <Sparkles size={16} />
         </span>
         <span>
@@ -524,7 +524,7 @@ function FinishActions({ ctx }: { ctx: TourCtx }) {
           <MessageCircle size={16} />
         </span>
         <span>
-          <span className="block text-[14px] font-semibold text-ink">Ask AabFlow a question</span>
+          <span className="block text-[14px] font-semibold text-ink">Ask FairFlow a question</span>
           <span className="block text-[12.5px] text-ink-secondary">“Why is this tail field worse off?” “What if we build the pond anyway?”</span>
         </span>
       </button>

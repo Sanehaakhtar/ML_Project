@@ -1,5 +1,5 @@
 /**
- * "Ask AabFlow" (F19). Fills the assistant slot (docs/UI_SYSTEM.md §7). Each question is sent
+ * "Ask FairFlow" (F19). Fills the assistant slot (docs/UI_SYSTEM.md §7). Each question is sent
  * with what the visitor is looking at (pilot, scenario, run, field, date, screen); the server
  * pins that context, streams plain-language progress and returns a validated answer built
  * from tool results. Without a configured key the panel says so honestly and keeps the
@@ -35,7 +35,7 @@ const LANGS: { value: CopilotLanguage; label: string; title: string }[] = [
 
 function readLang(): CopilotLanguage {
   try {
-    const v = localStorage.getItem("aabflow-copilot-lang");
+    const v = localStorage.getItem("fairflow-copilot-lang");
     return v === "ur" || v === "roman_ur" ? v : "en";
   } catch {
     return "en";
@@ -143,7 +143,7 @@ export function CopilotPanel() {
   const setLanguage = (l: CopilotLanguage) => {
     setLang(l);
     try {
-      localStorage.setItem("aabflow-copilot-lang", l);
+      localStorage.setItem("fairflow-copilot-lang", l);
     } catch {
       /* not persisted */
     }
@@ -306,7 +306,7 @@ export function CopilotPanel() {
 function Welcome({ suggestions, onAsk, note }: { suggestions: ReturnType<typeof suggestQuestions>; onAsk: (q: string) => void; note: string | null }) {
   return (
     <div className="flex flex-col gap-4 animate-rise" data-testid="copilot-welcome">
-      <div className="rounded-[18px] bg-dawn p-4">
+      <div className="rounded-[20px] bg-surface-muted p-4">
         <p className="display text-[20px] leading-tight text-ink">Ask anything about this watercourse.</p>
         <p className="mt-1.5 text-[13px] leading-relaxed text-ink-secondary">
           I read the same plans, maps and water books you see, run what-ifs when you ask, and answer with charts. Every number comes from the app's own results.

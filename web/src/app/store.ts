@@ -74,7 +74,7 @@ interface UIState {
   inspectorOpen: boolean;
   inspectorTab: InspectorTab;
   commandOpen: boolean;
-  /** "Ask AabFlow" assistant slot (docs/UI_SYSTEM.md › Assistant slot). */
+  /** "Ask FairFlow" assistant slot (docs/UI_SYSTEM.md › Assistant slot). */
   assistantOpen: boolean;
   /** Docked side-panel widths in px (drag handles; UI preference only). */
   panelWidths: { scenario: number; inspector: number; assistant: number };
@@ -126,7 +126,7 @@ export const useUI = create<UIState>()(
       showTerrain: true,
       areaUnit: "ha",
       scenarioOpen: true,
-      inspectorOpen: true,
+      inspectorOpen: false,
       inspectorTab: "result",
       commandOpen: false,
       assistantOpen: false,
@@ -173,7 +173,7 @@ export const useUI = create<UIState>()(
       dismissJob: (jobId) => set((s) => ({ jobs: s.jobs.map((j) => (j.jobId === jobId ? { ...j, dismissed: true } : j)) })),
     }),
     {
-      name: "aabflow-ui",
+      name: "fairflow-ui",
       version: 1,
       partialize: (s) => ({
         theme: s.theme,

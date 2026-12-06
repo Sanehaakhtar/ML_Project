@@ -9,7 +9,7 @@ import { usePilotData } from "@/app/pilotData";
 import { useInterventions, useRun } from "@/lib/api/queries";
 import { MapSlot } from "@/components/map/MapSlot";
 import { useShell } from "@/components/layout/AppShell";
-import { Chip, Skeleton, StatePanel } from "@/components/status";
+import { Chip, EmptyState, Skeleton, StatePanel } from "@/components/status";
 import { NextStep, PageHeader } from "@/components/ui/PageHeader";
 import { GLOSSARY, planName, type TermId } from "@/lib/glossary";
 import { shortId } from "@/lib/formatting";
@@ -62,12 +62,10 @@ export function ExploreScreen() {
             ) : needsBase && base.run.error && !base.revisionId ? (
               <StatePanel state="error" error={base.run.error} title="The linked run could not be loaded" />
             ) : needsBase && !base.revisionId ? (
-              <div className="max-w-[620px] pt-2">
-                <StatePanel state="empty" art="chart" title="First find a plan to test" action={{ label: "Go to Plan", onClick: () => sel.go("workspace") }}>
-                  These what-if tests start from a solved plan and its settings. Run a plan on the Plan step, or open a link that carries a run
-                  <span className="whitespace-nowrap font-mono"> (?run=…)</span>.
-                </StatePanel>
-              </div>
+              <EmptyState art="chart" title="First find a plan to test" action={{ label: "Go to Plan", onClick: () => sel.go("workspace") }}>
+                These what-if tests start from a solved plan and its settings. Run a plan on the Plan step, or open a link that carries a run
+                <span className="whitespace-nowrap font-mono"> (?run=…)</span>.
+              </EmptyState>
             ) : (
               <div className="animate-rise" key={tab}>
                 {tab === "frontier" ? <Frontier base={base} onHighlight={setHighlightRun} /> : null}

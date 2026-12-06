@@ -1,19 +1,21 @@
 /**
  * Pilot screens' shell (PRD §9.3, docs/UI_SYSTEM.md › Shell):
- *   top bar (brand · pilot · journey · tour · Ask AabFlow · next action)
- *   [plan settings 312px] [screen] [inspector 372px | assistant 420px]
- * The plan settings dock only on Plan; the inspector docks on Plan and opens elsewhere when
- * a field is selected. On tablets and phones both become sheets.
+ *   top bar (brand · pilot · journey · tour · Ask FairFlow · next action)
+ *   [plan settings 312px] [screen] [inspector 372px]
+ * The plan settings dock only on Plan; the inspector docks on Plan once there is a result
+ * (or a field is selected) and opens elsewhere when a field is selected. The assistant is a
+ * slide-over above all of it. On tablets and phones the panels become sheets.
  */
 import { cn } from "@/lib/cn";
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import { PanelLeftOpen, PanelRightOpen, SlidersHorizontal } from "lucide-react";
 import { useUI } from "@/app/store";
 import { BREAKPOINTS, useMediaQuery } from "@/app/environment";
 import { useSelection } from "@/app/selection";
 import { journeyFor } from "@/app/journey";
 import { Dialog, DialogContent } from "@/components/ui/primitives";
-import { Button, IconButton } from "@/components/ui/Button";
+import { Button } from "@/components/ui/Button";
 import { MapBinder } from "@/components/map/MapBinder";
 import { TopBar } from "./ContextBar";
 import { BottomNav, NAV } from "./NavigationRail";
@@ -24,6 +26,7 @@ import { getEngine } from "@/components/map/runtime";
 import { JobTray, JobWatchers } from "./JobTray";
 import { CommandMenu } from "./CommandMenu";
 import { PresentationCues } from "./PresentationCues";
+import { PageTransition } from "./PageTransition";
 import { ScenarioPanel } from "@/features/workspace/ScenarioPanel";
 import { useScenario } from "@/features/workspace/useScenario";
 
@@ -46,6 +49,7 @@ export function AppShell({ children }: { children: ReactNode }) {
   const inspectorOpen = useUI((s) => s.inspectorOpen);
   const assistantOpen = useUI((s) => s.assistantOpen);
   const presentation = useUI((s) => s.presentation);
+  const reducedMotion = useUI((s) => s.motion === "reduced");
   const set = useUI((s) => s.set);
   const [scenarioSheet, setScenarioSheet] = useState(false);
   const [inspectorSheet, setInspectorSheet] = useState(false);
@@ -66,11 +70,11 @@ export function AppShell({ children }: { children: ReactNode }) {
   const widths = useUI((s) => s.panelWidths);
   const assistantFull = useUI((s) => s.assistantFull);
   const setWidth = (k: PanelKey, w: number) => set({ panelWidths: { ...useUI.getState().panelWidths, [k]: w } });
-  // The map keeps its size in sync when a panel opens, closes, resizes or the chat goes full.
+  // The map keeps its size in sync when a docked panel opens, closes or resizes. The assistant is an overlay and never resizes it.
   useEffect(() => {
     const t = requestAnimationFrame(() => getEngine()?.resize());
     return () => cancelAnimationFrame(t);
-  }, [widths, assistantOpen, assistantFull, scenarioOpen]);
+  }, [widths, scenarioOpen, inspectorOpen]);
 
   // "Open Plan settings" requests from the tour or an assistant answer.
   const settingsRequest = useUI((s) => s.settingsRequest);
@@ -95,6 +99,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   return (
     <Ctx.Provider value={ctx}>
+      <MotionConfig reducedMotion={reducedMotion ? "always" : "user"}>
       <a href="#main" className="sr-only z-[100] rounded-md bg-surface px-3 py-2 focus:not-sr-only focus:fixed focus:left-2 focus:top-2">
         Skip to content
       </a>
@@ -102,7 +107,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       <JobWatchers />
       <PendingRun />
       <div className="flex h-dvh w-full flex-col overflow-hidden bg-canvas text-ink print:block print:h-auto print:overflow-visible print:bg-white" data-testid="app-shell" data-screen={sel.screen}>
-        <TopBar compact={mobile} onOpenScenario={ctx.openScenario} />
+        <TopBar compact={mobile} onOpenScenario={ctx.openScenario} runInSidebar={onPlan && docked && scenarioOpen && !presentation} />
         <div className="relative flex min-h-0 flex-1 print:block">
           {onPlan && docked && scenarioOpen && !presentation ? (
             <div className="relative flex shrink-0" style={{ width: widths.scenario }}>
@@ -130,12 +135,12 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </Button>
               </div>
             ) : null}
-            {children}
+            <PageTransition>{children}</PageTransition>
             <div className={cn("pointer-events-none absolute right-3 z-30 flex flex-col items-end gap-2", !docked ? "bottom-16 md:bottom-3" : "bottom-3")}>
               <JobTray />
             </div>
             {!docked ? (
-              <div className={cn("no-print pointer-events-none absolute z-30 flex gap-2", onPlan ? "left-3 top-3" : "bottom-3 left-3")}>
+              <div className={cn("no-print pointer-events-none absolute z-30 flex gap-2", onPlan ? "left-3 top-[68px]" : "bottom-3 left-3")}>
                 {onPlan ? (
                   <Button variant="secondary" size="sm" className="pointer-events-auto shadow-2" icon={<SlidersHorizontal size={14} />} onClick={() => setScenarioSheet(true)} data-testid="open-scenario-sheet">
                     Plan settings
@@ -153,17 +158,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               </div>
             ) : null}
           </main>
-          {docked && assistantOpen && assistantFull ? (
-            // Full chat: the conversation takes the whole work area; the map and screens stay underneath.
-            <div className="absolute inset-0 z-40 flex justify-center bg-canvas/95 backdrop-blur-sm animate-fadein" data-testid="assistant-full">
-              <AssistantPanel className="w-full max-w-[980px] border-x" onClose={() => set({ assistantOpen: false, assistantFull: false })} />
-            </div>
-          ) : docked && assistantOpen ? (
-            <div className="relative flex shrink-0 animate-[sheet-r_220ms_var(--ease-out)_both]" style={{ width: widths.assistant }}>
-              <ResizeHandle panel="assistant" side="left" label="Resize the assistant" width={widths.assistant} onChange={(w) => setWidth("assistant", w)} />
-              <AssistantPanel className="w-full" onClose={() => set({ assistantOpen: false })} />
-            </div>
-          ) : docked && showInspector ? (
+          {docked && showInspector ? (
             <div className="relative flex shrink-0" style={{ width: widths.inspector }}>
               <ResizeHandle panel="inspector" side="left" label="Resize result and field details" width={widths.inspector} onChange={(w) => setWidth("inspector", w)} />
               <InspectorPanel
@@ -171,13 +166,30 @@ export function AppShell({ children }: { children: ReactNode }) {
                 onClose={() => (onPlan ? set({ inspectorOpen: false }) : sel.fieldId ? sel.setParams({ field: null }) : setDetailsOff(true))}
               />
             </div>
-          ) : docked && onPlan ? (
-            <div className="absolute right-3 top-3 z-20">
-              <IconButton label="Open result and field details" variant="secondary" className="shadow-2" onClick={() => set({ inspectorOpen: true })}>
-                <PanelRightOpen size={16} />
-              </IconButton>
+          ) : null}
+          {docked && assistantOpen && assistantFull ? (
+            // Full chat: the conversation takes the whole work area; the map and screens stay underneath.
+            <div className="absolute inset-0 z-40 flex justify-center bg-canvas animate-fadein" data-testid="assistant-full">
+              <AssistantPanel className="w-full max-w-[980px] border-x" onClose={() => set({ assistantOpen: false, assistantFull: false })} />
             </div>
           ) : null}
+          {/* Slide-over: sits on top of the map and panels and leaves them at full size. */}
+          <AnimatePresence>
+            {docked && assistantOpen && !assistantFull ? (
+              <motion.div
+                key="assistant-drawer"
+                initial={{ x: 32, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                exit={{ x: 32, opacity: 0 }}
+                transition={{ duration: 0.22, ease: [0.2, 0.7, 0.2, 1] }}
+                className="absolute inset-y-0 right-0 z-40 flex shadow-3"
+                style={{ width: widths.assistant }}
+              >
+                <ResizeHandle panel="assistant" side="left" label="Resize the assistant" width={widths.assistant} onChange={(w) => setWidth("assistant", w)} />
+                <AssistantPanel className="w-full" onClose={() => set({ assistantOpen: false })} />
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
         </div>
         {presentation ? <PresentationCues /> : null}
         {mobile ? <BottomNav /> : null}
@@ -194,11 +206,12 @@ export function AppShell({ children }: { children: ReactNode }) {
         </DialogContent>
       </Dialog>
       <Dialog open={assistantOpen && !docked} onOpenChange={(o) => set({ assistantOpen: o })}>
-        <DialogContent title="Ask AabFlow" description="Answers cite the saved runs they come from" side={mobile ? "bottom" : "right"} className={mobile ? "h-[90vh]" : "w-[min(440px,100vw)]"}>
+        <DialogContent title="Ask FairFlow" description="Answers cite the saved runs they come from" side={mobile ? "bottom" : "right"} className={mobile ? "h-[90vh]" : "w-[min(440px,100vw)]"}>
           <AssistantPanel className="border-0" header={false} />
         </DialogContent>
       </Dialog>
       <CommandMenu />
+      </MotionConfig>
     </Ctx.Provider>
   );
 }

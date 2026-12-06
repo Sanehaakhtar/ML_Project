@@ -38,7 +38,7 @@ export function CommandMenu() {
       { id: "theme-l", group: "View", label: "Light theme", run: () => set({ theme: "light" }) },
       { id: "theme-d", group: "View", label: "Dark theme", run: () => set({ theme: "dark" }) },
       { id: "units", group: "View", label: st.areaUnit === "ha" ? "Show areas in acres" : "Show areas in hectares", run: () => set({ areaUnit: st.areaUnit === "ha" ? "acre" : "ha" }) },
-      { id: "copilot", group: "Help", label: "Ask AabFlow (assistant)", run: () => set({ assistantOpen: true }) },
+      { id: "copilot", group: "Help", label: "Ask FairFlow (assistant)", run: () => set({ assistantOpen: true }) },
       ...sortedFields.map((f) => ({ id: `field-${f.id}`, group: "Fields", label: f.label, hint: f.group ?? undefined, run: () => sel.setParams({ field: f.id }, false) })),
     ];
     return out;
@@ -71,7 +71,7 @@ export function CommandMenu() {
     <DialogP.Root open={open} onOpenChange={(o) => set({ commandOpen: o })}>
       <DialogP.Portal>
         <DialogP.Overlay className="fixed inset-0 z-[80] bg-[var(--scrim)]" />
-        <DialogP.Content className="fixed left-1/2 top-[12vh] z-[81] w-[min(600px,94vw)] -translate-x-1/2 overflow-hidden rounded-[20px] border border-border bg-surface-raised shadow-3 outline-none animate-pop" aria-describedby={undefined}>
+        <DialogP.Content className="fixed left-1/2 top-[12vh] z-[81] w-[min(600px,94vw)] -translate-x-1/2 overflow-hidden rounded-[20px] border border-ink/[0.08] bg-surface-raised shadow-3 outline-none animate-pop" aria-describedby={undefined}>
           <DialogP.Title className="sr-only">Command menu</DialogP.Title>
           <div className="flex items-center gap-2 border-b border-border px-4">
             <Search size={16} className="text-ink-tertiary" aria-hidden />

@@ -40,5 +40,6 @@ export default defineConfig({
       },
     },
   },
-  test: { environment: "jsdom", globals: true, setupFiles: ["src/test-setup.ts"] },
+  // Cold dynamic imports of large modules take over 5 s inside Docker on Windows, so allow more time.
+  test: { environment: "jsdom", globals: true, setupFiles: ["src/test-setup.ts"], testTimeout: 30_000, hookTimeout: 30_000 },
 });

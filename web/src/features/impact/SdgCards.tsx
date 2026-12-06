@@ -60,7 +60,7 @@ export function SdgCards({ impact }: { impact: object }) {
           {view.compatibility_label ?? "The server marked this baseline as incompatible."}
         </p>
       ) : null}
-      <div className="grid gap-3 lg:grid-cols-3" aria-label="SDG proxy cards">
+      <div className="stagger grid gap-3 lg:grid-cols-3" aria-label="SDG proxy cards">
         {view.cards.map((card) => (
           <SdgCardView key={card.card} card={card} />
         ))}
@@ -260,7 +260,7 @@ function FieldChanges({ view, co2 }: { view: CanonicalImpact; co2: React.ReactNo
   const mode: "delta_kg" | "production_kg" = rows.some((row) => typeof row.delta_kg === "number") ? "delta_kg" : "production_kg";
   return (
     <div className="flex min-w-0 flex-col gap-3">
-      <div className="grid items-stretch gap-3 md:grid-cols-2">
+      <div className="stagger grid items-stretch gap-3 md:grid-cols-2">
       {co2}
       <Panel title="How fields changed vs the baseline">
         {summary.reported ? (

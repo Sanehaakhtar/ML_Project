@@ -432,6 +432,45 @@ export function StatePanel({
     </div>
   );
 }
+/**
+ * Whole-screen empty state: centred art, one title, one sentence and one action. Used where a
+ * step has nothing to show until a plan exists (Compare, Replay, What if, Impact, Report).
+ */
+export function EmptyState({
+  title,
+  children,
+  action,
+  art = "plan",
+  className,
+  ...rest
+}: {
+  title: ReactNode;
+  children?: ReactNode;
+  action?: { label: string; onClick: () => void };
+  art?: SpotKind;
+  className?: string;
+  "data-testid"?: string;
+}) {
+  return (
+    <div
+      data-state="empty"
+      className={cn("mx-auto flex min-h-[min(58vh,480px)] w-full max-w-[460px] flex-col items-center justify-center gap-5 px-4 py-12 text-center animate-rise", className)}
+      {...rest}
+    >
+      <SpotArt kind={art} className="h-20 w-20" />
+      <div className="flex flex-col items-center gap-2">
+        <h2 className="display text-[26px] text-ink">{title}</h2>
+        {children ? <p className="text-[14px] leading-relaxed text-ink-secondary">{children}</p> : null}
+      </div>
+      {action ? (
+        <Button variant="primary" size="md" onClick={action.onClick}>
+          {action.label}
+        </Button>
+      ) : null}
+    </div>
+  );
+}
+
 function isActionObj(a: unknown): a is { label: string; onClick: () => void } {
   return !!a && typeof a === "object" && "label" in (a as object) && "onClick" in (a as object);
 }

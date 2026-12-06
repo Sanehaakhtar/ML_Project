@@ -31,7 +31,7 @@ export const JOURNEY: JourneyStep[] = [
     label: "Plan",
     precise: "Workspace",
     question: "What's the best plan for this watercourse?",
-    blurb: "Set the season, water and money, then let AabFlow find the best mix of works and water timing.",
+    blurb: "Set the season, water and money, then let FairFlow find the best mix of works and water timing.",
     icon: <MapIcon size={18} />,
     shortcut: "1",
   },

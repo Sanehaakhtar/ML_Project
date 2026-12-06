@@ -1,0 +1,23 @@
+<section id="vision" data-transition="fade">
+<p class="eyebrow">Model 1 · Field detection</p>
+<h2 class="title">Satellite segmentation finds 931 candidate fields; review rules and a person keep the 30 clearest</h2>
+<hr class="rule">
+<div class="row" style="gap:40px">
+<div class="shot f" style="--i:0;width:900px;height:518px"><img src="/_blob/cd0c930f2acd2b0cc4ed91a06f90736e" alt="AabFlow map: AI-detected field outlines over Sentinel-2 imagery of pilot A, with canals and reviewed fields coloured by yield" style="width:876px;height:494px;object-fit:contain"></div>
+<div class="col grow" style="gap:20px">
+<p class="h3 a" style="--i:1">Configuration tuning (same image)</p>
+<table class="t a" style="--i:1;font-size:24px">
+<tr class="hdr"><th style="width:46%">Config</th><th style="width:20%">Fields</th><th style="width:34%">Outcome</th></tr>
+<tr><td>Default</td><td>15</td><td>Only parcels ≥1.28 ha</td></tr>
+<tr class="alt"><td>SR2, min 64 px</td><td>1,145</td><td>Rounded blobs</td></tr>
+<tr class="hl"><td><b>SR4, min 256 px</b></td><td><b>931</b></td><td>Follows strip parcels</td></tr>
+</table>
+<div class="row a" style="--i:2;gap:12px;align-items:center;margin-top:8px">
+<p class="pill">931 detected</p><x-shape kind="arrow-right" style="width:32px;height:18px;background:#A9B2BF"></x-shape><p class="pill">rule review</p><x-shape kind="arrow-right" style="width:32px;height:18px;background:#A9B2BF"></x-shape><p class="pill acc">30 kept</p>
+</div>
+<p class="lbl a" style="--i:3">Pretrained model, CPU inference (~139 s per scene). Accuracy is not yet measured: no surveyed reference boundaries exist.</p>
+</div>
+</div>
+<div class="footer"><p class="brand">AabFlow</p><p class="src grow">Source: evidence/benchmarks/delineate-tuning — Sentinel-2 tile 43RBQ, 23 Feb 2025, 365×379 px</p><div class="pg"></div></div>
+<aside>The first model is perception. We use Delineate Anything, a pretrained deep segmentation model for agricultural field boundaries. We did not train it; our work was tuning and the pipeline around it. On the right is the tuning we ran on the same image. The default configuration only kept large parcels, 15 polygons. A small-area setting produced 1,145 rounded blobs. The configuration we adopted, SR4 with a 256-pixel minimum area, found 931 outlines that follow the long rectangular strip parcels typical of Punjab. Then rule-based quality checks and a human reviewer kept the 30 clearest fields for the pilot. On the left you see the result in the app. Honest limit: there are no surveyed boundaries for these villages, so we report the review rate rather than an accuracy figure.</aside>
+</section>

@@ -1,0 +1,24 @@
+<section id="training" data-transition="fade">
+<div class="hd"><p class="num">06</p><p class="eyebrow">Training and evaluation</p></div>
+<h2 class="title">We will split by whole years so the test season is never seen in training</h2>
+<div class="col f" style="--i:0;gap:10px">
+<div class="row" style="gap:5px">
+<div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div><div class="grow" style="height:52px;background:#2E6DB4;border-radius:6px"></div>
+<div class="grow" style="height:52px;background:#E07A1F;border-radius:6px"></div><div class="grow" style="height:52px;background:#CFCABC;border-radius:6px"></div>
+</div>
+<div class="row" style="justify-content:space-between"><p class="lbl">2000–01</p><p class="lbl"><b style="color:#2E6DB4">24 training seasons</b> · leave-one-year-out cross-validation</p><p class="lbl"><b style="color:#A5520C">2024–25 test</b> · newest year excluded</p></div>
+</div>
+<div class="row" style="gap:20px;margin-top:24px">
+<div class="card tb grow a" style="--i:1;gap:8px"><p class="h3">Cross-validation</p><p class="txt">24 folds, one season held out each time. Used to pick the algorithm and tune it.</p></div>
+<div class="card to grow a" style="--i:2;gap:8px"><p class="h3">Untouched test year</p><p class="txt">Opened once, at the end. All final scores come from here.</p></div>
+<div class="card tn grow a" style="--i:3;gap:8px"><p class="h3">Unseen schedule type</p><p class="txt">“Irregular” schedules are held out to test patterns never trained on.</p></div>
+</div>
+<div class="row" style="gap:20px;margin-top:24px">
+<div class="soft g grow p" style="--i:4;gap:4px;padding:20px 24px"><p class="strong">nMAE</p><p class="lbl">average error ÷ mean yield</p></div>
+<div class="soft g grow p" style="--i:5;gap:4px;padding:20px 24px"><p class="strong">RMSE</p><p class="lbl">punishes large misses</p></div>
+<div class="soft b grow p" style="--i:6;gap:4px;padding:20px 24px"><p class="strong">Spearman ρ</p><p class="lbl">are options ranked right?</p></div>
+<div class="soft o grow p" style="--i:7;gap:4px;padding:20px 24px"><p class="strong">Decision regret</p><p class="lbl">yield lost by trusting the model</p></div>
+</div>
+<div class="footer"><p class="brand">AabFlow · ML project proposal</p><p class="src">Split rule: latest season shared by all weather sources is the test year; earlier seasons form the CV pool</p><div class="pg"></div></div>
+<aside>How will we train and evaluate fairly? A random split would cheat, because rows from the same season share the same weather, so the model would have already seen the test weather. Instead we split by whole seasons. The 24 blue seasons, 2000–01 to 2023–24, are for training. Inside them we run leave-one-year-out cross-validation: 24 folds, each time holding out one season, to choose the algorithm and tune it. The orange season, 2024–25, is the untouched test set, opened only once at the end. We also hold out a whole type of irregular schedules to test patterns the model has never seen. We will report four metrics: nMAE, RMSE, Spearman rank correlation, and decision regret, the yield we would lose by trusting the model’s best pick.</aside>
+</section>

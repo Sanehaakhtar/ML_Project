@@ -73,7 +73,7 @@ export function baseOption(): EOption {
       backgroundColor: t.surface,
       borderColor: t.border,
       textStyle: { color: t.ink, fontSize: 12 },
-      extraCssText: "border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.12);",
+      extraCssText: "border-radius:12px;box-shadow:0 8px 24px rgba(70,58,28,.18);",
       confine: true,
     },
     xAxis: { axisLine: { lineStyle: { color: t.border } }, axisTick: { show: false }, axisLabel: { color: t.ink3, fontSize: 11 }, splitLine: { show: false } },
@@ -162,7 +162,7 @@ export function ChartPanel({
 }) {
   const [view, setView] = useState<"chart" | "table">(defaultView);
   return (
-    <section className={cn("rounded-[18px] border border-border bg-surface shadow-1", className)} aria-labelledby={id ? `${id}-h` : undefined} data-testid={id}>
+    <section className={cn("rounded-[20px] border border-border bg-surface shadow-1", className)} aria-labelledby={id ? `${id}-h` : undefined} data-testid={id}>
       <header className="flex items-start justify-between gap-3 px-5 pb-1 pt-4">
         <div className="min-w-0">
           <h3 id={id ? `${id}-h` : undefined} className="text-[14.5px] font-semibold tracking-[-0.01em] text-ink">

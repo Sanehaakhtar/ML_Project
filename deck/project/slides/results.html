@@ -1,0 +1,37 @@
+<section id="results" data-transition="fade">
+<p class="eyebrow">Model results</p>
+<h2 class="title">On the unseen season the model cuts error 41–47% versus a linear baseline and ranks schedules almost perfectly</h2>
+<hr class="rule">
+<div class="row" style="gap:40px">
+<div class="col grow" style="gap:24px">
+<div class="card a" style="--i:0;gap:14px">
+<p class="h3">Test-season error (nMAE, lower is better)</p>
+<div class="bars" style="gap:10px">
+<div class="brow"><p class="blbl"><b>Wheat</b> · LightGBM</p><div class="track"><div class="bar" style="width:170px"></div><p class="bval">7.1%</p></div></div>
+<div class="brow"><p class="blbl"><b>Wheat</b> · linear baseline</p><div class="track"><div class="bar grey" style="width:286px"></div><p class="bval">12.0%</p></div></div>
+<div class="brow" style="margin-top:6px"><p class="blbl"><b>Cotton</b> · LightGBM</p><div class="track"><div class="bar" style="width:189px"></div><p class="bval">8.0%</p></div></div>
+<div class="brow"><p class="blbl"><b>Cotton</b> · linear baseline</p><div class="track"><div class="bar grey" style="width:359px"></div><p class="bval">15.1%</p></div></div>
+</div>
+</div>
+<div class="row a" style="--i:1;gap:24px">
+<div class="card acc grow" style="gap:6px;padding:22px 28px"><p class="mid acc">6.8 ms</p><p class="lbl">per prediction vs seconds for one exact AquaCrop run</p></div>
+<div class="card grow" style="gap:6px;padding:22px 28px"><p class="mid">0.98</p><p class="lbl">median rank correlation of schedules (wheat)</p></div>
+</div>
+</div>
+<div class="col a" style="--i:2;width:640px;gap:16px">
+<p class="h3">Full test metrics</p>
+<table class="t" style="font-size:24px">
+<tr class="hdr"><th style="width:52%">Metric</th><th style="width:24%">Wheat</th><th style="width:24%">Cotton</th></tr>
+<tr><td>MAE (kg/ha)</td><td>569</td><td>259</td></tr>
+<tr class="alt"><td>RMSE (kg/ha)</td><td>669</td><td>335</td></tr>
+<tr><td>Spearman, median</td><td>0.98</td><td>0.96</td></tr>
+<tr class="alt"><td>Decision regret, median</td><td>0.46%</td><td>0.57%</td></tr>
+<tr><td>CV nMAE, mean</td><td>6.2%</td><td>7.5%</td></tr>
+<tr class="alt"><td>External pilot A nMAE</td><td>7.4%</td><td>7.4%</td></tr>
+<tr class="hl"><td><b>Test samples</b></td><td><b>325</b></td><td><b>198</b></td></tr>
+</table>
+</div>
+</div>
+<div class="footer"><p class="brand">AabFlow</p><p class="src grow">Source: data/models/surrogate-v7-gpu evaluation.json and external-pilot-a.json; preview timing from pitch evidence</p><div class="pg"></div></div>
+<aside>Here are the results on the untouched test season. Normalised mean absolute error is 7.1 percent for wheat and 8.0 percent for cotton. The training-only linear baseline scores 12.0 and 15.1, so LightGBM removes 41 percent of the error for wheat and 47 percent for cotton. For planning, ranking matters more than absolute yield: we need to know which schedule is best. Within each context the model’s ranking has a median Spearman correlation of 0.98 for wheat. Decision regret, the yield lost if you pick the model’s top schedule instead of the true best, has a median of only 0.46 percent. On an external check using pilot A’s own weather, error stays at 7.4 percent. And a prediction takes 6.8 milliseconds, compared with seconds for an exact simulation. That is what lets the app explore thousands of options interactively.</aside>
+</section>

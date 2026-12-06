@@ -156,7 +156,7 @@ function MapLoading() {
 
 function MapUnavailable() {
   return (
-    <div className="absolute inset-x-3 top-3 z-20 rounded-[12px] border border-danger/30 bg-surface/95 p-3 text-[13px] shadow-2" role="alert">
+    <div className="absolute inset-x-3 top-3 z-20 rounded-[12px] border border-danger/30 bg-surface p-3 text-[13px] shadow-2" role="alert">
       <span className="font-semibold text-danger">Map layers unavailable.</span>{" "}
       <span className="text-ink-secondary">The pilot package's map bundle or GeoJSON could not be read from the local API.</span>
     </div>
@@ -182,7 +182,7 @@ function HoverCard({ visuals, override }: { visuals: FieldVisualResult; override
   const v = f ? visuals.values.get(f.id) : null;
   return (
     <div
-      className="pointer-events-none absolute z-30 min-w-[160px] -translate-x-1/2 rounded-[10px] border border-border bg-surface/95 px-3 py-2 shadow-3 backdrop-blur"
+      className="pointer-events-none absolute z-30 min-w-[160px] -translate-x-1/2 rounded-[10px] border border-border bg-surface px-3 py-2 shadow-3"
       style={{ left: pt.x, top: Math.max(8, pt.y - 86) }}
       aria-hidden
     >
@@ -249,11 +249,11 @@ function MapControls({ compact, metricControlled }: { compact?: boolean; metricC
     <>
       {!compact && !metricControlled ? (
         <div className="absolute left-3 top-3 z-10 max-w-[calc(100%-72px)] overflow-x-auto rounded-[12px] shadow-2">
-          <MetricSwitcher className="bg-surface/95 backdrop-blur" />
+          <MetricSwitcher className="bg-surface" />
         </div>
       ) : null}
       <div className="absolute right-3 top-3 z-10 flex flex-col gap-1.5">
-        <div className="flex flex-col overflow-hidden rounded-[12px] border border-border bg-surface/95 shadow-2 backdrop-blur">
+        <div className="flex flex-col overflow-hidden rounded-[12px] bg-surface shadow-2 ring-1 ring-inset ring-ink/[0.07]">
           <IconButton label="Zoom in" size="sm" onClick={() => getEngine()?.zoomBy(0.8)}>
             <Plus size={16} />
           </IconButton>
@@ -267,7 +267,7 @@ function MapControls({ compact, metricControlled }: { compact?: boolean; metricC
             <Maximize2 size={15} />
           </IconButton>
         </div>
-        <div className="flex flex-col overflow-hidden rounded-[12px] border border-border bg-surface/95 shadow-2 backdrop-blur">
+        <div className="flex flex-col overflow-hidden rounded-[12px] bg-surface shadow-2 ring-1 ring-inset ring-ink/[0.07]">
           <IconButton
             label={mode === "3d" ? "Switch to flat 2D map" : "Switch to 3D map"}
             size="sm"

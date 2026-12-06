@@ -11,13 +11,13 @@ import { useTimeline } from "@/lib/api/queries";
 import { dateIndex, fieldMetricMap, runMetrics, type SeriesDef, type Timeline } from "@/lib/api/adapters";
 import type { PlanKind, RunResult } from "@/lib/api/types";
 import type { FieldVisual } from "@/components/map/engine";
-import { ramp } from "@/components/map/palette";
+import { cssVar, ramp } from "@/components/map/palette";
 import { useCanopyFrames } from "./useCanopyFrames";
 import { formatDate, formatDateShort, formatWithUnit, shortId } from "@/lib/formatting";
 import { MapSlot } from "@/components/map/MapSlot";
 import { getEngine, useMapRuntime } from "@/components/map/runtime";
 import { ChartPanel, DataTable, EChart, baseOption, chartTokens } from "@/components/charts/EChart";
-import { Chip, EstimateBadge, Skeleton, StatePanel } from "@/components/status";
+import { Chip, EstimateBadge, Skeleton, StatePanel, EmptyState } from "@/components/status";
 import { IconButton } from "@/components/ui/Button";
 import { Segmented } from "@/components/ui/primitives";
 import { useShell } from "@/components/layout/AppShell";
@@ -64,7 +64,7 @@ const PANELS: Panel[] = [
 const PANEL_IDS = new Set(PANELS.flatMap((p) => p.ids));
 
 /** Bare soil → full canopy. Monotonic lightness so it reads without hue. */
-const CANOPY_RAMP = ["#b8a07a", "#d9cb8e", "#a9c56f", "#5e9e55", "#24693f"];
+const canopyRamp = () => [0, 1, 2, 3, 4, 5].map((i) => cssVar(`--seq-${i}`));
 const MAX_CANOPY_NORM = 1;
 
 export function ReplayScreen() {
@@ -95,7 +95,7 @@ export function ReplayScreen() {
     for (const id of fieldIds) {
       const vals = canopy.byField.get(id);
       const v = vals && ci >= 0 ? vals[ci] ?? null : null;
-      out.set(id, { value: v, color: v === null ? "#c9c3b4" : ramp(CANOPY_RAMP, v / MAX_CANOPY_NORM), norm: v === null ? 0 : Math.min(1, v / MAX_CANOPY_NORM) });
+      out.set(id, { value: v, color: v === null ? cssVar("--border-strong") : ramp(canopyRamp(), v / MAX_CANOPY_NORM), norm: v === null ? 0 : Math.min(1, v / MAX_CANOPY_NORM) });
     }
     return out;
   }, [fieldsShow, canopy, cursor, fieldIds]);
@@ -153,11 +153,9 @@ export function ReplayScreen() {
       <div className="flex flex-1 flex-col">
         <CompareTabs />
         <div className="grid flex-1 place-items-center p-6">
-          <div className="max-w-[520px]">
-            <StatePanel state="empty" art="chart" title="Nothing to replay yet" action={{ label: "Find the best plan first", onClick: () => sel.go("workspace") }}>
-              The replay steps through a solved season day by day: when canal water arrived, when it was applied, pond levels and how the crop grew.
-            </StatePanel>
-          </div>
+          <EmptyState art="chart" title="Nothing to replay yet" action={{ label: "Find the best plan first", onClick: () => sel.go("workspace") }}>
+            The replay steps through a solved season day by day: when canal water arrived, when it was applied, pond levels and how the crop grew.
+          </EmptyState>
         </div>
       </div>
     );
@@ -167,7 +165,7 @@ export function ReplayScreen() {
   return (
     <div className="flex min-h-0 flex-1 flex-col overflow-y-auto" data-testid="replay">
       <CompareTabs />
-      <div className="sticky top-0 z-30 border-b border-border bg-surface/95 px-3 py-3 backdrop-blur md:px-6" data-tour="timeline">
+      <div className="sticky top-0 z-30 border-b border-border bg-surface px-3 py-3 md:px-6" data-tour="timeline">
         <div className="flex flex-wrap items-center gap-3">
           <div className="min-w-0">
             <div className="eyebrow">Season replay · one field, day by day</div>
@@ -229,7 +227,7 @@ export function ReplayScreen() {
                 size="sm"
                 value={fieldsShow}
                 onChange={(v) => setFieldsShow(v as "canopy" | "yield")}
-                className="bg-surface/95 backdrop-blur"
+                className="bg-surface"
                 options={[
                   { value: "canopy", label: mobile ? "Canopy" : "Canopy by date", title: "Crop-model canopy cover on the cursor date" },
                   { value: "yield", label: mobile ? "Yield" : "Harvest yield", title: "Exact modeled yield at harvest" },
@@ -237,7 +235,7 @@ export function ReplayScreen() {
               />
             </div>
             {!Object.keys(source?.edgeFlows ?? {}).length && source ? (
-              <div className="pointer-events-none absolute inset-x-3 bottom-14 z-20 mx-auto max-w-[360px] rounded-[10px] bg-surface/95 px-3 py-2 text-center text-[12px] text-ink-secondary shadow-2">
+              <div className="pointer-events-none absolute inset-x-3 bottom-14 z-20 mx-auto max-w-[360px] rounded-[12px] bg-surface px-3 py-2 text-center text-[12px] text-ink-secondary shadow-2">
                 This run's timeline has no per-edge delivery series, so canal activity is not animated by date.
               </div>
             ) : null}
@@ -271,9 +269,9 @@ export function ReplayScreen() {
 
 function CanopyLegend({ loaded, total, failed }: { loaded: number; total: number; failed: number }) {
   return (
-    <div className="pointer-events-auto w-[200px] rounded-[12px] md:w-[236px] border border-border bg-surface/95 px-3 py-2.5 text-[12px] shadow-2 backdrop-blur" data-testid="canopy-legend">
+    <div className="pointer-events-auto w-[200px] rounded-[14px] md:w-[236px] bg-surface ring-1 ring-inset ring-ink/[0.07] px-3 py-2.5 text-[12px] shadow-2" data-testid="canopy-legend">
       <div className="font-semibold text-ink">Canopy cover (crop model)</div>
-      <div className="mt-1.5 h-2.5 rounded-full" style={{ background: `linear-gradient(90deg, ${CANOPY_RAMP.join(",")})` }} aria-hidden />
+      <div className="mt-1.5 h-2.5 rounded-full" style={{ background: `linear-gradient(90deg, ${canopyRamp().join(",")})` }} aria-hidden />
       <div className="num mt-1 flex justify-between text-[11px] text-ink-secondary">
         <span>0% bare</span>
         <span>100% closed</span>
@@ -369,7 +367,8 @@ function TracePanel({ panel, series, dates, cursorIdx, onPick }: { panel: Panel;
       series: series.map((s, i) => {
         const axis = Math.min(1, units.indexOf(s.unit));
         const line = panel.lines.includes(s.id);
-        const color = SERIES_COLOR[s.id] ?? t.series[i % t.series.length];
+        const token = SERIES_TOKEN[s.id];
+        const color = token ? cssVar(token) : t.series[i % t.series.length];
         return {
           name: `${shortLabel(s.label)}`,
           type: line ? "line" : "bar",
@@ -427,22 +426,23 @@ function TracePanel({ panel, series, dates, cursorIdx, onPick }: { panel: Panel;
   );
 }
 
-const SERIES_COLOR: Record<string, string> = {
-  canal_receipt_m3: "#087F8C",
-  pump_m3: "#A35B08",
-  field_application_m3: "#386A4B",
-  precipitation_mm: "#245FBD",
-  gross_irrigation_mm: "#3E9EA8",
-  reference_et_mm: "#A63E32",
-  et_mm: "#C7853A",
-  canopy_fraction: "#386A4B",
-  biomass_kg_ha: "#7A5C2E",
-  root_zone_water_mm: "#087F8C",
-  soil_profile_water_mm: "#4B6260",
-  transpiration_mm: "#5E9E55",
-  evaporation_mm: "#C7853A",
-  deep_percolation_mm: "#245FBD",
-  runoff_mm: "#A63E32",
+/** Series colours are design tokens (index.css), resolved at draw time so light and dark both read. */
+const SERIES_TOKEN: Record<string, string> = {
+  canal_receipt_m3: "--svc-4",
+  pump_m3: "--series-2",
+  field_application_m3: "--series-3",
+  precipitation_mm: "--series-4",
+  gross_irrigation_mm: "--svc-3",
+  reference_et_mm: "--danger",
+  et_mm: "--wheat",
+  canopy_fraction: "--series-3",
+  biomass_kg_ha: "--wheat-ink",
+  root_zone_water_mm: "--svc-4",
+  soil_profile_water_mm: "--series-5",
+  transpiration_mm: "--seq-3",
+  evaporation_mm: "--wheat",
+  deep_percolation_mm: "--series-4",
+  runoff_mm: "--danger",
 };
 
 function shortLabel(l: string) {

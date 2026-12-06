@@ -1,0 +1,25 @@
+<section id="optimiser" data-transition="fade">
+<p class="eyebrow">Decision engine</p>
+<h2 class="title">CP-SAT searches 7,745 candidate field policies and proves the best plan under water, budget and fairness rules</h2>
+<hr class="rule">
+<div class="row" style="gap:40px">
+<div class="col a" style="--i:0;width:700px;gap:0">
+<div class="row" style="gap:20px;padding:20px 0;border-top:1px solid #D3D9E1"><p class="tag" style="width:190px;flex-shrink:0">Choose</p><p class="txt" style="color:#1B2433">One policy per field (schedule + upgrade) and shared works: ponds, canal repair, pumping</p></div>
+<div class="row" style="gap:20px;padding:20px 0;border-top:1px solid #D3D9E1"><p class="tag" style="width:190px;flex-shrink:0">Maximise</p><p class="txt" style="color:#1B2433">Total crop production, with yields from exact AquaCrop runs</p></div>
+<div class="row" style="gap:20px;padding:20px 0;border-top:1px solid #D3D9E1"><p class="tag" style="width:190px;flex-shrink:0">Subject to</p><p class="txt" style="color:#1B2433">Capital and running budgets · canal turn windows · pond storage · pump capacity · tail fair-share floor</p></div>
+<div class="row" style="gap:20px;padding:20px 0;border-top:1px solid #D3D9E1;border-bottom:1px solid #D3D9E1"><p class="tag" style="width:190px;flex-shrink:0">Check</p><p class="txt" style="color:#1B2433">Day-by-day water ledger; optimality proven within the candidate set</p></div>
+</div>
+<div class="col grow a" style="--i:1;gap:16px">
+<p class="h3">Plan ladder · same weather, water and prices</p>
+<table class="t" style="font-size:24px">
+<tr class="hdr"><th style="width:34%">Plan</th><th style="width:22%">Wheat</th><th style="width:22%">Tail water</th><th style="width:22%">New capital</th></tr>
+<tr><td>B0 · today</td><td>129.7 t</td><td>61%</td><td>₨0</td></tr>
+<tr class="alt"><td>B1 · existing assets</td><td>140.5 t</td><td style="color:#A9520E"><b>44%</b></td><td>₨0</td></tr>
+<tr class="hl"><td><b>P · AabFlow</b></td><td><b>154.1 t</b></td><td><b>61%</b></td><td><b>₨19.5 lakh</b></td></tr>
+</table>
+<div class="row" style="gap:12px;margin-top:8px;flex-wrap:wrap"><p class="pill">30 fields levelled</p><p class="pill">2 new ponds</p><p class="pill">1 canal repair</p><p class="pill acc">8,288 m³ groundwater disclosed</p></div>
+</div>
+</div>
+<div class="footer"><p class="brand">AabFlow</p><p class="src grow">Source: Google OR-Tools CP-SAT; P01 candidate library (pilot A wheat 2027–28: 7,745 policies); plan ladder runs</p><div class="pg"></div></div>
+<aside>The ML model predicts; the optimiser decides. We formulate the season as a constraint program solved by Google OR-Tools CP-SAT. The decision is one policy per field, meaning an irrigation schedule plus any field upgrade, plus shared works such as ponds, canal repair and pumping. The objective is total production, using exact AquaCrop yields, not the surrogate. The constraints encode reality: capital and running budgets, canal turn windows, pond storage that cannot release water before it exists, shared pump capacity, and a fair-share floor for tail fields. For pilot A’s wheat season the solver searched 7,745 candidate policies and proved the best plan within that set. The result is plan P: 154.1 tonnes, tail field at 61 percent, using 19.5 lakh rupees. It levels 30 fields, builds two ponds and repairs one canal reach. We also disclose that it pumps 8,288 cubic metres of groundwater, which today’s routine does not.</aside>
+</section>

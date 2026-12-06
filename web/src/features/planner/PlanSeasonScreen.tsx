@@ -28,7 +28,7 @@ import { AnswerView } from "@/features/copilot/blocks";
 import { openSession, send } from "@/features/copilot/conversation";
 import { cn } from "@/lib/cn";
 import { PlanSeasonCard } from "./PlanSeasonCard";
-import { Timeline } from "./Timeline";
+import { Timeline } from "./PlanTimeline";
 import { briefBlocks, recommendedRunId, sourceLabel, timelineGroups } from "./timeline";
 import { usePlanInvestigation } from "./usePlanInvestigation";
 
@@ -85,7 +85,7 @@ export function PlanSeasonScreen() {
   const terminal = turn && turn.status !== "completed" ? TERMINAL_COPY[turn.status] : undefined;
 
   useEffect(() => {
-    document.title = "Plan my season · AabFlow";
+    document.title = "Plan my season · FairFlow";
   }, []);
 
   const [asking, setAsking] = useState(false);
@@ -197,7 +197,7 @@ export function PlanSeasonScreen() {
           <ArrowLeft size={15} aria-hidden /> Back to the plan
         </Link>
         <div className="flex min-w-0 flex-1 items-center gap-2.5">
-          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-water-grad text-on-water shadow-1" aria-hidden>
+          <span className="grid h-8 w-8 shrink-0 place-items-center rounded-[10px] bg-water text-on-water shadow-1" aria-hidden>
             <Sparkles size={16} />
           </span>
           <div className="min-w-0">
@@ -254,7 +254,7 @@ export function PlanSeasonScreen() {
       )}
 
       <Dialog open={assistantOpen} onOpenChange={(o) => setUI({ assistantOpen: o })}>
-        <DialogContent title="Ask AabFlow" description="Answers cite the saved runs they come from" side={wide ? "right" : "bottom"} className={wide ? "w-[min(440px,100vw)]" : "h-[90vh]"}>
+        <DialogContent title="Ask FairFlow" description="Answers cite the saved runs they come from" side={wide ? "right" : "bottom"} className={wide ? "w-[min(440px,100vw)]" : "h-[90vh]"}>
           <AssistantPanel className="border-0" header={false} />
         </DialogContent>
       </Dialog>

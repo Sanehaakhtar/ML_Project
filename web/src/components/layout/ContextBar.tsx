@@ -1,7 +1,8 @@
 /**
  * Top bar (PRD §4.2 persistent context, docs/UI_SYSTEM.md › Shell): brand, pilot + season
- * switcher, the five-step journey, and the global actions: guided tour, "Ask AabFlow"
- * (assistant slot), a contextual primary action and a settings menu.
+ * switcher, the five-step journey, and the global actions: guided tour, "Ask FairFlow"
+ * (slide-over assistant with its online/offline dot), the next-step action and a settings
+ * menu. "Find the best plan" lives in the Plan settings run bar, never here beside it.
  */
 import { useState } from "react";
 import { NavLink, useNavigate } from "react-router";
@@ -36,6 +37,7 @@ import { Dialog, DialogContent, Tooltip } from "@/components/ui/primitives";
 import { AiStackStrip } from "./AiStackStrip";
 import { planSeasonHref } from "@/features/planner";
 import { Wordmark, BrandMark } from "@/components/ui/Art";
+import { AssistantDot, useAssistantState } from "@/features/copilot/CopilotLauncher";
 import { useScenario } from "@/features/workspace/useScenario";
 import { useRunContext } from "@/features/workspace/useRunContext";
 import { useTour } from "@/features/tour/store";
@@ -53,7 +55,7 @@ export function ConnectionState({ compact }: { compact?: boolean }) {
       <span
         className={cn(
           "inline-flex h-7 items-center gap-1.5 rounded-full px-2 text-[12px] font-medium",
-          ok ? "text-vegetation" : health.isLoading ? "text-ink-tertiary" : "bg-danger-soft text-danger",
+          ok || health.isLoading ? (ok ? "text-vegetation" : "text-ink-tertiary") : "bg-danger-soft text-danger",
         )}
         role="status"
         aria-label={label}
@@ -88,7 +90,7 @@ function PilotSwitcher({ compact }: { compact?: boolean }) {
           <div className="min-w-0">
             <div className="truncate text-[14px] font-semibold leading-tight tracking-[-0.01em] text-ink present-lg">{shortPilotName(p?.name ?? sel.pilotId ?? "")}</div>
             {!compact ? (
-              <div className="truncate text-[11.5px] leading-tight text-ink-tertiary">
+              <div className="truncate text-[12px] leading-tight text-ink-secondary">
                 {season ? `${titleCase(season.crop)} · ${season.label ?? season.season_id}` : sel.version}
               </div>
             ) : null}
@@ -150,22 +152,25 @@ function usePrimaryCta(onOpenScenario?: () => void) {
   return { label: "Action plan", icon: <FileDown size={15} />, onClick: () => sel.go("report"), testid: "cta-export" };
 }
 
-export function TopBar({ compact, onOpenScenario }: { compact?: boolean; onOpenScenario?: () => void }) {
+export function TopBar({ compact, onOpenScenario, runInSidebar }: { compact?: boolean; onOpenScenario?: () => void; runInSidebar?: boolean }) {
   const set = useUI((s) => s.set);
   const assistantOpen = useUI((s) => s.assistantOpen);
   const tourSeen = useUI((s) => s.tourSeen);
   const startTour = useTour((s) => s.start);
   const cta = usePrimaryCta(onOpenScenario);
+  const assistant = useAssistantState();
+  // The Plan settings run bar owns "Find the best plan", so the top bar never repeats it beside it.
+  const showCta = !compact && !(runInSidebar && (cta.testid === "cta-run" || cta.testid === "cta-running" || cta.testid === "cta-review"));
   return (
-    <header className="no-print relative z-30 flex h-[var(--header-h)] shrink-0 items-center gap-2 border-b border-border bg-surface/92 px-3 backdrop-blur md:gap-3 md:px-4" data-testid="context-bar">
-      <NavLink to="/" aria-label="AabFlow home" className="shrink-0 rounded-[10px]">
+    <header className="no-print relative z-30 flex h-[var(--header-h)] shrink-0 items-center gap-2 border-b border-ink/[0.07] bg-surface px-3 text-ink md:gap-3 md:px-4" data-testid="context-bar">
+      <NavLink to="/" aria-label="FairFlow home" className="shrink-0 rounded-[10px]">
         {compact ? <BrandMark className="h-8 w-8" /> : <Wordmark className="hidden xl:inline-flex" />}
         {!compact ? <BrandMark className="h-8 w-8 xl:hidden" /> : null}
       </NavLink>
-      <span className="hidden h-7 w-px shrink-0 bg-border md:block" aria-hidden />
+      <span className="hidden h-5 w-px shrink-0 bg-ink/10 md:block" aria-hidden />
       <PilotSwitcher compact={compact} />
 
-      {!compact ? <JourneyNav className="mx-auto hidden min-w-0 lg:block" compact /> : <span className="flex-1" />}
+      {!compact ? <JourneyNav className="mx-auto hidden min-w-0 lg:block" /> : <span className="flex-1" />}
 
       <div className="ml-auto flex shrink-0 items-center gap-1.5">
         {!compact ? <ConnectionState compact /> : null}
@@ -185,21 +190,24 @@ export function TopBar({ compact, onOpenScenario }: { compact?: boolean; onOpenS
             <span className="hidden 2xl:inline">Tour</span>
           </Button>
         </Tooltip>
-        <Button
-          variant={assistantOpen ? "subtle" : "secondary"}
-          size="md"
-          icon={<Sparkles size={15} className="text-water" />}
-          onClick={() => set({ assistantOpen: !assistantOpen })}
-          aria-pressed={assistantOpen}
-          data-testid="ask-aabflow"
-          data-tour="ask"
-          className={compact ? "px-2.5" : ""}
-          aria-label={compact ? "Ask AabFlow" : undefined}
-        >
-          {compact ? null : <span className="hidden lg:inline">Ask AabFlow</span>}
-          {compact ? null : <span className="lg:hidden">Ask</span>}
-        </Button>
-        {!compact ? (
+        <Tooltip content={assistant.label}>
+          <Button
+            variant="secondary"
+            size="md"
+            icon={<Sparkles size={15} />}
+            onClick={() => set({ assistantOpen: !assistantOpen })}
+            aria-pressed={assistantOpen}
+            data-testid="ask-aabflow"
+            data-tour="ask"
+            className={cn(assistantOpen && "bg-water-soft text-water-deep", compact && "px-2.5")}
+            aria-label={compact ? "Ask FairFlow" : undefined}
+            trailing={<AssistantDot tone={assistant.tone} />}
+          >
+            {compact ? null : <span className="hidden xl:inline">Ask FairFlow</span>}
+            {compact ? null : <span className="xl:hidden">Ask</span>}
+          </Button>
+        </Tooltip>
+        {showCta ? (
           <Button
             variant="primary"
             size="md"

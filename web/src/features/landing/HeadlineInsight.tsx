@@ -38,7 +38,7 @@ export function HeadlineSentence({ h }: { h: DemoHeadline }) {
     return (
       <p data-story="tail_tradeoff">
         Optimising only what exists grew <B>{fmt(gainB1)}</B> more {crop} but cut the worst-off tail field from <B>{fmt(b0.tail_min_service_ratio)}</B> to{" "}
-        <B>{fmt(b1.tail_min_service_ratio)}</B> of its water. AabFlow's plan: <B>{signedPct(gainP)}</B> {crop}, tail at <B>{fmt(p.tail_min_service_ratio)}</B>, using{" "}
+        <B>{fmt(b1.tail_min_service_ratio)}</B> of its water. FairFlow's plan: <B>{signedPct(gainP)}</B> {crop}, tail at <B>{fmt(p.tail_min_service_ratio)}</B>, using{" "}
         <B>{fmt(h.budget_used_fraction)}</B> of the budget.
       </p>
     );
@@ -46,14 +46,14 @@ export function HeadlineSentence({ h }: { h: DemoHeadline }) {
   if (h.story === "budget_efficiency") {
     return (
       <p data-story="budget_efficiency">
-        AabFlow's plan grows <B>{signedPct(gainP)}</B> more {crop} than today's routine while spending only <B>{fmt(h.budget_used_fraction)}</B> of the{" "}
+        FairFlow's plan grows <B>{signedPct(gainP)}</B> more {crop} than today's routine while spending only <B>{fmt(h.budget_used_fraction)}</B> of the{" "}
         <B>{fmt(h.capital_budget_pkr)}</B> budget. The worst-off tail field gets <B>{fmt(p.tail_min_service_ratio)}</B> of its water.
       </p>
     );
   }
   return (
     <p data-story="plain_gain">
-      AabFlow's plan grows <B>{signedPct(gainP)}</B> more {crop} than today's routine, using <B>{fmt(h.budget_used_fraction)}</B> of the budget. The worst-off tail field gets{" "}
+      FairFlow's plan grows <B>{signedPct(gainP)}</B> more {crop} than today's routine, using <B>{fmt(h.budget_used_fraction)}</B> of the budget. The worst-off tail field gets{" "}
       <B>{fmt(p.tail_min_service_ratio)}</B> of its water.
     </p>
   );
@@ -68,7 +68,7 @@ export function HeadlineTiles({ h, size = "lg" }: { h: DemoHeadline; size?: "md"
     <div className="grid gap-5 sm:grid-cols-3" data-testid="headline-tiles">
       <MetricTile
         size={size}
-        label={`${crop[0].toUpperCase()}${crop.slice(1)} grown, AabFlow plan`}
+        label={`${crop[0].toUpperCase()}${crop.slice(1)} grown, FairFlow plan`}
         metric={figureMetric("production_kg", p.production_kg)}
         delta={typeof gain.value === "number" ? { value: gain.value, unit: gain.unit, goodWhen: "up", against: "vs today" } : null}
         accent="wheat"

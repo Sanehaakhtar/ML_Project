@@ -77,6 +77,8 @@ export interface EngineOptions {
   secondary?: boolean;
 }
 
+/** Canal particles are re-sent to the map worker on every step, so they animate at ~10 fps (the dots still move at real speed). */
+const FLOW_FRAME_MS = 100;
 const MAX_EXTRUDE_M = 30;
 const MIN_EXTRUDE_M = 3;
 const SRC = {
@@ -216,6 +218,8 @@ export class MapEngine {
   private terrainExaggeration = 1;
   private terrainOn = false;
   private wantTerrain = true;
+  /** True while the camera is still where fitAOI put it (no user gesture since). */
+  private autoFit = false;
   private destroyed = false;
   private syncing = false;
   private flowEnabled = true;
@@ -268,6 +272,12 @@ export class MapEngine {
     this.map.on("move", () => {
       if (!this.syncing) this.emit({ type: "camera" });
     });
+    // Once the person moves the camera themselves, a later resize must not re-frame the pilot.
+    for (const ev of ["dragstart", "zoomstart", "rotatestart", "pitchstart"] as const) {
+      this.map.on(ev, (e) => {
+        if ((e as { originalEvent?: unknown }).originalEvent) this.autoFit = false;
+      });
+    }
   }
 
   /* ------------------------------------------------------------ events */
@@ -1072,7 +1082,7 @@ export class MapEngine {
     const spacing = 70; // metres between particles
     const draw = (ts: number) => {
       if (this.destroyed) return;
-      const dt = this.lastFrame ? Math.min(64, ts - this.lastFrame) : 16;
+      const dt = this.lastFrame ? Math.min(250, ts - this.lastFrame) : 16;
       this.lastFrame = ts;
       this.particlePhase += dt / 1000;
       const feats: GeoJSON.Feature[] = [];
@@ -1090,7 +1100,7 @@ export class MapEngine {
         }
       }
       src.setData({ type: "FeatureCollection", features: feats });
-      if (animate) this.raf = requestAnimationFrame((t) => setTimeout(() => draw(t), 16));
+      if (animate) this.raf = requestAnimationFrame((t) => setTimeout(() => draw(t), FLOW_FRAME_MS));
     };
     this.lastFrame = 0;
     this.raf = requestAnimationFrame(draw);
@@ -1098,6 +1108,7 @@ export class MapEngine {
 
   /* ------------------------------------------------------------ camera */
   fitAOI(animate = true) {
+    this.autoFit = true;
     // Frame the reviewed fields (the subject), falling back to the AOI box.
     const b = (this.fields?.features.length ? bboxOfCollection(this.fields) : null) ?? this.bundle?.bbox;
     if (!b) return;
@@ -1159,6 +1170,8 @@ export class MapEngine {
 
   resize() {
     this.map.resize();
+    // The first framing may have been computed while the layout was still settling: redo it for the real size.
+    if (this.autoFit && this.map.getContainer().clientWidth > 0) this.fitAOI(false);
   }
 
   destroy() {

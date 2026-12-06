@@ -1,8 +1,8 @@
-# AabFlow UI system: "Furrow & Flow"
+# FairFlow UI system: "Ivory and Emerald"
 
 How the web app (`web/src`) looks, talks and behaves, and how to build on it. It covers the
 information architecture, design tokens, components, patterns, motion, the guided tour, and
-the contract for the assistant ("Ask AabFlow") slot.
+the contract for the assistant ("Ask FairFlow") slot.
 
 Visitors are often first-time and non-expert (committee members, judges). Every screen
 answers one plain question first and keeps the precise, traceable detail one click away.
@@ -47,14 +47,14 @@ so shared links and the copilot's `navigate_view` intents keep working.
   `tab`, `ev`, `q`. `run`, `field`, `date` and `runs` carry across screens. Stable
   selections live only in the URL; Zustand (`app/store.ts`) holds UI state only.
 - **Shell** (`components/layout/AppShell.tsx`), on wide screens:
-  `TopBar 64px` / `[Plan settings 312px] [screen] [Inspector 372px | Assistant 420px]`.
+  `TopBar 60px` / `[Plan settings 312px] [screen] [Inspector 372px]`, with the assistant as a slide-over.
   - The Plan settings panel docks only on Plan.
   - The inspector docks on Plan (tabs Result · Field · Sources). On other screens it
     opens when a field is selected.
   - At ≤1179 px both become sheets. At ≤767 px there is a bottom nav and full-height
     sheets.
 - **Top bar** (`ContextBar.tsx` → `TopBar`): wordmark · pilot + season switcher ·
-  journey nav · connection · **Tour** · **Ask AabFlow** · contextual primary action
+  journey nav · connection · **Tour** · **Ask FairFlow** · contextual primary action
   (Find the best plan → Compare results → Action plan) · menu (Jump to Ctrl K, Add a
   region, presentation mode, theme, reduce motion).
 - **Keyboard**:
@@ -100,30 +100,26 @@ Status never relies on colour alone: chips always carry an icon and a word.
 
 ### Type
 
-- **Inter** (UI and data, `font-sans`) and **Fraunces** (`.display` for questions and
-  titles, `.display-num` for headline numbers with lining tabular figures).
+- **Cormorant Garamond** (`font-display`) for the wordmark and titles (`.display`, weight
+  600). **Inter** for UI, body and data (`font-sans`); `.display-num` is Inter with tabular
+  figures for headline numbers.
 - **Noto Naskh Arabic** for Urdu (`[lang=ur]`, `.urdu`).
 - All fonts are local in `web/public/fonts` (OFL; no CDN).
-- Scale tokens: `--text-2xs 11` · `xs 12` · `sm 13` · `base 14` · `md 16` · `lg 18` ·
-  `xl 22` · `2xl 28` · `3xl 36` · `4xl 48` · `5xl 64`.
 - Labels are ≥12 px in the app and ≥16 px in presentation mode. Use `.num` for any number
-  column. `.eyebrow` is 11 px uppercase with 0.1em tracking.
+  column. `.eyebrow` is 12 px, sentence case.
 
 ### Space, shape, depth
 
-- Spacing: 4/8/12/16/24/32 (`--space-*`).
-- Radius: 8 (controls), 10–12 (inputs, chips), 14–18 (cards), 20–22 (hero cards, tour
-  card, sheets).
+- Spacing follows Tailwind's 4 px grid.
+- Radius tokens: sm 10 · md 12 · lg 16 · xl 20 · 2xl 28. Cards use lg or xl.
 - Elevation: `shadow-1` rests, `shadow-2` lifts (hover, floating chrome), `shadow-3` for
-  popovers, sheets and the tour card, `shadow-glow` for the recommended card or primary
-  hero button.
-- Textures: `.bg-dawn` (soft water/wheat light), `.bg-furrows` (field-row lines),
-  `.bg-water-grad`, `.glass` (translucent surfaces over the map).
+  popovers, sheets and the tour card, `shadow-glow` is a soft lift for the recommended
+  card. All shadows are warm brown.
+- No gradients, blur or texture classes. Panels over the map are solid `bg-surface`.
 
 ### Motion
 
-- Durations: `--dur-control 150ms`, `--dur-panel 220ms`, `--dur-camera 400ms`,
-  `--dur-story 600ms`.
+- Durations: control 150ms, panel 220ms, camera 400ms (set per component).
 - Easings: `--ease-out`, `--ease-inout`, `--ease-spring`.
 - Utilities: `animate-rise` (content entering), `animate-fadein`, `animate-pop`
   (cards, popovers), `sheet-r/l/b` keyframes (sheets), `.flow-line` (canal flow
@@ -140,7 +136,7 @@ Status never relies on colour alone: chips always carry an icon and a word.
 |---|---|---|
 | `Button`, `IconButton`, `buttonClass` | `ui/Button.tsx` | Variants `primary`, `hero` (one per page), `secondary`, `ghost`, `subtle`, `danger`, `inverse`; sizes `sm/md/lg/xl`; `busy` shows a spinner and disables. `IconButton` always needs `label`. |
 | `Card`, `CardHeader`, `CardBody`, `CardFooter` | `ui/Card.tsx` | Grouped surface. `tone="hero"` for the one decisive answer, `quiet` for secondary groups, `accent` (wheat) sparingly. |
-| `MetricTile`, `DeltaChip`, `CountUpValue`, `useStoryMode` | `ui/MetricTile.tsx` | One server `MetricValue` with a plain label, optional `Term`, optional server delta (`{value, unit, goodWhen, against}`) and hint. Sizes `sm/md` (Inter) and `lg/hero` (Fraunces). Non-available statuses render via `MetricValueView`. |
+| `MetricTile`, `DeltaChip`, `CountUpValue`, `useStoryMode` | `ui/MetricTile.tsx` | One server `MetricValue` with a plain label, optional `Term`, optional server delta (`{value, unit, goodWhen, against}`) and hint. Sizes `sm/md` (Inter) and `lg/hero` (Inter 700, tabular). Non-available statuses render via `MetricValueView`. |
 | `Term`, `TermHint`, `TermCard`, `Explain` | `ui/Term.tsx` | `Term id` renders the plain label with the precise term and meaning on hover, focus or tap. `TermHint` is a "?" button for next to form labels (keeps input names clean). `Explain` is a "What this means" disclosure. Vocabulary lives in `lib/glossary.ts`. |
 | `PageHeader`, `NextStep`, `Stepper` | `ui/PageHeader.tsx` | Screen header (step eyebrow, question in display type, lead, actions, provenance `meta`). `NextStep` links to the next journey question. `Stepper` is the dot progress used by the tour. |
 | `BrandMark`, `Wordmark`, `WatercourseArt`, `SpotArt` | `ui/Art.tsx` | Decorative SVG (aria-hidden) coloured by tokens. `SpotArt kind` is used in states: `plan`, `compare`, `chart`, `error`, `infeasible`, `search`, `trust`, `busy`. |
@@ -149,7 +145,7 @@ Status never relies on colour alone: chips always carry an icon and a word.
 | `SubTabs`, `CompareTabs` | `features/compare/CompareTabs.tsx` | Pill rails for `?tab=` and for Compare/Replay routes; scroll horizontally on phones. |
 | `ChartPanel`, `EChart`, `DataTable`, `baseOption`, `chartTokens` | `charts/EChart.tsx` | Every chart has a table twin (the "Table" toggle), units in labels, gaps for missing data, and shared scales across comparisons. |
 | `MapSlot`, `MetricSwitcher`, `MapLegend`, `SecondaryMap` | `map/*` | One persistent MapLibre instance re-parented between slots. `highlightFieldIds` emphasises fields. Local assets only. |
-| `AssistantPanel`, `AssistantHeader` | `layout/AssistantPanel.tsx` | The "Ask AabFlow" slot (section 7). |
+| `AssistantPanel`, `AssistantHeader` | `layout/AssistantPanel.tsx` | The "Ask FairFlow" slot (section 7). |
 | `PilotPortrait` | `features/landing/PilotPortrait.tsx` | Still image of a pilot: Sentinel-2 display image with canals and reviewed field outlines (SVG, local). |
 
 ## 5. Patterns
@@ -247,13 +243,14 @@ Checklist:
 - [ ] Works at 390 px.
 - [ ] Add `data-tour="…"` if the tour should point at it.
 
-## 7. Assistant slot ("Ask AabFlow")
+## 7. Assistant slot ("Ask FairFlow")
 
 **Where it renders.** The top-bar button toggles `useUI().assistantOpen`.
 
-- At ≥1180 px, `AssistantPanel` docks on the right at **420 px** (`--copilot-w`), full
-  height under the top bar. It replaces the inspector and never covers Plan settings or
-  "Find the best plan" (PRD §9.3).
+- At ≥1180 px, `AssistantPanel` slides over the right edge at **420 px** (`--copilot-w`),
+  full height under the top bar, without resizing the map. It never covers Plan settings
+  or "Find the best plan" (PRD §9.3). It is closed by default; its online/offline dot reads
+  `/copilot/status`.
 - Below 1180 px it opens as a right sheet (tablet) or a 90 dvh bottom sheet (phone).
 - The slot renders a 56 px header (`AssistantHeader`), then the copilot's root
   component, `features/copilot/CopilotPanel`, which fills the remaining height (`h-full`,
@@ -349,7 +346,7 @@ no 404 is logged on normal pages.
 - **Re-run live**: solves the same settings again as a new scenario. A failed live solve
   shows its real error; it is never replaced by the saved result.
 - The finish card offers four ways out: plan it yourself, the other watercourse, ask
-  AabFlow, or add a region.
+  FairFlow, or add a region.
 - **Story mode**: while the tour runs, `MetricTile` values that have already arrived ease
   up from zero once (1.1 s). Screen readers get the final value immediately. Reduced
   motion disables it.

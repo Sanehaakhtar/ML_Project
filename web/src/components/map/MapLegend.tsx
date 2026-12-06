@@ -13,7 +13,7 @@ export function MapLegend({ metric, visuals, className }: { metric: MapMetric; v
   return (
     <div
       className={cn(
-        "pointer-events-auto w-[248px] max-w-full rounded-[12px] border border-border bg-surface/95 text-[12px] shadow-2 backdrop-blur",
+        "pointer-events-auto w-[248px] max-w-full rounded-[14px] bg-surface text-[12px] shadow-2 ring-1 ring-inset ring-ink/[0.07]",
         className,
       )}
       data-testid="map-legend"
@@ -28,7 +28,7 @@ export function MapLegend({ metric, visuals, className }: { metric: MapMetric; v
         {open ? <ChevronDown size={14} aria-hidden /> : <ChevronUp size={14} aria-hidden />}
       </button>
       {open ? (
-        <div className="flex flex-col gap-2.5 border-t border-border px-3 pb-3 pt-2.5">
+        <div className="flex flex-col gap-2.5 border-t border-ink/[0.07] px-3 pb-3 pt-2.5">
           {metric === "group" ? (
             <ul className="flex flex-col gap-1">
               {(["head", "middle", "tail"] as const).map((g) => (
@@ -63,7 +63,7 @@ export function MapLegend({ metric, visuals, className }: { metric: MapMetric; v
               {visuals.status === "loading" ? "Loading run results…" : visuals.reason ?? "No field values."}
             </p>
           )}
-          <ul className="flex flex-col gap-1 border-t border-border pt-2 text-[11px] text-ink-secondary">
+          <ul className="flex flex-col gap-1 border-t border-ink/[0.07] pt-2 text-[11px] text-ink-secondary">
             <li className="flex items-center gap-2">
               <svg width="28" height="8" aria-hidden>
                 <line x1="1" y1="4" x2="27" y2="4" stroke="var(--water)" strokeWidth="3" strokeLinecap="round" />
@@ -85,7 +85,7 @@ export function MapLegend({ metric, visuals, className }: { metric: MapMetric; v
               Flow direction/activity only
             </li>
             <li className="flex items-center gap-2">
-              <span className="inline-block h-2.5 w-2.5 rounded-full bg-[#5fbcc4] ring-2 ring-[#9a8466]" aria-hidden />
+              <span className="inline-block h-2.5 w-2.5 rounded-full bg-water-glow ring-2 ring-border-strong" aria-hidden />
               Pond (fill level schematic)
               <span className="ml-auto inline-block h-2.5 w-2.5 rotate-45 bg-warning" aria-hidden />
               Pump

@@ -59,7 +59,7 @@ describe("headline story", () => {
   it.each([
     ["tail_tradeoff", "Optimising only what exists grew 8.3% more wheat but cut the worst-off tail field from 60% to 44% of its water."],
     ["budget_efficiency", "while spending only 65% of the"],
-    ["plain_gain", "AabFlow's plan grows +18.8% more wheat than today's routine, using 65% of the budget."],
+    ["plain_gain", "FairFlow's plan grows +18.8% more wheat than today's routine, using 65% of the budget."],
   ] as const)("%s uses the server figures", (story, text) => {
     wrap(<HeadlineSentence h={headline(story)} />);
     expect(document.querySelector(`[data-story="${story}"]`)?.textContent).toContain(text);

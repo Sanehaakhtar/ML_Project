@@ -1,0 +1,437 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@500;600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+@page{size:1920px 1080px;margin:0}
+*{margin:0}
+html,body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font:32px/1.2 sans-serif;counter-reset:page}
+body>section{width:1920px!important;height:1080px!important;overflow:hidden!important;box-sizing:border-box!important;position:relative;isolation:isolate;break-after:page;page-break-after:always}
+aside{display:none!important}
+h1{font-size:96px;font-weight:600}h2{font-size:64px;font-weight:600}
+x-shape,x-connector{display:block}x-icon{display:none}
+x-shape[kind=ellipse]{border-radius:50%}x-shape[kind=diamond]{transform:rotate(45deg) scale(.72)}
+x-connector{height:2px;background:#16202C}
+.a,.f,.z{animation:none!important}
+:root {
+  --paper: #F4F1EA;
+  --ink: #10161D;
+  --sand: #E7E1D4;
+  --sand-2: #D8D0BE;
+  --text: #16202C;
+  --muted: #5E6670;
+  --accent: #D9772B;
+  --accent-text: #A5561A;
+  --water: #2F6FA8;
+  --line: #CFC8B8;
+  --on-ink: #F1EEE6;
+  --on-ink-muted: #A9B1BC;
+}
+
+body { font-family: 'Inter', Arial, sans-serif; color: var(--text); }
+
+section {
+  background: var(--paper);
+  padding: 120px 120px 140px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  counter-increment: page;
+}
+section.ink { background: var(--ink); color: var(--on-ink); }
+
+/* ---------- type ---------- */
+.eb { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-text); margin: 0 0 28px; }
+.ink .eb { color: var(--accent); }
+.disp { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 104px; line-height: 1.02; letter-spacing: -2px; color: var(--text); margin: 0; }
+.ink .disp { color: var(--on-ink); }
+.disp .acc { color: var(--accent-text); font-style: italic; }
+.ink .disp .acc { color: var(--accent); }
+.sub { font-family: 'Inter Tight', Arial, sans-serif; font-size: 40px; font-weight: 600; line-height: 1.2; letter-spacing: -0.4px; color: var(--text); margin: 0; }
+.ink .sub { color: var(--on-ink); }
+.body { font-size: 28px; line-height: 1.4; color: var(--muted); margin: 0; }
+.ink .body { color: var(--on-ink-muted); }
+.mono { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin: 0; }
+.ink .mono { color: var(--on-ink-muted); }
+.mono.acc { color: var(--accent-text); }
+.ink .mono.acc { color: var(--accent); }
+.val { font-family: 'Inter Tight', Arial, sans-serif; font-size: 26px; font-weight: 600; color: var(--text); margin: 0; }
+
+/* ---------- footer ---------- */
+.ft { position: absolute; left: 120px; top: 996px; width: 1680px; display: flex; justify-content: space-between; align-items: center; }
+.ft .mono { font-size: 24px; }
+.pn { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 500; color: var(--muted); }
+.ink .pn { color: var(--on-ink-muted); }
+.pn::after { content: counter(page); }
+
+/* ---------- pieces ---------- */
+.row { display: flex; gap: 24px; }
+.col { display: flex; flex-direction: column; gap: 12px; }
+.grow { flex: 1; }
+.chip { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 24px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--text); border: 2px solid var(--text); border-radius: 6px; padding: 8px 16px; margin: 0; }
+.chip.acc { color: var(--ink); background: var(--accent); border-color: var(--accent); }
+.img { display: block; object-fit: cover; border-radius: 6px; }
+.bar { flex-shrink: 0; }
+
+/* ---------- motion: calm and editorial ---------- */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+@keyframes fadein { from { opacity: 0; } }
+@keyframes zoomin { from { opacity: 0; transform: scale(1.06); } }
+.a { animation: rise 700ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+.f { animation: fadein 900ms ease both; animation-delay: calc(var(--i, 0) * 120ms); }
+.z { animation: zoomin 1200ms cubic-bezier(.2,.7,.2,1) both; }
+
+/* ---------- explanation pieces ---------- */
+.card { background: var(--sand); border-radius: 10px; padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; }
+.ink .card { background: #1B2430; }
+.h { font-family: 'Inter Tight', Arial, sans-serif; font-size: 30px; font-weight: 600; line-height: 1.2; color: var(--text); margin: 0; }
+.ink .h { color: var(--on-ink); }
+.t { font-size: 26px; line-height: 1.4; color: var(--muted); margin: 0; }
+.ink .t { color: var(--on-ink-muted); }
+.t b { color: var(--text); font-weight: 600; }
+.ink .t b { color: var(--on-ink); }
+.pt { display: flex; gap: 18px; align-items: flex-start; }
+.dot { width: 12px; height: 12px; border-radius: 6px; background: var(--accent); flex-shrink: 0; margin-top: 14px; }
+.nb { width: 48px; height: 48px; border-radius: 24px; background: var(--accent); color: var(--ink); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-family: 'Inter Tight', Arial, sans-serif; font-size: 26px; font-weight: 600; margin: 0; }
+.step { border-top: 2px solid var(--line); padding-top: 22px; display: flex; flex-direction: column; gap: 10px; }
+.ink .step { border-top-color: #3A4350; }
+
+/* keep text above full-bleed photos and scrims */
+section > :not([style*="position:absolute"]):not(.ft) { position: relative; z-index: 2; }
+
+</style></head><body>
+<section id="cover" class="ink" data-transition="magic" style="justify-content:flex-end">
+<img id="sat" class="z" src="../realimg/overlay.png" alt="Real Sentinel-2 satellite image of farmland on the Lower Chenab canal, Punjab, with detected field boundaries outlined" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:0;top:0;width:1080px;height:1080px;background:rgba(16,22,29,0.88)"></div>
+<p class="eb a" style="--i:1">FairFlow ML course proposal</p>
+<h1 class="disp a" style="--i:2;font-size:104px;width:880px">One canal. Thirty farms. Who gets the <span class="acc">last drop?</span></h1>
+<div class="col a" style="--i:3;gap:14px;margin-top:36px;width:880px">
+<div class="pt"><div class="dot"></div><p class="t"><b>Problem.</b> Farms at the end of the canal get the least water.</p></div>
+<div class="pt"><div class="dot"></div><p class="t"><b>Idea.</b> Use ML to predict crop yield and share water fairly.</p></div>
+<div class="pt"><div class="dot"></div><p class="t"><b>Data.</b> Satellite photos, 26 years of weather and 8,912 crop simulations from early pilot tests.</p></div>
+</div>
+<div class="row a" style="--i:4;gap:56px;margin-top:44px"><div class="col" style="gap:2px"><p class="t"><b>Saneha Akhtar</b></p><p class="mono">CMS 517085</p></div><div class="col" style="gap:2px"><p class="t"><b>Fatima Malik</b></p><p class="mono">CMS 508969</p></div><div class="col" style="gap:2px"><p class="t"><b>Munazza</b></p><p class="mono">CMS 521645</p></div></div>
+<aside>This is a real satellite image of farmland on the Lower Chenab canal in Punjab. Every outline on the right is a field, and about thirty of them share one small water channel. In one line: the problem is unequal water, our idea is to train a model that predicts crop yield and use it to plan water fairly, and all of it runs on open data. Our question: who gets the last drop, and can machine learning make that fairer?</aside>
+</section>
+<section id="place" data-transition="fade" style="padding:120px 120px 140px 1160px;justify-content:center">
+<img id="sat" src="../realimg/overlay.png" alt="Close crop of the satellite image showing the canal crossing and small strip fields" style="position:absolute;left:0;top:0;width:1040px;height:1080px;object-fit:cover">
+<p class="eb a" style="--i:1">01 The place</p>
+<h2 class="disp a" style="--i:2;font-size:96px">Water by the clock.</h2>
+<p class="t a" style="--i:3;margin-top:24px">Each farm gets water at a fixed time every week. This is called <b>warabandi</b>.</p>
+<div class="a" style="--i:4;margin-top:40px;border-left:2px solid #CFC8B8;padding-left:36px;display:flex;flex-direction:column;gap:26px">
+<div class="col" style="gap:4px"><p class="mono" style="color:#16202C">● Head</p><p class="t">Gets water first, at full flow</p></div>
+<div class="col" style="gap:4px"><p class="mono" style="color:#16202C">● Middle</p><p class="t">Gets what is left</p></div>
+<div class="col" style="gap:4px"><p class="mono acc">● Tail</p><p class="t">Gets water last, after a lot soaks away</p></div>
+</div>
+<div class="card a" style="--i:5;margin-top:36px"><p class="t"><b>So</b> one hour of water gives the last farm much less.</p></div>
+<div class="ft" style="left:1160px;width:640px"><p class="mono">About 30 farms share one canal</p><div class="pn"></div></div>
+<aside>Farmers on a watercourse take water in fixed weekly turns, a system called warabandi. Fields at the head of the channel get water first and at full flow. The middle shares what remains, and fields at the tail get whatever is left after seepage along the way. So an equal hour of time is not an equal amount of water.</aside>
+</section>
+<section id="tension" class="ink" data-transition="fade" style="justify-content:center;padding-left:320px">
+<div style="position:absolute;left:120px;top:0;width:12px;height:1080px;background:#D9772B"></div>
+<p class="eb a" style="--i:0">02 Less water</p>
+<div class="row" style="gap:100px;align-items:center">
+<div class="col" style="width:660px;gap:0">
+<p class="a" style="--i:1;font-family:'Instrument Serif',Georgia,serif;font-size:340px;line-height:0.9;letter-spacing:-8px;color:#D9772B;margin:0">22%</p>
+<p class="sub a" style="--i:2;margin-top:24px">less canal water expected in the 2026 to 2027 wheat season</p>
+</div>
+<div class="col" style="width:700px;gap:0">
+<div class="row a" style="--i:3;gap:28px;padding:28px 0;border-top:1px solid #3A4350"><p class="mono acc" style="width:60px">01</p><p class="t grow"><b>Less water</b> comes into the canal at the start.</p></div>
+<div class="row a" style="--i:4;gap:28px;padding:28px 0;border-top:1px solid #3A4350"><p class="mono acc" style="width:60px">02</p><p class="t grow"><b>The same amount soaks away</b>, so the last farm loses the most.</p></div>
+<div class="row a" style="--i:5;gap:28px;padding:28px 0;border-top:1px solid #3A4350;border-bottom:1px solid #3A4350"><p class="mono acc" style="width:60px">03</p><p class="t grow"><b>Every turn matters</b>, so a wrong guess costs more.</p></div>
+</div>
+</div>
+<div class="ft" style="left:320px;width:1480px"><p class="mono">Source: Associated Press of Pakistan, 2026</p><div class="pn"></div></div>
+<aside>And the water is shrinking. A 22 percent system-level shortage is projected for the coming Rabi wheat season in Punjab and Sindh. Less water enters at the top, but seepage along the channels does not shrink with it, so the tail farmer is the first to lose. That makes every decision about water more expensive to get wrong.</aside>
+</section>
+<section id="problem" data-transition="fade">
+<p class="eb a" style="--i:0">03 The problem</p>
+<h2 class="disp a" style="--i:1">The last farm gets <span class="acc">61%.</span></h2>
+<div class="a" style="--i:2;margin-top:64px;display:flex;width:1680px">
+<div class="bar" style="width:1025px;height:76px;background:#D9772B;border-radius:6px 0 0 6px"></div>
+<div class="bar" style="width:655px;height:76px;border:2px dashed #8A8F95;border-left:none;border-radius:0 6px 6px 0;box-sizing:border-box"></div>
+</div>
+<div class="row a" style="--i:2;width:1680px;justify-content:space-between;margin-top:16px"><p class="mono acc">Gets 61% of the water it needs</p><p class="mono">39% never arrives</p></div>
+<div class="row" style="gap:24px;margin-top:56px">
+<div class="card grow a" style="--i:3"><p class="mono acc">Reason 1</p><p class="h">Water lost on the way</p><p class="t">Water soaks into the ground before it reaches the last farm.</p></div>
+<div class="card grow a" style="--i:4"><p class="mono acc">Reason 2</p><p class="h">Fixed turns</p><p class="t">The time slots do not change with the crop, soil or weather.</p></div>
+<div class="card grow a" style="--i:5"><p class="mono acc">Reason 3</p><p class="h">Choosing by guessing</p><p class="t">Upgrades are picked without testing them first.</p></div>
+</div>
+<p class="sub a" style="--i:6;margin-top:48px"><span style="color:#A5561A">Our question.</span> Which upgrades grow more food and still give the last farm enough water?</p>
+<div class="ft"><p class="mono">Early pilot test on one canal with 30 farms</p><div class="pn"></div></div>
+<aside>In an early pilot test, the worst-off tail field receives just 61 percent of the water it needs. There are three reasons: water is lost along the channel, the turn schedule is fixed and ignores what the crop needs, and each season the committee funds upgrades such as a pond or laser levelling by debate, without testing them. Our problem is to predict how each choice changes yield, so they can fund what grows more food without hurting the tail.</aside>
+</section>
+<section id="shift" class="ink" data-transition="fade" style="justify-content:center">
+<p class="eb a" style="--i:0">04 A better way</p>
+<h2 class="disp a" style="--i:1;font-size:112px;width:1450px">What if you could test a season before spending a rupee<span style="color:#D9772B">?</span></h2>
+<div class="row" style="gap:48px;margin-top:80px">
+<div class="step grow a" style="--i:2"><p class="mono acc">Step 1</p><p class="h">Try the season first</p><p class="t">A crop simulator shows what each choice does to each field.</p></div>
+<div class="step grow a" style="--i:3"><p class="mono acc">Step 2</p><p class="h">Make it fast</p><p class="t">An ML model learns to give the same answer in milliseconds.</p></div>
+<div class="step grow a" style="--i:4"><p class="mono acc">Step 3</p><p class="h">Pick the best plan</p><p class="t">Choose the upgrades that grow the most food and are fair to all.</p></div>
+</div>
+<div class="ft"><p class="mono">FairFlow</p><div class="pn"></div></div>
+<aside>That is the shift in thinking. Instead of arguing about which upgrade to fund, we simulate the whole season first and see what each choice does. Step one is simulation, step two is a machine learning model that makes it fast, and step three is choosing the plan. The catch is speed, and that is exactly where machine learning comes in.</aside>
+</section>
+<section id="whyml" data-transition="fade">
+<p class="eb a" style="--i:0">05 Why machine learning</p>
+<h2 class="disp a" style="--i:1">From seconds to <span class="acc">milliseconds.</span></h2>
+<div class="f" style="--i:2;position:relative;width:1680px;height:280px;margin-top:48px">
+<div style="position:absolute;left:0;top:100px;width:1680px;height:2px;background:#CFC8B8"></div>
+<x-icon name="Chat" style="position:absolute;left:216px;top:0;width:48px;height:48px;color:#5E6670"></x-icon>
+<x-icon name="Cloud" style="position:absolute;left:816px;top:0;width:48px;height:48px;color:#5E6670"></x-icon>
+<x-icon name="Lightning" style="position:absolute;left:1416px;top:0;width:48px;height:48px;color:#A5561A"></x-icon>
+<x-shape kind="ellipse" style="position:absolute;left:222px;top:83px;width:36px;height:36px;background:#5E6670"></x-shape>
+<x-shape kind="ellipse" style="position:absolute;left:822px;top:83px;width:36px;height:36px;background:#5E6670"></x-shape>
+<x-shape kind="ellipse" style="position:absolute;left:1412px;top:73px;width:56px;height:56px;background:#D9772B"></x-shape>
+<p class="mono" style="position:absolute;left:40px;top:150px;width:400px;text-align:center;color:#16202C">Rule of thumb</p>
+<p class="t" style="position:absolute;left:40px;top:194px;width:400px;text-align:center">Fast but just a guess</p>
+<p class="mono" style="position:absolute;left:640px;top:150px;width:400px;text-align:center;color:#16202C">Crop simulator</p>
+<p class="t" style="position:absolute;left:640px;top:194px;width:400px;text-align:center">Correct but slow</p>
+<p class="mono acc" style="position:absolute;left:1240px;top:150px;width:400px;text-align:center">ML model</p>
+<p class="t" style="position:absolute;left:1240px;top:194px;width:400px;text-align:center">Learns from the simulator and answers fast</p>
+</div>
+<div class="row" style="gap:24px;margin-top:32px">
+<div class="card grow a" style="--i:3"><p class="mono acc">Why we need ML</p><p class="h">7,745 plans × 30 farms = 232,350 yield checks</p><p class="t">If one AquaCrop run takes about 1 second, one search takes about 64 hours. Our target is under 10 ms per check, so under 40 minutes.</p></div>
+<div class="card grow a" style="--i:4"><p class="mono acc">Water lost along the canal</p><p class="h">W<sub>farm</sub> = W<sub>head</sub> × (1 − r)<sup>d</sup></p><p class="t">AquaCrop sees one field at a time, so this rule gives each farm its water first. d is distance in km. r is the loss per km, set from our early pilot test.</p></div>
+</div>
+<div class="ft"><p class="mono">Crop simulator used: FAO AquaCrop</p><div class="pn"></div></div>
+<aside>FAO's AquaCrop simulator is accurate, but it takes seconds per run, and a real plan needs thousands of runs for every field. So we run it many times to create training data, then train a model that mimics it in milliseconds. This is called a surrogate model. The simulator still checks the final plan, so speed never costs us accuracy where it matters. A full search tests 7,745 village plans for 30 farms, which is 232,350 yield checks. That is why we need a fast model. AquaCrop also sees only one field, so we first work out how much water reaches each farm with a simple loss rule based on distance.</aside>
+</section>
+<section id="data" data-transition="fade">
+<p class="eb a" style="--i:0">06 Our data</p>
+<h2 class="disp a" style="--i:1;font-size:88px;margin-bottom:40px">Four free datasets.</h2>
+<div class="row" style="gap:24px">
+<div class="a" style="--i:2;position:relative;width:700px;height:440px;border-radius:6px;overflow:hidden">
+<img src="../realimg/s2-dec.png" alt="Sentinel-2 true-colour image of the pilot area, December 2024" style="position:absolute;left:0;top:0;width:700px;height:440px;object-fit:cover">
+<p class="mono" style="position:absolute;left:20px;top:376px;width:420px;background:#10161D;color:#F1EEE6;padding:8px 14px;border-radius:4px;box-sizing:border-box">Satellite photo</p>
+</div>
+<div class="a" style="--i:3;position:relative;width:500px;height:440px;border-radius:6px;overflow:hidden">
+<img src="../realimg/ndvi.png" alt="NDVI crop-health map of the pilot area, green for healthy crops and brown for bare land" style="position:absolute;left:0;top:0;width:500px;height:440px;object-fit:cover">
+<p class="mono" style="position:absolute;left:20px;top:376px;width:360px;background:#10161D;color:#F1EEE6;padding:8px 14px;border-radius:4px;box-sizing:border-box">Crop health map</p>
+</div>
+<div class="col" style="width:432px;gap:24px">
+<div class="a" style="--i:4;height:208px;background:#E7E1D4;border-radius:6px;padding:20px 24px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between">
+<p class="mono" style="color:#16202C">Rain in 26 seasons</p>
+<div style="display:flex;align-items:flex-end;gap:4px;height:110px">
+<div class="grow" style="height:28px;background:#2F6FA8"></div><div class="grow" style="height:30px;background:#2F6FA8"></div><div class="grow" style="height:30px;background:#2F6FA8"></div><div class="grow" style="height:28px;background:#2F6FA8"></div><div class="grow" style="height:93px;background:#2F6FA8"></div><div class="grow" style="height:26px;background:#2F6FA8"></div><div class="grow" style="height:72px;background:#2F6FA8"></div><div class="grow" style="height:67px;background:#2F6FA8"></div><div class="grow" style="height:40px;background:#2F6FA8"></div><div class="grow" style="height:13px;background:#D9772B"></div><div class="grow" style="height:31px;background:#2F6FA8"></div><div class="grow" style="height:18px;background:#2F6FA8"></div><div class="grow" style="height:65px;background:#2F6FA8"></div><div class="grow" style="height:47px;background:#2F6FA8"></div><div class="grow" style="height:99px;background:#2F6FA8"></div><div class="grow" style="height:36px;background:#2F6FA8"></div><div class="grow" style="height:23px;background:#2F6FA8"></div><div class="grow" style="height:34px;background:#2F6FA8"></div><div class="grow" style="height:55px;background:#2F6FA8"></div><div class="grow" style="height:110px;background:#D9772B"></div><div class="grow" style="height:24px;background:#2F6FA8"></div><div class="grow" style="height:24px;background:#2F6FA8"></div><div class="grow" style="height:53px;background:#2F6FA8"></div><div class="grow" style="height:17px;background:#2F6FA8"></div><div class="grow" style="height:18px;background:#2F6FA8"></div><div class="grow" style="height:26px;background:#2F6FA8"></div>
+</div>
+</div>
+<div class="a" style="--i:5;height:208px;background:#10161D;border-radius:6px;padding:20px 28px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between">
+<p class="mono" style="color:#A9B1BC">Training runs</p>
+<p style="font-family:'Instrument Serif',Georgia,serif;font-size:92px;line-height:1;color:#D9772B;margin:0">8,912</p>
+<p class="mono" style="color:#F1EEE6">of 45,619 pilot runs</p>
+</div>
+</div>
+</div>
+<div class="row a" style="--i:6;gap:24px;margin-top:24px">
+<p class="t" style="width:700px;flex-shrink:0"><b>Satellite.</b> Shows every field. A new photo every few days.</p>
+<p class="t" style="width:500px;flex-shrink:0"><b>Crop health.</b> We check our yield ranking against these real fields.</p>
+<p class="t" style="width:432px;flex-shrink:0"><b>Simulator.</b> 4,881 wheat and 4,031 cotton runs.</p>
+</div>
+<div class="ft"><p class="mono">Sources: Sentinel-2, Open-Meteo, FAO AquaCrop, OpenStreetMap</p><div class="pn"></div></div>
+<aside>Everything we use is open data. Sentinel-2 satellite images at 10-metre resolution show the fields; NDVI, computed from red and near-infrared light, shows crop health. Daily weather from Open-Meteo covers 26 seasons, and the small chart shows how much rainfall varies. We have 45,619 AquaCrop runs from early pilot work, and we train on the 8,912 that follow one clean design. We also use the crop health map to check that our yield ranking matches what we see on the real fields. OpenStreetMap gives us canals and roads for context.</aside>
+</section>
+<section id="eda" data-transition="push">
+<p class="eb a" style="--i:0">07 What the data shows</p>
+<h2 class="disp a" style="--i:1;font-size:88px">Rain changes a lot. <span class="acc">Yield levels off.</span></h2>
+<div class="row" style="gap:120px;margin-top:48px">
+<div class="col grow a" style="--i:2;gap:14px">
+<div style="height:300px;display:flex;align-items:flex-end;gap:7px;border-bottom:2px solid #16202C">
+<div class="grow" style="height:75px;background:#2F6FA8"></div><div class="grow" style="height:78px;background:#2F6FA8"></div><div class="grow" style="height:79px;background:#2F6FA8"></div><div class="grow" style="height:75px;background:#2F6FA8"></div><div class="grow" style="height:244px;background:#2F6FA8"></div><div class="grow" style="height:67px;background:#2F6FA8"></div><div class="grow" style="height:188px;background:#2F6FA8"></div><div class="grow" style="height:175px;background:#2F6FA8"></div><div class="grow" style="height:106px;background:#2F6FA8"></div><div class="grow" style="height:34px;background:#D9772B"></div><div class="grow" style="height:80px;background:#2F6FA8"></div><div class="grow" style="height:48px;background:#2F6FA8"></div><div class="grow" style="height:171px;background:#2F6FA8"></div><div class="grow" style="height:123px;background:#2F6FA8"></div><div class="grow" style="height:261px;background:#2F6FA8"></div><div class="grow" style="height:96px;background:#2F6FA8"></div><div class="grow" style="height:59px;background:#2F6FA8"></div><div class="grow" style="height:89px;background:#2F6FA8"></div><div class="grow" style="height:145px;background:#2F6FA8"></div><div class="grow" style="height:289px;background:#D9772B"></div><div class="grow" style="height:64px;background:#2F6FA8"></div><div class="grow" style="height:64px;background:#2F6FA8"></div><div class="grow" style="height:139px;background:#2F6FA8"></div><div class="grow" style="height:45px;background:#2F6FA8"></div><div class="grow" style="height:48px;background:#2F6FA8"></div><div class="grow" style="height:67px;background:#2F6FA8"></div>
+</div>
+<div class="row" style="justify-content:space-between"><p class="mono">2000</p><p class="mono">2025</p></div>
+<p class="val" style="margin-top:12px">Winter rain in each season (mm)</p>
+<p class="mono acc">Lowest 31 in 2009 &#160; Highest 263 in 2019</p>
+</div>
+<div class="col grow a" style="--i:3;gap:14px">
+<div style="height:300px;display:flex;align-items:flex-end;gap:18px;border-bottom:2px solid #16202C">
+<div class="col grow" style="gap:8px;align-items:center"><p class="val">2.8k</p><div style="width:100%;height:84px;background:#D9772B"></div></div>
+<div class="col grow" style="gap:8px;align-items:center"><p class="val">5.9k</p><div style="width:100%;height:179px;background:#2F6FA8"></div></div>
+<div class="col grow" style="gap:8px;align-items:center"><p class="val">7.3k</p><div style="width:100%;height:219px;background:#2F6FA8"></div></div>
+<div class="col grow" style="gap:8px;align-items:center"><p class="val">7.8k</p><div style="width:100%;height:237px;background:#2F6FA8"></div></div>
+<div class="col grow" style="gap:8px;align-items:center"><p class="val">8.3k</p><div style="width:100%;height:252px;background:#2F6FA8"></div></div>
+<div class="col grow" style="gap:8px;align-items:center"><p class="val">8.6k</p><div style="width:100%;height:258px;background:#2F6FA8"></div></div>
+</div>
+<div class="row" style="gap:18px"><p class="mono grow" style="text-align:center">0</p><p class="mono grow" style="text-align:center">100-200</p><p class="mono grow" style="text-align:center">200-300</p><p class="mono grow" style="text-align:center">300-400</p><p class="mono grow" style="text-align:center">400-600</p><p class="mono grow" style="text-align:center">600+</p></div>
+<p class="val" style="margin-top:12px">Wheat yield (kg/ha) by water given (mm)</p>
+<p class="mono acc">More water helps less and less</p>
+</div>
+</div>
+<div class="row" style="gap:48px;margin-top:40px">
+<div class="pt grow a" style="--i:4"><div class="dot"></div><p class="t"><b>Years are very different.</b> So we test on a year the model has not seen.</p></div>
+<div class="pt grow a" style="--i:5"><div class="dot"></div><p class="t"><b>The yield curve bends.</b> A straight line model will not fit well.</p></div>
+<div class="pt grow a" style="--i:6"><div class="dot"></div><p class="t"><b>No water means about ⅔ less yield.</b> Water really matters.</p></div>
+</div>
+<div class="ft"><p class="mono">4,881 wheat runs from early pilot tests</p><div class="pn"></div></div>
+<aside>Seasonal rain ranges from 31 millimetres in 2009 to 10 to 263 in 2019 to 20, so the model must survive very different years. Yield climbs fast as irrigation increases, from about 2,800 kilograms per hectare rainfed to over 7,000, then flattens. That bend is non-linear, which is why we expect tree-based models to beat a straight line.</aside>
+</section>
+<section id="features" data-transition="fade">
+<p class="eb a" style="--i:0">08 What the model sees</p>
+<h2 class="disp a" style="--i:1"><span class="acc">146</span> facts about each season.</h2>
+<div class="a" style="--i:2;display:flex;width:1680px;height:96px;margin-top:64px;border-radius:6px;overflow:hidden">
+<div class="bar" style="width:23px;background:#16202C"></div>
+<div class="bar" style="width:58px;background:#B9AE97"></div>
+<div class="bar" style="width:81px;background:#2F6FA8"></div>
+<div class="bar" style="width:69px;background:#5E6670"></div>
+<div class="bar" style="width:1449px;background:#D9772B;display:flex;align-items:center;padding-left:36px;box-sizing:border-box"><p class="mono" style="color:#10161D">126 facts from 14 two-week periods</p></div>
+</div>
+<div class="row" style="gap:20px;margin-top:36px">
+<div class="card grow a" style="--i:3;border-top:8px solid #16202C;padding:22px 24px"><p class="h">Farming (2)</p><p class="t" style="font-size:24px">Water use and how wet the soil is at the start</p></div>
+<div class="card grow a" style="--i:4;border-top:8px solid #B9AE97;padding:22px 24px"><p class="h">Soil (5)</p><p class="t" style="font-size:24px">How much water the soil holds and drains</p></div>
+<div class="card grow a" style="--i:5;border-top:8px solid #2F6FA8;padding:22px 24px"><p class="h">Watering (7)</p><p class="t" style="font-size:24px">How much water, how often, and the longest wait</p></div>
+<div class="card grow a" style="--i:6;border-top:8px solid #5E6670;padding:22px 24px"><p class="h">Weather (6)</p><p class="t" style="font-size:24px">Rain, drying and hot days in the season</p></div>
+<div class="card grow a" style="--i:7;border-top:8px solid #D9772B;padding:22px 24px"><p class="h">Two weeks (126)</p><p class="t" style="font-size:24px">Water, rain and heat for every two weeks</p></div>
+</div>
+<p class="chip acc a" style="--i:8;margin-top:36px;align-self:flex-start">No answer leaks into the inputs</p>
+<div class="ft"><p class="mono">The model predicts crop yield in kg per hectare</p><div class="pn"></div></div>
+<aside>Each simulation becomes one row with a yield label. Twenty features describe the season as a whole: two for management, five for soil, seven for the irrigation schedule and six for weather. The other 126 come from fourteen two-week windows, because water at flowering matters far more than water at sowing. We never feed simulator outputs such as biomass back in as inputs, because that would leak the answer.</aside>
+</section>
+<section id="segment" class="ink" data-transition="fade">
+<p class="eb a" style="--i:0">09 Model 1 finds the fields</p>
+<h2 class="disp a" style="--i:1;font-size:88px">Satellite in. <span class="acc">Fields out.</span></h2>
+<div class="row f" style="--i:2;gap:0;margin-top:40px">
+<img src="../realimg/s2-feb.png" alt="Input: raw Sentinel-2 satellite image of the pilot area" style="width:836px;height:400px;object-fit:cover;border-radius:6px 0 0 6px">
+<div class="bar" style="width:8px;height:400px;background:#D9772B"></div>
+<img src="../realimg/overlay.png" alt="Output: the same area with detected field outlines in yellow and the reviewed fields in cyan" style="width:836px;height:400px;object-fit:cover;border-radius:0 6px 6px 0">
+</div>
+<div class="row a" style="--i:3;justify-content:space-between;margin-top:20px"><p class="mono">Satellite photo, 23 Feb 2025</p><p class="mono acc">931 outlines in an early pilot test</p></div>
+<div class="row" style="gap:32px;margin-top:36px">
+<div class="pt grow a" style="--i:4"><p class="nb">1</p><p class="t">Pick a <b>clear</b> satellite photo with no clouds</p></div>
+<div class="pt grow a" style="--i:5"><p class="nb">2</p><p class="t"><b>Delineate Anything</b> draws the field borders</p></div>
+<div class="pt grow a" style="--i:6"><p class="nb">3</p><p class="t">Remove shapes that are <b>too small or strange</b></p></div>
+<div class="pt grow a" style="--i:7"><p class="nb">4</p><p class="t"><b>A person checks</b> and keeps about 30 fields</p></div>
+</div>
+<div class="ft"><p class="mono">Model used: Delineate Anything, a trained model we adjust for Punjab</p><div class="pn"></div></div>
+<aside>Our first model handles perception. We use Delineate Anything, a pretrained deep segmentation model for farm boundaries, and tune it for Punjab's narrow strip fields. On the left is the raw satellite input; on the right, our trial run found 931 outlines. Rules and a person then review them and keep about thirty clean fields.</aside>
+</section>
+<section id="algos" data-transition="fade">
+<p class="eb a" style="--i:0">10 Model 2 predicts yield</p>
+<h2 class="disp a" style="--i:1;font-size:88px">Three models. <span class="acc">One winner.</span></h2>
+<div class="row" style="gap:180px;margin-top:56px">
+<div class="col a" style="--i:2;width:440px;gap:20px">
+<svg aria-label="Scatter of points with a straight regression line" width="440" height="220" viewBox="0 0 440 220"><path d="M10 210 H430" stroke="#CFC8B8" stroke-width="2"/><g fill="#2F6FA8"><circle cx="40" cy="186" r="8"/><circle cx="80" cy="158" r="8"/><circle cx="120" cy="124" r="8"/><circle cx="165" cy="98" r="8"/><circle cx="210" cy="80" r="8"/><circle cx="255" cy="68" r="8"/><circle cx="300" cy="60" r="8"/><circle cx="345" cy="56" r="8"/><circle cx="395" cy="53" r="8"/></g><path d="M30 190 L410 40" stroke="#16202C" stroke-width="3" stroke-linecap="round"/></svg>
+<p class="mono" style="color:#16202C">Linear regression</p>
+<p class="t"><b>The simple one.</b> Easy to explain, but it cannot follow a curve.</p>
+</div>
+<div class="col a" style="--i:3;width:440px;gap:20px">
+<svg aria-label="Three small decision trees joined by plus signs, showing gradient boosting" width="440" height="220" viewBox="0 0 440 220"><path d="M10 210 H430" stroke="#CFC8B8" stroke-width="2"/><g stroke="#16202C" stroke-width="3" fill="none"><path d="M70 50 L40 110 M70 50 L100 110 M40 110 L25 170 M40 110 L55 170 M100 110 L85 170 M100 110 L115 170"/><path d="M220 50 L190 110 M220 50 L250 110 M190 110 L175 170 M190 110 L205 170 M250 110 L235 170 M250 110 L265 170"/><path d="M370 50 L340 110 M370 50 L400 110 M340 110 L325 170 M340 110 L355 170 M400 110 L385 170 M400 110 L415 170"/></g><g fill="#16202C"><circle cx="70" cy="50" r="10"/><circle cx="40" cy="110" r="8"/><circle cx="100" cy="110" r="8"/><circle cx="220" cy="50" r="10"/><circle cx="190" cy="110" r="8"/><circle cx="250" cy="110" r="8"/><circle cx="370" cy="50" r="10"/><circle cx="340" cy="110" r="8"/><circle cx="400" cy="110" r="8"/></g><g fill="#D9772B"><circle cx="25" cy="170" r="8"/><circle cx="55" cy="170" r="8"/><circle cx="85" cy="170" r="8"/><circle cx="115" cy="170" r="8"/><circle cx="175" cy="170" r="8"/><circle cx="205" cy="170" r="8"/><circle cx="235" cy="170" r="8"/><circle cx="265" cy="170" r="8"/><circle cx="325" cy="170" r="8"/><circle cx="355" cy="170" r="8"/><circle cx="385" cy="170" r="8"/><circle cx="415" cy="170" r="8"/></g><path d="M135 110 H155 M145 100 V120 M285 110 H305 M295 100 V120" stroke="#D9772B" stroke-width="4" stroke-linecap="round"/></svg>
+<p class="mono" style="color:#16202C">LightGBM</p>
+<p class="t"><b>Boosted trees.</b> Many small decision trees. Each one fixes the mistakes of the last.</p>
+</div>
+<div class="col a" style="--i:4;width:440px;gap:20px">
+<svg aria-label="A straight trend line plus one decision tree, showing a hybrid model" width="440" height="220" viewBox="0 0 440 220"><path d="M10 210 H430" stroke="#CFC8B8" stroke-width="2"/><path d="M20 180 L190 60" stroke="#16202C" stroke-width="3" stroke-linecap="round"/><path d="M220 110 H244 M232 98 V122" stroke="#16202C" stroke-width="4" stroke-linecap="round"/><g stroke="#16202C" stroke-width="3" fill="none"><path d="M345 50 L305 110 M345 50 L385 110 M305 110 L285 170 M305 110 L325 170 M385 110 L365 170 M385 110 L405 170"/></g><g fill="#16202C"><circle cx="345" cy="50" r="10"/><circle cx="305" cy="110" r="8"/><circle cx="385" cy="110" r="8"/></g><g fill="#2F6FA8"><circle cx="285" cy="170" r="8"/><circle cx="325" cy="170" r="8"/><circle cx="365" cy="170" r="8"/><circle cx="405" cy="170" r="8"/></g></svg>
+<p class="mono" style="color:#16202C">Line plus trees</p>
+<p class="t"><b>A mix.</b> A simple water line first, then trees learn what the line misses.</p>
+</div>
+</div>
+<div class="card a" style="--i:5;margin-top:44px;flex-direction:row;align-items:center;gap:40px"><p class="mono acc" style="flex-shrink:0">How we pick</p><p class="t">All three train on the same data and are tested on seasons they never saw. The lowest error wins.</p></div>
+<div class="ft"><p class="mono">We pick the winner by testing, not by opinion</p><div class="pn"></div></div>
+<aside>Linear regression is the simple model every other model must beat. LightGBM builds many small decision trees, each one fixing the errors of the last. The hybrid fits a simple water-balance line first and lets trees learn the rest; cross-validation, not opinion, picks the winner.</aside>
+</section>
+<section id="validation" class="ink" data-transition="fade">
+<p class="eb a" style="--i:0">11 How we test</p>
+<h2 class="disp a" style="--i:1;font-size:96px">The test year stays <span class="acc">locked.</span></h2>
+<div class="f" style="--i:2;display:flex;gap:8px;margin-top:80px">
+<div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div><div class="bar" style="width:56px;height:56px;background:#2F6FA8;border-radius:4px"></div>
+<div class="bar" style="width:56px;height:56px;background:#D9772B;border-radius:4px;display:flex;align-items:center;justify-content:center"><x-icon name="Lock" style="width:28px;height:28px;color:#10161D"></x-icon></div>
+<div class="bar" style="width:56px;height:56px;background:#3A4350;border-radius:4px"></div>
+</div>
+<div class="row a" style="--i:3;justify-content:space-between;margin-top:18px;width:1656px"><p class="mono">24 seasons for training and checking</p><p class="mono acc">Hidden test year</p></div>
+<p class="t a" style="--i:3;margin-top:20px;width:1400px">Data from the same year has the same weather. So we keep <b>whole years</b> apart when we test. The grey box is 2025 to 2026, the newest season, which we keep back for one last check of the full plan.</p>
+<div class="row" style="gap:0;margin-top:56px">
+<div class="col a" style="--i:4;width:420px;gap:8px"><p style="font-family:'Instrument Serif',Georgia,serif;font-size:96px;line-height:1;color:#F1EEE6;margin:0">≤ 10%</p><p class="mono">Error</p><p class="t" style="margin-top:8px;width:360px">How far off the yield guess is</p></div>
+<div class="col a" style="--i:5;width:420px;gap:8px;border-left:1px solid #3A4350;padding-left:48px"><p style="font-family:'Instrument Serif',Georgia,serif;font-size:96px;line-height:1;color:#F1EEE6;margin:0">≥ 0.90</p><p class="mono">Ranking score</p><p class="t" style="margin-top:8px;width:360px">Puts the options in the right order</p></div>
+<div class="col a" style="--i:6;width:420px;gap:8px;border-left:1px solid #3A4350;padding-left:48px"><p style="font-family:'Instrument Serif',Georgia,serif;font-size:96px;line-height:1;color:#D9772B;margin:0">≤ 3%</p><p class="mono">Yield lost</p><p class="t" style="margin-top:8px;width:360px">Yield lost if we trust its top pick</p></div>
+</div>
+<div class="ft"><p class="mono">The model must pass all three and beat the simple model</p><div class="pn"></div></div>
+<aside>A random split would cheat, because rows from the same season share the same weather. So we split by whole years: 24 seasons for leave-one-year-out cross-validation, and the 2024 to 25 season stays locked until the very end. The grey box is the newest season, 2025 to 26, which we keep back for one final check of the whole plan. The model passes only if error is at most 10 percent, ranking correlation is at least 0.9, and decision regret, the yield lost by trusting its top pick, is at most 3 percent.</aside>
+</section>
+<section id="decision" data-transition="fade">
+<p class="eb a" style="--i:0">12 From guess to plan</p>
+<h2 class="disp a" style="--i:1;font-size:88px">Predictions become a <span class="acc">fair plan.</span></h2>
+<div class="row" style="gap:0;align-items:center;margin-top:96px">
+<div class="col a" style="--i:2;width:330px;gap:16px;border:2px solid #16202C;border-radius:6px;padding:28px;box-sizing:border-box"><x-icon name="Activity" style="width:44px;height:44px;color:#16202C"></x-icon><p class="sub" style="font-size:32px">Predicted yields</p><p class="body" style="font-size:24px">for every field and choice</p></div>
+<x-connector class="f" style="--i:3;width:80px;color:#16202C;border-width:2px"></x-connector>
+<div class="col a" style="--i:3;width:330px;gap:16px;background:#10161D;border:2px solid #10161D;border-radius:6px;padding:28px;box-sizing:border-box"><x-icon name="Settings" style="width:44px;height:44px;color:#D9772B"></x-icon><p class="sub" style="font-size:32px;color:#F1EEE6">Planner</p><p class="body" style="font-size:24px;color:#A9B1BC">finds the most food</p></div>
+<x-connector class="f" style="--i:4;width:80px;color:#16202C;border-width:2px"></x-connector>
+<div class="col a" style="--i:4;width:330px;gap:16px;border:2px solid #16202C;border-radius:6px;padding:28px;box-sizing:border-box"><x-icon name="Book" style="width:44px;height:44px;color:#16202C"></x-icon><p class="sub" style="font-size:32px">Season plan</p><p class="body" style="font-size:24px">upgrades and water turns</p></div>
+<x-connector class="f" style="--i:5;width:80px;color:#16202C;border-width:2px"></x-connector>
+<div class="col a" style="--i:5;width:330px;gap:16px;border:2px solid #16202C;border-radius:6px;padding:28px;box-sizing:border-box"><x-icon name="Verified" style="width:44px;height:44px;color:#16202C"></x-icon><p class="sub" style="font-size:32px">Final check</p><p class="body" style="font-size:24px">run again in the simulator</p></div>
+</div>
+<div class="row" style="gap:48px;margin-top:64px;align-items:stretch">
+<div class="col a" style="--i:6;width:820px;gap:20px"><p class="mono" style="color:#16202C">Rules every plan must follow</p><div class="row" style="gap:14px;flex-wrap:wrap"><p class="chip">Budget</p><p class="chip">Canal turns</p><p class="chip">Ponds</p><p class="chip">Pumps</p><p class="chip acc">Fair share for the last farm</p></div></div>
+<div class="card grow a" style="--i:7"><p class="h">Why check again?</p><p class="t">The planner tries <b>7,745 plans</b>, which is <b>232,350</b> yield checks. We run the best one again in the real simulator, so we never trust the fast model alone.</p></div>
+</div>
+<div class="ft"><p class="mono">Planner built with Google OR-Tools</p><div class="pn"></div></div>
+<aside>The trained model predicts yield for every field under every schedule and upgrade option. Google OR-Tools CP-SAT then picks the combination that grows the most crop within the budget, canal turns, pond and pump limits, and a minimum fair share for the tail. Finally the exact simulator and a day-by-day water ledger confirm the plan, so we never rely on the fast model alone.</aside>
+</section>
+<section id="timeline" data-transition="push">
+<p class="eb a" style="--i:0">13 Our plan</p>
+<h2 class="disp a" style="--i:1;font-size:88px"><span class="acc">14 weeks</span> to a working model.</h2>
+<div class="col f" style="--i:2;gap:0;margin-top:40px">
+<div class="row" style="gap:0;padding-bottom:10px;border-bottom:2px solid #16202C">
+<p class="mono" style="width:360px;flex-shrink:0;color:#16202C">Week</p>
+<div class="row grow" style="gap:0"><p class="mono grow" style="text-align:center">1</p><p class="mono grow" style="text-align:center">2</p><p class="mono grow" style="text-align:center">3</p><p class="mono grow" style="text-align:center">4</p><p class="mono grow" style="text-align:center">5</p><p class="mono grow" style="text-align:center">6</p><p class="mono grow" style="text-align:center">7</p><p class="mono grow" style="text-align:center">8</p><p class="mono grow" style="text-align:center">9</p><p class="mono grow" style="text-align:center">10</p><p class="mono grow" style="text-align:center">11</p><p class="mono grow" style="text-align:center">12</p><p class="mono grow" style="text-align:center">13</p><p class="mono grow" style="text-align:center">14</p></div>
+</div>
+<div class="row" style="gap:0;align-items:center;height:50px;border-bottom:1px solid #CFC8B8"><p class="val" style="width:360px;flex-shrink:0">Collect data</p><div class="row grow" style="gap:0"><div class="bar" style="width:283px;height:28px;background:#16202C;border-radius:4px"></div></div></div>
+<div class="row" style="gap:0;align-items:center;height:50px;border-bottom:1px solid #CFC8B8"><p class="val" style="width:360px;flex-shrink:0">Study the data</p><div class="row grow" style="gap:0"><div class="bar" style="width:189px"></div><div class="bar" style="width:189px;height:28px;background:#16202C;border-radius:4px"></div></div></div>
+<div class="row" style="gap:0;align-items:center;height:50px;border-bottom:1px solid #CFC8B8"><p class="val" style="width:360px;flex-shrink:0">Build features</p><div class="row grow" style="gap:0"><div class="bar" style="width:283px"></div><div class="bar" style="width:189px;height:28px;background:#2F6FA8;border-radius:4px"></div></div></div>
+<div class="row" style="gap:0;align-items:center;height:50px;border-bottom:1px solid #CFC8B8"><p class="val" style="width:360px;flex-shrink:0">Map the fields</p><div class="row grow" style="gap:0"><div class="bar" style="width:377px"></div><div class="bar" style="width:283px;height:28px;background:#2F6FA8;border-radius:4px"></div></div></div>
+<div class="row" style="gap:0;align-items:center;height:50px;border-bottom:1px solid #CFC8B8"><p class="val" style="width:360px;flex-shrink:0">Train the model</p><div class="row grow" style="gap:0"><div class="bar" style="width:471px"></div><div class="bar" style="width:377px;height:28px;background:#D9772B;border-radius:4px"></div></div></div>
+<div class="row" style="gap:0;align-items:center;height:50px;border-bottom:1px solid #CFC8B8"><p class="val" style="width:360px;flex-shrink:0">Planner math, then build</p><div class="row grow" style="gap:0"><div class="bar" style="width:844px;height:28px;background:#D8D0BE;border-radius:4px;margin-right:4px"></div><div class="bar" style="width:189px;height:28px;background:#5E6670;border-radius:4px"></div></div></div>
+<div class="row" style="gap:0;align-items:center;height:50px;border-bottom:1px solid #CFC8B8"><p class="val" style="width:360px;flex-shrink:0">Test, report, demo</p><div class="row grow" style="gap:0"><div class="bar" style="width:1037px"></div><div class="bar" style="width:283px;height:28px;background:#5E6670;border-radius:4px"></div></div></div>
+<div class="row" style="gap:0;margin-top:20px"><div style="width:360px;flex-shrink:0"></div>
+<div style="position:relative;width:1320px;height:40px">
+<x-shape kind="diamond" style="position:absolute;left:363px;top:6px;width:28px;height:28px;background:#D9772B"></x-shape>
+<p class="mono acc" style="position:absolute;left:400px;top:4px;width:280px">Data ready</p>
+<x-shape kind="diamond" style="position:absolute;left:834px;top:6px;width:28px;height:28px;background:#D9772B"></x-shape>
+<p class="mono acc" style="position:absolute;left:871px;top:4px;width:240px">Model ready</p>
+<x-shape kind="diamond" style="position:absolute;left:1210px;top:6px;width:28px;height:28px;background:#D9772B"></x-shape>
+<p class="mono acc" style="position:absolute;left:1246px;top:4px;width:74px">Demo</p>
+</div>
+</div>
+</div>
+<div class="row" style="gap:24px;margin-top:28px">
+<div class="card grow a" style="--i:3;padding:20px 28px;gap:6px"><p class="mono acc">Week 4 Data ready</p><p class="t">Clean data and first charts</p></div>
+<div class="card grow a" style="--i:4;padding:20px 28px;gap:6px"><p class="mono acc">Week 9 Model ready</p><p class="t">Trained model and test report</p></div>
+<div class="card grow a" style="--i:5;padding:20px 28px;gap:6px"><p class="mono acc">Week 14 Demo</p><p class="t">Water plan for our canal and the report</p></div>
+</div>
+<div class="ft"><p class="mono">Light bar: Munazza writes the planner math from week 1</p><div class="pn"></div></div>
+<aside>Weeks one to four secure and explore the data, and our first milestone is a clean, ready dataset. Weeks five to nine build the features, run field segmentation, and train and tune the yield model, ending with model version one. Weeks ten to thirteen connect the optimiser and evaluate on the locked test year, and week fourteen is the final report and demo.</aside>
+</section>
+<section id="risks" data-transition="fade">
+<p class="eb a" style="--i:0">14 Risks</p>
+<h2 class="disp a" style="--i:1;font-size:88px">What could break, and <span class="acc">our fix.</span></h2>
+<div class="row" style="gap:96px;margin-top:56px">
+<div class="f" style="--i:2;position:relative;width:640px;height:540px">
+<p class="mono" style="position:absolute;left:0;top:0;width:300px;color:#16202C">Impact</p>
+<div style="position:absolute;left:0;top:44px;width:316px;height:224px;background:#E7E1D4;border-radius:6px 0 0 0"></div>
+<div style="position:absolute;left:324px;top:44px;width:316px;height:224px;background:#D8D0BE;border-radius:0 6px 0 0"></div>
+<div style="position:absolute;left:0;top:276px;width:316px;height:224px;background:#EEEAE0;border-radius:0 0 0 6px"></div>
+<div style="position:absolute;left:324px;top:276px;width:316px;height:224px;background:#E7E1D4;border-radius:0 0 6px 0"></div>
+<div style="position:absolute;left:540px;top:84px;width:60px;height:60px;border-radius:30px;background:#D9772B;display:flex;align-items:center;justify-content:center"><p class="val" style="color:#10161D">1</p></div>
+<div style="position:absolute;left:400px;top:180px;width:60px;height:60px;border-radius:30px;background:#16202C;display:flex;align-items:center;justify-content:center"><p class="val" style="color:#F1EEE6">2</p></div>
+<div style="position:absolute;left:520px;top:320px;width:60px;height:60px;border-radius:30px;background:#16202C;display:flex;align-items:center;justify-content:center"><p class="val" style="color:#F1EEE6">3</p></div>
+<div style="position:absolute;left:200px;top:120px;width:60px;height:60px;border-radius:30px;background:#16202C;display:flex;align-items:center;justify-content:center"><p class="val" style="color:#F1EEE6">4</p></div>
+<div style="position:absolute;left:80px;top:400px;width:60px;height:60px;border-radius:30px;background:#5E6670;display:flex;align-items:center;justify-content:center"><p class="val" style="color:#F1EEE6">5</p></div>
+<p class="mono" style="position:absolute;left:340px;top:510px;width:300px;text-align:right;color:#16202C">Chance</p>
+</div>
+<div class="col grow" style="gap:30px;justify-content:center">
+<div class="row a" style="--i:3;gap:24px;align-items:baseline"><p class="mono acc" style="width:40px">1</p><p class="val grow">Simulator not tuned to our area <span style="color:#5E6670;font-weight:500">so we compare plans, not exact numbers</span></p></div>
+<div class="row a" style="--i:4;gap:24px;align-items:baseline"><p class="mono" style="width:40px;color:#16202C">2</p><p class="val grow">Very unusual weather <span style="color:#5E6670;font-weight:500">so the model says no instead of guessing</span></p></div>
+<div class="row a" style="--i:5;gap:24px;align-items:baseline"><p class="mono" style="width:40px;color:#16202C">3</p><p class="val grow">No true field borders <span style="color:#5E6670;font-weight:500">so a person checks them</span></p></div>
+<div class="row a" style="--i:6;gap:24px;align-items:baseline"><p class="mono" style="width:40px;color:#16202C">4</p><p class="val grow">Model learns one year too well <span style="color:#5E6670;font-weight:500">so we test on a new year</span></p></div>
+<div class="row a" style="--i:7;gap:24px;align-items:baseline"><p class="mono" style="width:40px;color:#16202C">5</p><p class="val grow">Slow computer <span style="color:#5E6670;font-weight:500">so we use a GPU and fewer options</span></p></div>
+</div>
+</div>
+<div class="ft"><p class="mono">Dot positions are our own best guess</p><div class="pn"></div></div>
+<aside>Our biggest risk is that simulated yields are not calibrated to these districts, so we compare plans against each other rather than trusting absolute numbers. If the weather falls outside what the model has seen, it refuses to estimate instead of guessing. Field boundaries get human review, the year-based split guards against overfitting, and GPU training keeps compute manageable.</aside>
+</section>
+<section id="close" class="ink" data-transition="fade" style="justify-content:flex-end;padding-bottom:120px">
+<img class="z" src="../realimg/overlay.png" alt="The same satellite image of the Lower Chenab farmland seen on the opening slide" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover">
+<div style="position:absolute;left:0;top:440px;width:1920px;height:640px;background:rgba(16,22,29,0.88)"></div>
+<div class="row a" style="--i:0;gap:16px;margin-bottom:44px"><p class="chip" style="color:#F1EEE6;border-color:#A9B1BC">Field map</p><p class="chip" style="color:#F1EEE6;border-color:#A9B1BC">Yield model</p><p class="chip" style="color:#F1EEE6;border-color:#A9B1BC">Tested on a new year</p><p class="chip acc">Fair season plan</p></div>
+<h2 class="disp a" style="--i:1;font-size:96px;width:1600px">Goal: more food from the same water, <span class="acc">and a fair share for the last farm.</span></h2>
+<div class="row a" style="--i:2;justify-content:space-between;margin-top:56px"><p class="mono acc">Questions?</p><p class="mono">Saneha Akhtar, Fatima Malik and Munazza</p></div>
+<aside>We started with one canal and one question. With open data and a carefully validated model, we can give that village a plan that grows more food without leaving anyone at the end of the channel. Thank you; we would love your questions.</aside>
+</section>
+</body></html>

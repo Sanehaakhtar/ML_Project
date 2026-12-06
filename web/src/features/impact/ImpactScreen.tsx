@@ -18,7 +18,7 @@ import {
 import type { PlanKind } from "@/lib/api/types";
 import { formatDelta, formatMass, formatNumber, formatPKR, formatPercent, formatVolume, shortId, titleCase } from "@/lib/formatting";
 import { ChartPanel, DataTable, EChart, baseOption, chartTokens } from "@/components/charts/EChart";
-import { Chip, MetricValueView, Skeleton, StatePanel } from "@/components/status";
+import { Chip, EmptyState, MetricValueView, Skeleton, StatePanel } from "@/components/status";
 import { Button } from "@/components/ui/Button";
 import { Segmented } from "@/components/ui/primitives";
 import { SubTabs } from "@/features/compare/CompareTabs";
@@ -120,11 +120,9 @@ export function ImpactScreen() {
             }
           />
           {!sel.runId ? (
-            <div className="max-w-[620px]" data-testid="impact-empty">
-              <StatePanel state="empty" art="chart" title="Impact needs a plan" action={{ label: "Go to Plan", onClick: () => sel.go("workspace") }}>
-                Water accounts, money, fairness and global-goal indicators are computed by the server for a completed plan. Find a plan first, or open a shared link.
-              </StatePanel>
-            </div>
+            <EmptyState art="chart" title="Impact needs a plan" action={{ label: "Go to Plan", onClick: () => sel.go("workspace") }} data-testid="impact-empty">
+              Water accounts, money, fairness and global-goal indicators are computed by the server for a completed plan. Find a plan first, or open a shared link.
+            </EmptyState>
           ) : run.isLoading ? (
             <div className="grid gap-3 md:grid-cols-2" aria-busy="true" role="status" aria-label="Impact loading" data-testid="impact-loading">
               <Skeleton className="h-72" />

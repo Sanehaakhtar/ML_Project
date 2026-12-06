@@ -1,5 +1,5 @@
 {
-  "name": "aabflow-web",
+  "name": "fairflow-web",
   "private": true,
   "version": "2.0.0",
   "type": "module",
@@ -17,6 +17,7 @@
     "gen:api": "openapi-typescript ../contracts/openapi.json -o src/generated/api.ts"
   },
   "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "5.3.0",
     "@radix-ui/react-dialog": "^1.1.0",
     "@radix-ui/react-dropdown-menu": "2.1.25",
     "@radix-ui/react-popover": "^1.1.0",

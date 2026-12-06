@@ -35,7 +35,7 @@ export function PlanSeasonCard({ pilotId, version, className, initialGoal = "", 
       <CardHeader
         eyebrow="AI planner"
         title={title}
-        description="Say what you need in one sentence. AabFlow runs the whole planning investigation with its real tools and writes a one-page decision brief."
+        description="Say what you need in one sentence. FairFlow runs the whole planning investigation with its real tools and writes a one-page decision brief."
       />
       <CardBody className="flex flex-col gap-3">
         <form

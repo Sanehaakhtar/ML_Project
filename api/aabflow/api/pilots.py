@@ -4,7 +4,9 @@ uncertainty sets, interventions, evidence, and validated static package assets."
 from __future__ import annotations
 
 import sqlite3
+import threading
 from datetime import datetime
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Query
@@ -339,6 +341,18 @@ def interventions(
     )
 
 
+# A candidate library is immutable for its content hash, but scanning policies.jsonl (up to hundreds of
+# MB) takes seconds to tens of seconds, so the result is computed once per library and kept in memory
+# and in data/cache/library_instances.json (keyed by pilot, season, hash and the policies file's mtime+size).
+_LIBRARY_INSTANCES: dict[str, tuple[dict[str, str], frozenset[str]]] = {}
+_LIBRARY_INSTANCES_LOADED: set[str] = set()
+_LIBRARY_INSTANCES_LOCK = threading.Lock()
+
+
+def _library_cache_file(state: AppState) -> Path:
+    return state.catalog.root.parent / "cache" / "library_instances.json"
+
+
 def _library_instances(
     state: AppState, pilot_id: str, season_id: str
 ) -> tuple[dict[str, str], set[str]]:
@@ -346,17 +360,46 @@ def _library_instances(
 
     h = state.catalog.latest_library_hash(pilot_id, season_id)
     d = state.catalog.root / pilot_id / season_id / h
-    lib = json.loads((d / "library.json").read_text())
-    used: set[str] = set()
-    for c in lib.get("configurations", []):
-        used.update(c.get("repair_instance_ids", []))
     pol = d / "policies.jsonl"
-    if pol.exists():
-        with pol.open() as fh:
-            for line in fh:
-                if '"required_instance_ids"' in line:
-                    used.update(json.loads(line).get("required_instance_ids", []))
-    return lib.get("excluded_instances", {}) or {}, used
+    st = pol.stat() if pol.exists() else None
+    key = f"{pilot_id}/{season_id}/{h}|{st.st_mtime_ns if st else 0}|{st.st_size if st else 0}"
+    root_key = str(state.catalog.root)
+    with _LIBRARY_INSTANCES_LOCK:
+        if root_key not in _LIBRARY_INSTANCES_LOADED:
+            _LIBRARY_INSTANCES_LOADED.add(root_key)
+            try:
+                saved = json.loads(_library_cache_file(state).read_text(encoding="utf-8"))
+                for k, v in saved.items():
+                    _LIBRARY_INSTANCES[f"{root_key}|{k}"] = (v["excluded"], frozenset(v["used"]))
+            except (OSError, ValueError, KeyError, TypeError):
+                pass
+        hit = _LIBRARY_INSTANCES.get(f"{root_key}|{key}")
+        if hit is None:
+            lib = json.loads((d / "library.json").read_text())
+            used: set[str] = set()
+            for c in lib.get("configurations", []):
+                used.update(c.get("repair_instance_ids", []))
+            if st is not None:
+                with pol.open() as fh:
+                    for line in fh:
+                        if '"required_instance_ids"' in line:
+                            used.update(json.loads(line).get("required_instance_ids", []))
+            hit = (dict(lib.get("excluded_instances", {}) or {}), frozenset(used))
+            _LIBRARY_INSTANCES[f"{root_key}|{key}"] = hit
+            try:
+                out = {
+                    k.split("|", 1)[1]: {"excluded": v[0], "used": sorted(v[1])}
+                    for k, v in _LIBRARY_INSTANCES.items()
+                    if k.startswith(f"{root_key}|")
+                }
+                cf = _library_cache_file(state)
+                cf.parent.mkdir(parents=True, exist_ok=True)
+                tmp = cf.with_suffix(".tmp")
+                tmp.write_text(json.dumps(out), encoding="utf-8")
+                tmp.replace(cf)
+            except OSError:
+                pass  # the cache is an optimisation only
+    return dict(hit[0]), set(hit[1])
 
 
 @router.get("/evidence/search", response_model=EvidenceSearch)

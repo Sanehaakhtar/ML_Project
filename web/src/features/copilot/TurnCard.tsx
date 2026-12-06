@@ -186,7 +186,7 @@ export function TurnCard({ t, ctx, onRetry, onStop, latest }: { t: LiveTurn; ctx
         </p>
       </div>
       <div className="flex gap-2.5">
-        <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-water-grad text-on-water shadow-1" aria-hidden>
+        <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-water text-on-water shadow-1" aria-hidden>
           <Sparkles size={14} />
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-3">

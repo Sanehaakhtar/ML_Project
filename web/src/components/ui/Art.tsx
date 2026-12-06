@@ -7,16 +7,10 @@ import { cn } from "@/lib/cn";
 export function BrandMark({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <defs>
-        <linearGradient id="aab-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#14a9b6" />
-          <stop offset="1" stopColor="#065d67" />
-        </linearGradient>
-      </defs>
-      <rect width="32" height="32" rx="9" fill="url(#aab-g)" />
-      <path d="M5.5 21c3.3 0 3.3-2.5 6.6-2.5s3.3 2.5 6.6 2.5 3.3-2.5 6.6-2.5" fill="none" stroke="#eafcfc" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M5.5 25.5c3.3 0 3.3-2.5 6.6-2.5s3.3 2.5 6.6 2.5 3.3-2.5 6.6-2.5" fill="none" stroke="#eafcfc" strokeOpacity=".5" strokeWidth="2.2" strokeLinecap="round" />
-      <path d="M16 5.5c2.7 3.5 4.1 6 4.1 7.8a4.1 4.1 0 0 1-8.2 0c0-1.8 1.4-4.3 4.1-7.8Z" fill="#f5e8c7" />
+      <rect width="32" height="32" rx="10" fill="var(--water)" />
+      {/* a drop with one clean flow line cut through it */}
+      <path d="M16 6.2c3.9 4.7 6.2 8.2 6.2 11.2a6.2 6.2 0 0 1-12.4 0c0-3 2.3-6.5 6.2-11.2Z" fill="var(--on-water)" />
+      <path d="M9.9 18.4c2.1-1.9 4.1-1.9 6.1 0s4 1.9 6.1 0" fill="none" stroke="var(--water)" strokeWidth="1.9" strokeLinecap="round" />
     </svg>
   );
 }
@@ -25,8 +19,9 @@ export function Wordmark({ className }: { className?: string }) {
   return (
     <span className={cn("inline-flex items-center gap-2.5", className)}>
       <BrandMark className="h-8 w-8 shrink-0" />
-      <span className="display text-[21px] leading-none text-ink">
-        Aab<span className="text-water">Flow</span>
+      <span className="font-display text-[26px] leading-none tracking-[-0.015em] text-ink">
+        <span className="font-bold">Fair</span>
+        <span className="font-medium italic text-water">Flow</span>
       </span>
     </span>
   );

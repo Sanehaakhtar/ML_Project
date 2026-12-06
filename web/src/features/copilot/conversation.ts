@@ -303,7 +303,7 @@ function stopStream(turnId: string) {
 
 /* ------------------------------------------------------------------ sessions */
 
-const storageKey = (pilotKey: string) => `aabflow-copilot-session:${pilotKey}`;
+const storageKey = (pilotKey: string) => `fairflow-copilot-session:${pilotKey}`;
 function rememberSession(pilotKey: string, id: string | null) {
   try {
     if (id) sessionStorage.setItem(storageKey(pilotKey), id);

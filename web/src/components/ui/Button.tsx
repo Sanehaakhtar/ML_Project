@@ -9,23 +9,23 @@ export type ButtonVariant = "primary" | "hero" | "secondary" | "ghost" | "subtle
 export type ButtonSize = "sm" | "md" | "lg" | "xl";
 
 const base =
-  "relative inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap select-none transition-[background-color,color,border-color,box-shadow,transform,opacity] duration-150 ease-out disabled:cursor-not-allowed disabled:opacity-55 active:translate-y-px focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
+  "relative inline-flex items-center justify-center gap-2 font-semibold tracking-[-0.005em] whitespace-nowrap select-none transition-[background-color,color,border-color,box-shadow,transform,opacity] duration-200 ease-out disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus";
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-water text-on-water shadow-1 hover:bg-water-deep disabled:hover:bg-water [&_svg]:opacity-95",
-  hero: "bg-water-grad text-on-water shadow-glow hover:brightness-[1.06] hover:shadow-3 disabled:hover:brightness-100",
-  secondary: "bg-surface text-ink border border-border-strong/55 shadow-1 hover:bg-surface-muted hover:border-border-strong",
+  primary: "bg-water-soft text-water-deep hover:bg-[color-mix(in_srgb,var(--water)_16%,var(--water-soft))] disabled:hover:bg-water-soft",
+  hero: "bg-water text-on-water shadow-glow hover:bg-water-deep hover:shadow-2 disabled:hover:bg-water",
+  secondary: "bg-transparent text-ink-secondary ring-1 ring-inset ring-ink/[0.09] hover:bg-surface-muted hover:text-ink hover:ring-ink/15",
   ghost: "text-ink-secondary hover:text-ink hover:bg-surface-muted",
   subtle: "bg-surface-muted text-ink hover:bg-surface-sunken",
-  danger: "bg-surface text-danger border border-danger/40 hover:bg-danger-soft",
+  danger: "bg-surface text-danger border border-danger/30 hover:bg-danger-soft",
   inverse: "bg-ink text-canvas hover:opacity-90",
 };
 
 const sizes: Record<ButtonSize, string> = {
-  sm: "h-8 px-3 text-[13px] rounded-[9px]",
-  md: "h-9 px-3.5 text-sm rounded-[10px]",
-  lg: "h-11 px-5 text-[15px] rounded-[12px]",
-  xl: "h-13 px-6 text-[16px] font-semibold rounded-[14px]",
+  sm: "h-8 px-3 text-[12.5px] rounded-[9px]",
+  md: "h-9 px-3.5 text-[13px] rounded-[10px]",
+  lg: "h-11 px-5 text-[14.5px] rounded-[12px]",
+  xl: "h-13 px-6 text-[15.5px] rounded-[14px]",
 };
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {

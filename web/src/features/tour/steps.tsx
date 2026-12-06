@@ -356,7 +356,7 @@ function TrustBody() {
 function FinishBody() {
   return (
     <p>
-      That was a saved, real result. Everything you saw is live: change any setting, pick the other watercourse or season, run new plans and tests, or ask AabFlow in plain words.
+      That was a saved, real result. Everything you saw is live: change any setting, pick the other watercourse or season, run new plans and tests, or ask FairFlow in plain words.
     </p>
   );
 }

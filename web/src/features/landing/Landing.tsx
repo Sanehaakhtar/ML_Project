@@ -1,5 +1,5 @@
 /**
- * Landing (`/`): what AabFlow is in one sentence, the guided tour, and the published
+ * Landing (`/`): what FairFlow is in one sentence, the guided tour, and the published
  * watercourses shown as their real imagery with AI-drawn field boundaries.
  */
 import { Link, useNavigate } from "react-router";
@@ -48,7 +48,7 @@ export function Landing({ pilots, notFound }: { pilots: ReturnType<typeof usePil
       <main>
         {/* hero */}
         <section className="relative">
-          <div className="bg-dawn absolute inset-0 -z-10" aria-hidden />
+          <div className="absolute inset-0 -z-10 bg-surface-muted/60" aria-hidden />
           <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-4 pb-14 pt-8 md:px-8 md:pt-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
             <div className="animate-rise">
               <p className="eyebrow flex items-center gap-2 text-water-deep">
@@ -56,7 +56,7 @@ export function Landing({ pilots, notFound }: { pilots: ReturnType<typeof usePil
               </p>
               <h1 className="display mt-4 max-w-[13ch] text-[46px] leading-[1.02] text-ink md:text-[68px]">Test the season before you spend.</h1>
               <p className="mt-5 max-w-[56ch] text-[17px] leading-relaxed text-ink-secondary">
-                A watercourse committee can fund only some of the improvements its farmers need. AabFlow's AI shows what each choice changes, what it costs, and which fields
+                A watercourse committee can fund only some of the improvements its farmers need. FairFlow's AI shows what each choice changes, what it costs, and which fields
                 downstream would still go short, before any money is spent.
               </p>
               <AskBox className="mt-7 max-w-[640px]" fallbackHref={first ? pilotHref(first) : null} />
@@ -102,13 +102,13 @@ export function Landing({ pilots, notFound }: { pilots: ReturnType<typeof usePil
                 <figure className="relative mx-auto aspect-square w-full max-w-[540px] overflow-hidden rounded-[28px] border border-border bg-ink shadow-3">
                   <PilotPortrait pilotId={first.pilot_id} version={first.pilot_version} />
                   <figcaption className="absolute inset-x-3 bottom-3 flex flex-wrap items-end justify-between gap-2">
-                    <span className="glass rounded-[14px] border border-white/20 px-3.5 py-2.5 shadow-2">
+                    <span className="rounded-[14px] bg-surface border border-white/20 px-3.5 py-2.5 shadow-2">
                       <span className="block text-[13.5px] font-semibold text-ink">{first.name}</span>
                       <span className="block text-[12px] text-ink-secondary">
                         {first.field_count ?? "—"} fields drawn by AI on Sentinel-2{first.imagery?.[0] ? ` · ${formatDate(first.imagery[0].acquired_at)}` : ""}
                       </span>
                     </span>
-                    <span className="glass inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-[12px] font-medium text-ink shadow-2">
+                    <span className="inline-flex bg-surface items-center gap-1.5 rounded-full border border-white/20 px-3 py-1.5 text-[12px] font-medium text-ink shadow-2">
                       <span className="h-2.5 w-2.5 rounded-sm bg-wheat" aria-hidden /> tail-end fields
                     </span>
                   </figcaption>
@@ -150,7 +150,7 @@ export function Landing({ pilots, notFound }: { pilots: ReturnType<typeof usePil
             <h2 id="how-h" className="display text-[30px] leading-tight text-ink md:text-[36px]">
               Five questions, one honest answer each
             </h2>
-            <p className="mt-2 max-w-[64ch] text-[15px] text-ink-secondary">AabFlow walks you through the questions a committee actually asks. Every number comes from an executed model run you can trace.</p>
+            <p className="mt-2 max-w-[64ch] text-[15px] text-ink-secondary">FairFlow walks you through the questions a committee actually asks. Every number comes from an executed model run you can trace.</p>
             <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {JOURNEY.map((j, i) => (
                 <li key={j.screen} className="animate-rise" style={{ animationDelay: `${i * 60}ms` }}>

@@ -116,12 +116,21 @@ class PilotRepository:
         self.root = Path(pilots_dir)
         self._cache: dict[tuple[str, str], tuple[float, PilotPackage]] = {}
         self._lock = threading.Lock()
+        self._index_cache: tuple[tuple[int, int], list[dict[str, Any]]] | None = None
 
     # ----------------------------------------------------------------- index
     def index(self) -> list[dict[str, Any]]:
         p = self.root / "index.json"
-        if not p.exists():
+        try:
+            st = p.stat()
+        except OSError:
             return []
+        # Every request asks for the index several times; re-reading it and re-checking each pilot.json
+        # is slow on bind-mounted volumes, so the filtered rows are reused until index.json changes.
+        stamp = (st.st_mtime_ns, st.st_size)
+        with self._lock:
+            if self._index_cache and self._index_cache[0] == stamp:
+                return [dict(r) for r in self._index_cache[1]]
         raw = _read_json(p)
         rows = raw.get("pilots", []) if isinstance(raw, dict) else raw
         out = []
@@ -130,7 +139,9 @@ class PilotRepository:
                 continue
             if (self.root / r["pilot_id"] / r["pilot_version"] / "pilot.json").exists():
                 out.append(r)
-        return out
+        with self._lock:
+            self._index_cache = (stamp, out)
+        return [dict(r) for r in out]
 
     def versions(self, pilot_id: str) -> list[str]:
         return [r["pilot_version"] for r in self.index() if r["pilot_id"] == pilot_id]

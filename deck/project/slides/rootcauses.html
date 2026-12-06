@@ -1,0 +1,31 @@
+<section id="rootcauses" data-transition="fade">
+<p class="eyebrow">Root causes</p>
+<h2 class="title">Three data and decision gaps stop committees from making fair, evidence-based choices</h2>
+<hr class="rule">
+<div class="row" style="gap:0;align-items:stretch">
+<div class="f" style="--i:0;width:340px;background:#14213D;padding:32px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:16px">
+<p style="font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#F2A65E;margin:0">Symptom</p>
+<p style="font-size:32px;font-weight:700;line-height:1.25;color:#F4F6F9;margin:0">Upgrade money is spent without knowing who gains, who loses, or whether it survives a dry year</p>
+</div>
+<div class="f" style="--i:0;width:72px;display:flex;align-items:center;justify-content:center"><x-shape kind="arrow-right" style="width:48px;height:28px;background:#A9B2BF"></x-shape></div>
+<div class="col grow" style="gap:16px">
+<div class="row card flat a" style="--i:1;flex-direction:row;align-items:center;gap:24px;padding:22px 28px">
+<div class="icbox"><x-icon name="Globe" class="ic"></x-icon></div>
+<div class="col grow" style="gap:6px"><p class="h3">No digital map of fields</p><p class="txt">Field boundaries are not digitised, so each field’s water and yield cannot be modelled.</p></div>
+<p class="pill" style="width:330px;box-sizing:border-box">→ Satellite segmentation</p>
+</div>
+<div class="row card flat a" style="--i:2;flex-direction:row;align-items:center;gap:24px;padding:22px 28px">
+<div class="icbox"><x-icon name="Clock" class="ic"></x-icon></div>
+<div class="col grow" style="gap:6px"><p class="h3">Crop simulation is too slow to explore live</p><p class="txt">An exact AquaCrop run per schedule takes seconds; thousands of options per field need a fast estimator.</p></div>
+<p class="pill" style="width:330px;box-sizing:border-box">→ LightGBM yield surrogate</p>
+</div>
+<div class="row card flat a" style="--i:3;flex-direction:row;align-items:center;gap:24px;padding:22px 28px">
+<div class="icbox acc"><x-icon name="Users" class="ic"></x-icon></div>
+<div class="col grow" style="gap:6px"><p class="h3">No fairness or bad-year test</p><p class="txt">Plans are judged on total yield; tail-end losses and dry-year failure are never checked.</p></div>
+<p class="pill acc" style="width:330px;box-sizing:border-box">→ Constrained optimiser</p>
+</div>
+</div>
+</div>
+<div class="footer"><p class="brand">AabFlow</p><p class="src grow">Source: AabFlow problem analysis; README “Honest limits” and pitch evidence</p><div class="pg"></div></div>
+<aside>Why does this happen? We traced it to three gaps. First, there is no digital map of the fields along a watercourse, so you cannot model each field’s water or yield. We address that with satellite image segmentation. Second, crop simulation models like FAO’s AquaCrop are accurate but take seconds per run, and a real plan needs thousands of schedule options per field. That is why we trained a fast machine-learning surrogate. Third, even when a plan is computed, it is judged on total yield only. Nobody checks the tail farmer or whether the plan still works in a dry year or a canal cut. That is what our constrained optimiser adds. Each gap maps to one engine on the next slide.</aside>
+</section>
