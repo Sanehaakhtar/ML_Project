@@ -49,7 +49,7 @@ export function Landing({ pilots, notFound }: { pilots: ReturnType<typeof usePil
         {/* hero */}
         <section className="relative">
           <div className="absolute inset-0 -z-10 bg-surface-muted/60" aria-hidden />
-          <div className="mx-auto grid max-w-[1280px] items-center gap-10 px-4 pb-14 pt-8 md:px-8 md:pt-14 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-14">
+          <div className="mx-auto grid max-w-[1280px] items-start gap-12 px-4 pb-14 pt-8 md:px-8 md:pt-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-20">
             <div className="animate-rise">
               <p className="eyebrow flex items-center gap-2 text-water-deep">
                 <span className="h-px w-6 bg-water" aria-hidden /> Irrigation planning for watercourse committees
@@ -97,7 +97,7 @@ export function Landing({ pilots, notFound }: { pilots: ReturnType<typeof usePil
               </ul>
             </div>
 
-            <div className="relative animate-[pop_420ms_var(--ease-out)_both] [animation-delay:120ms]">
+            <div className="relative animate-[pop_420ms_var(--ease-out)_both] [animation-delay:120ms] lg:px-6 lg:py-2">
               {first ? (
                 <figure className="relative mx-auto aspect-square w-full max-w-[540px] overflow-hidden rounded-[28px] border border-border bg-ink shadow-3">
                   <PilotPortrait pilotId={first.pilot_id} version={first.pilot_version} />

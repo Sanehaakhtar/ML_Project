@@ -12,6 +12,14 @@ test("local default and validated remote origin", () => {
   }
 });
 
+test("without a separate backend, third-party tiles are never sent with credentials", async () => {
+  vi.stubEnv("VITE_BACKEND_ORIGIN", "");
+  vi.resetModules();
+  const u = await import("./urls");
+  expect(u.backendCredentials("https://ibasemaps-api.arcgis.com/tile/1/2/3")).toBe("same-origin");
+  expect(u.backendMapRequest("/assets/dem.png")).toEqual({ url: "/assets/dem.png", credentials: "same-origin" });
+});
+
 test("split origin resolves API, assets, report links and SSE bases", async () => {
   vi.stubEnv("VITE_BACKEND_ORIGIN", "https://api.example.com");
   vi.resetModules();

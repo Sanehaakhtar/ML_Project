@@ -27,10 +27,12 @@ export function apiRequestUrl(path: string): string {
   return backendUrl(path);
 }
 
-/** Include same-site Cloudflare Access cookies only on requests to our backend. */
+/** Include same-site Cloudflare Access cookies only on requests to our backend.
+ * Third-party tiles (Esri) answer `Access-Control-Allow-Origin: *`, which the browser rejects for "include";
+ * a same-origin backend gets its cookies with "same-origin" anyway. */
 export function backendCredentials(url: string): "include" | "same-origin" {
   const resolved = backendUrl(url);
-  if (!BACKEND_ORIGIN || resolved === BACKEND_ORIGIN || resolved.startsWith(`${BACKEND_ORIGIN}/`)) return "include";
+  if (BACKEND_ORIGIN && (resolved === BACKEND_ORIGIN || resolved.startsWith(`${BACKEND_ORIGIN}/`))) return "include";
   return "same-origin";
 }
 

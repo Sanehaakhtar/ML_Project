@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from datetime import date
 from typing import Any, Literal
 
@@ -436,10 +437,11 @@ async def describe_job(ctx: ToolCtx, job: dict[str, Any]) -> dict[str, Any]:
             out["run"] = run_summary(view, rev)
             ctx.session_ids.add(ref)
         elif op.startswith("analysis."):
+            aid = analysis_id_of(ref)
             try:
-                out["analysis"] = await analysis_summary(ctx, ref)
+                out["analysis"] = await analysis_summary(ctx, aid)
             except RouteUnavailable:
-                out["analysis_id"] = ref
+                out["analysis_id"] = aid
         elif op == "report":
             try:
                 rep = await ctx.backend.get(f"/reports/{ref}")
@@ -464,6 +466,19 @@ async def describe_job(ctx: ToolCtx, job: dict[str, Any]) -> dict[str, Any]:
             "NOT_IN_CONVERSATION", f"job {job['job_id']} was not started in this conversation"
         )
     return out
+
+
+def analysis_id_of(result_ref: str) -> str:
+    """Analysis jobs store a JSON summary ({"analysis_id": ..., "child_run_ids": [...]}) as their
+    result_ref; older or plain refs are the analysis ID itself."""
+    if result_ref.lstrip().startswith("{"):
+        try:
+            aid = json.loads(result_ref).get("analysis_id")
+        except ValueError:
+            return result_ref
+        if isinstance(aid, str) and aid:
+            return aid
+    return result_ref
 
 
 async def analysis_summary(ctx: ToolCtx, analysis_id: str) -> dict[str, Any]:
