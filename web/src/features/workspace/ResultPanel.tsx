@@ -153,16 +153,21 @@ function SavedBanner({ run, request, onAdopt }: { run: RunResult; request: Retur
 function NoPlanAnswer({ run }: { run: RunResult }) {
   const diag = run.outcome === "no_plan" ? run : null;
   const infeasible = run.solver_status === "INFEASIBLE";
+  // The water check also fails when this machine simply lacks the saved crop simulations: say that instead.
+  const failed = run.outcome === "invalid_plan" ? run.physical_validation.residuals.filter((r) => !r.passed) : [];
+  const noCropFiles = failed.length > 0 && failed.every((r) => r.detail?.includes("crop outcome artifact missing"));
   return (
     <div className="flex flex-col gap-3" data-testid="no-plan">
       <div className="flex items-start gap-3">
         <SpotArt kind={infeasible ? "infeasible" : run.outcome === "invalid_plan" ? "error" : "search"} />
         <div>
           <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-ink">
-            {run.outcome === "invalid_plan" ? "This result failed its water check" : infeasible ? "No plan can meet every rule you set" : "No plan found yet"}
+            {noCropFiles ? "Crop-model files are missing" : run.outcome === "invalid_plan" ? "This result failed its water check" : infeasible ? "No plan can meet every rule you set" : "No plan found yet"}
           </h3>
           <p className="mt-1 text-[13px] leading-relaxed text-ink-secondary">
-            {run.outcome === "invalid_plan"
+            {noCropFiles
+              ? "This computer does not have the crop simulations for this watercourse and season, so the plan cannot be checked and none is shown. Build them with scripts/science_build_libraries.py, or copy data/experiments from a teammate."
+              : run.outcome === "invalid_plan"
               ? "The solver's best answer did not balance when every litre was re-traced day by day, so no recommendation is shown."
               : infeasible
                 ? "Usually a protection level is set higher than the water can reach, or the budgets are too tight. Lower the protection level or raise a budget, then run again."

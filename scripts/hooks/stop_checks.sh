@@ -12,8 +12,17 @@ py=$(echo "$changed" | grep -E '^(api|tests|scripts)/.*\.py$|^pyproject\.toml$' 
 web=$(echo "$changed" | grep -E '^web/' || true)
 fail=0 log=""
 
+# `make test` where make exists; on Windows (no make) run the same command the Makefile runs.
+run_py_tests() {
+  if command -v make >/dev/null 2>&1; then
+    make -s test
+  else
+    docker compose run --rm --no-deps -T api pytest -q --ignore=tests/scientific
+  fi
+}
+
 if [[ -n "$py" ]]; then
-  out=$(make -s test 2>&1) || { fail=1; log+=$'\n== make test failed ==\n'"$(echo "$out" | grep -v -E '^ ?Container ' | tail -n 40)"; }
+  out=$(run_py_tests 2>&1) || { fail=1; log+=$'\n== python tests failed ==\n'"$(echo "$out" | grep -v -E '^ ?Container ' | tail -n 40)"; }
 fi
 if [[ -n "$web" ]]; then
   out=$(docker compose run --rm --no-deps -T web sh -c "npm run -s typecheck && npm run -s test" 2>&1) \

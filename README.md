@@ -82,6 +82,17 @@ You need **Docker** (Engine and Compose v2) and `make`. Nothing else is installe
 make up               # API http://127.0.0.1:8000 · UI http://127.0.0.1:5173
 ```
 
+On **Windows** you only need Docker Desktop (no `make`). From the project folder:
+
+```powershell
+.\start
+```
+
+This starts Docker Desktop if needed, runs the API and UI and opens the browser. Also:
+`.\start restart` (after editing code), `.\start stop`, `.\start logs`, `.\start test`.
+The candidate libraries (`data/libraries/**/policies.jsonl`) and the crop simulations
+(`data/experiments/`) are not in git; copy both from a teammate or build them before solving.
+
 To use the copilot, put `OPENAI_API_KEY` in `.env`. Without a key, everything except chat
 still works offline.
 

@@ -1,6 +1,9 @@
 # Ensure LF line endings across all platforms so models and scripts load properly in Docker
 * text=auto eol=lf
 
+# Windows batch files need CRLF or cmd.exe misreads labels
+*.cmd text eol=crlf
+
 # LightGBM booster model files require LF line endings
 data/models/**/*.txt text eol=lf
 
