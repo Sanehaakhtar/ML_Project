@@ -1,0 +1,108 @@
+{
+ "parameters": {
+  "CCx": 0.8751,
+  "WP": 6.2224,
+  "HI0": 0.4415
+ },
+ "district": "Toba Tek Singh",
+ "weather_point": "toba_tek_singh",
+ "soil": {
+  "sand": 41.96666717529297,
+  "clay": 24.46666717529297,
+  "soc": 0.628333330154419
+ },
+ "canopy": {
+  "CCx": 0.8751,
+  "ndvi_peak_median": 0.8374,
+  "wheat_pixels": 462655
+ },
+ "grain_moisture": 0.12,
+ "fit_seasons": [
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020
+ ],
+ "test_seasons": [
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "fit": {
+  "mae_t_ha": 0.13432756071784566,
+  "bias_t_ha": -0.01502563860444687
+ },
+ "test": {
+  "mae_t_ha": 0.23686948702632615,
+  "bias_t_ha": -0.20023164831639262
+ },
+ "default_test": {
+  "mae_t_ha": 5.838865549600632,
+  "bias_t_ha": 5.838865549600632
+ },
+ "seasons": [
+  {
+   "season": 2015,
+   "observed_t_ha": 3.378,
+   "default_t_ha": 9.319449246357998,
+   "calibrated_t_ha": 3.3781926292143614
+  },
+  {
+   "season": 2016,
+   "observed_t_ha": 3.52,
+   "default_t_ha": 9.268506334203053,
+   "calibrated_t_ha": 3.36881184086147
+  },
+  {
+   "season": 2017,
+   "observed_t_ha": 3.385,
+   "default_t_ha": 8.934073031710652,
+   "calibrated_t_ha": 3.2636457731003166
+  },
+  {
+   "season": 2018,
+   "observed_t_ha": 3.366,
+   "default_t_ha": 10.095008361603439,
+   "calibrated_t_ha": 3.6572466618336184
+  },
+  {
+   "season": 2019,
+   "observed_t_ha": 3.507,
+   "default_t_ha": 9.863199398711464,
+   "calibrated_t_ha": 3.573466475292217
+  },
+  {
+   "season": 2020,
+   "observed_t_ha": 3.468,
+   "default_t_ha": 9.012934583596676,
+   "calibrated_t_ha": 3.292482788071336
+  },
+  {
+   "season": 2021,
+   "observed_t_ha": 3.339,
+   "default_t_ha": 9.366493301150998,
+   "calibrated_t_ha": 3.412275677419867
+  },
+  {
+   "season": 2022,
+   "observed_t_ha": 3.611,
+   "default_t_ha": 9.39759133956457,
+   "calibrated_t_ha": 3.41557267978084
+  },
+  {
+   "season": 2023,
+   "observed_t_ha": 3.8,
+   "default_t_ha": 9.951892966931908,
+   "calibrated_t_ha": 3.6233281476943553
+  },
+  {
+   "season": 2024,
+   "observed_t_ha": 3.904,
+   "default_t_ha": 9.293484590755055,
+   "calibrated_t_ha": 3.401896901839367
+  }
+ ]
+}

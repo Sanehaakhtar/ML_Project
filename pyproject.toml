@@ -1,72 +1,62 @@
 [project]
 name = "aabflow"
-version = "2.0.0"
-description = "AabFlow v2: irrigation and canal water-allocation planner"
-requires-python = ">=3.11,<3.12"
+version = "0.1.0"
+description = "Map canal-irrigated fields from satellite imagery and plan watercourse turns with a crop-model-trained yield model."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = "AGPL-3.0-only"
 dependencies = [
-    # Crop science (T1.2): engine pinned exactly
-    "aquacrop==3.1.0",
-    "numpy",
-    "pandas",
-    # Discrete decisions
-    "ortools",
-    # GIS
-    "geopandas",
-    "shapely>=2",
-    "pyproj",
-    "pyarrow",
-    # Raster acquisition
-    "rasterio",
-    "pystac-client",
-    "httpx",
-    "requests",
-    # Surrogate
-    "lightgbm",
-    "scikit-learn",
-    # API / schema
-    "fastapi",
-    "pydantic>=2",
-    "uvicorn[standard]",
-    "sse-starlette",
-    "python-multipart",
-    # Copilot (implemented last, M7)
-    "openai",
-    "python-dotenv",
+  "aquacrop==3.1.0",
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "pyarrow>=17",
+  "scipy>=1.13",
+  "geopandas>=1.0",
+  "shapely>=2.0",
+  "pyproj>=3.6",
+  "rasterio>=1.4",
+  "rioxarray>=0.17",
+  "xarray>=2024.9",
+  "netcdf4>=1.7",
+  "pystac-client>=0.8",
+  "odc-stac>=0.3.10",
+  "httpx>=0.27",
+  "lightgbm>=4.5",
+  "scikit-learn>=1.5",
+  "optuna>=4.0",
+  "shap>=0.46",
+  "ortools>=9.11",
+  "joblib>=1.4",
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "typer>=0.12",
+  "pyyaml>=6.0",
+  "tqdm>=4.66",
+  "pillow>=13.0.0",
+  "matplotlib>=3.11.2",
 ]
 
+[project.scripts]
+aab = "aabflow.cli:app"
+
 [dependency-groups]
-dev = [
-    "pytest",
-    "pytest-asyncio",
-    "hypothesis",
-    "ruff",
-]
+dev = ["pytest>=8.3", "ruff>=0.6", "dvc>=3.55"]
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["api/aabflow"]
-
-[tool.uv]
-default-groups = ["dev"]
-# Resolve only releases at least ~2 weeks old (reproducible, no same-day breakage).
-exclude-newer = "2026-09-26T00:00:00Z"
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-pythonpath = ["api"]
-markers = [
-    "scientific: runs the real crop engine (slow)",
-    "network: needs internet access",
-]
+packages = ["src/aabflow"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py311"
-src = ["api", "tests"]
+target-version = "py312"
 
-[tool.ruff.lint.per-file-ignores]
-# Tests build naive datetimes on purpose to prove they are rejected.
-"tests/**" = ["DTZ001"]
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "NPY"]
+# The formatter keeps code within line-length; it does not split strings or comments.
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

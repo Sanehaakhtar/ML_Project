@@ -1,19 +1,17 @@
-# Ensure LF line endings across all platforms so models and scripts load properly in Docker
+# LF everywhere: LightGBM models and shell scripts break with CRLF
 * text=auto eol=lf
 
 # Windows batch files need CRLF or cmd.exe misreads labels
 *.cmd text eol=crlf
+*.bat text eol=crlf
 
-# LightGBM booster model files require LF line endings
-data/models/**/*.txt text eol=lf
-
-# Binary data files
 *.parquet binary
+*.tif binary
 *.png binary
 *.jpg binary
-*.jpeg binary
 *.webp binary
-*.gpkg binary
-*.pt binary
-*.sqlite binary
-*.sqlite3 binary
+*.woff2 binary
+
+# Generated files: keep them out of diffs and language statistics
+web/dist/** linguist-generated -diff
+*.geojson linguist-generated -diff

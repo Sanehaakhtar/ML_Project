@@ -1,0 +1,385 @@
+{
+ "all": {
+  "cut20/aabflow_a0": {
+   "production_t": 6216.5653,
+   "mean_yield_t_ha": 1.982,
+   "worst_ry": 0.3864,
+   "p10_ry": 0.482,
+   "tail_head_ratio": 0.6899,
+   "outlet_m3": 5291143.4621,
+   "kg_per_m3": 1.1754,
+   "production_vs_warabandi": 0.3313
+  },
+  "cut20/aabflow_a08": {
+   "production_t": 6138.4825,
+   "mean_yield_t_ha": 1.9571,
+   "worst_ry": 0.3951,
+   "p10_ry": 0.4974,
+   "tail_head_ratio": 0.812,
+   "outlet_m3": 4881079.2508,
+   "kg_per_m3": 1.2584,
+   "production_vs_warabandi": 0.3146
+  },
+  "cut20/equal_depth": {
+   "production_t": 5121.8505,
+   "mean_yield_t_ha": 1.633,
+   "worst_ry": 0.4228,
+   "p10_ry": 0.4959,
+   "tail_head_ratio": 0.9915,
+   "outlet_m3": 4813794.0408,
+   "kg_per_m3": 1.0622,
+   "production_vs_warabandi": 0.0969
+  },
+  "cut20/hindsight": {
+   "production_t": 6234.8795,
+   "mean_yield_t_ha": 1.9879,
+   "worst_ry": 0.392,
+   "p10_ry": 0.4944,
+   "tail_head_ratio": 0.8296,
+   "outlet_m3": 5157784.3795,
+   "kg_per_m3": 1.2003,
+   "production_vs_warabandi": 0.3353
+  },
+  "cut20/warabandi": {
+   "production_t": 4669.3943,
+   "mean_yield_t_ha": 1.4887,
+   "worst_ry": 0.354,
+   "p10_ry": 0.4356,
+   "tail_head_ratio": 0.895,
+   "outlet_m3": 5215640.5981,
+   "kg_per_m3": 0.8923,
+   "production_vs_warabandi": 0.0
+  },
+  "cut20/warabandi_pooled": {
+   "production_t": 5236.5258,
+   "mean_yield_t_ha": 1.6695,
+   "worst_ry": 0.3795,
+   "p10_ry": 0.4866,
+   "tail_head_ratio": 0.8741,
+   "outlet_m3": 4130657.0228,
+   "kg_per_m3": 1.2628,
+   "production_vs_warabandi": 0.1215
+  },
+  "cut40/aabflow_a0": {
+   "production_t": 5628.5668,
+   "mean_yield_t_ha": 1.7945,
+   "worst_ry": 0.3706,
+   "p10_ry": 0.4629,
+   "tail_head_ratio": 0.6591,
+   "outlet_m3": 4190304.4335,
+   "kg_per_m3": 1.3436,
+   "production_vs_warabandi": 0.3386
+  },
+  "cut40/aabflow_a08": {
+   "production_t": 5559.341,
+   "mean_yield_t_ha": 1.7725,
+   "worst_ry": 0.3836,
+   "p10_ry": 0.4689,
+   "tail_head_ratio": 0.7574,
+   "outlet_m3": 3943961.9057,
+   "kg_per_m3": 1.4103,
+   "production_vs_warabandi": 0.3221
+  },
+  "cut40/equal_depth": {
+   "production_t": 4764.3945,
+   "mean_yield_t_ha": 1.519,
+   "worst_ry": 0.3179,
+   "p10_ry": 0.3958,
+   "tail_head_ratio": 0.9934,
+   "outlet_m3": 2482155.3793,
+   "kg_per_m3": 1.9195,
+   "production_vs_warabandi": 0.1331
+  },
+  "cut40/hindsight": {
+   "production_t": 5618.9655,
+   "mean_yield_t_ha": 1.7915,
+   "worst_ry": 0.3772,
+   "p10_ry": 0.4628,
+   "tail_head_ratio": 0.8098,
+   "outlet_m3": 4047607.3571,
+   "kg_per_m3": 1.3733,
+   "production_vs_warabandi": 0.3363
+  },
+  "cut40/warabandi": {
+   "production_t": 4204.8663,
+   "mean_yield_t_ha": 1.3406,
+   "worst_ry": 0.3447,
+   "p10_ry": 0.4164,
+   "tail_head_ratio": 0.9341,
+   "outlet_m3": 3919810.7208,
+   "kg_per_m3": 1.0688,
+   "production_vs_warabandi": 0.0
+  },
+  "cut40/warabandi_pooled": {
+   "production_t": 4719.4947,
+   "mean_yield_t_ha": 1.5047,
+   "worst_ry": 0.3085,
+   "p10_ry": 0.4026,
+   "tail_head_ratio": 0.9024,
+   "outlet_m3": 2483129.47,
+   "kg_per_m3": 1.9004,
+   "production_vs_warabandi": 0.1224
+  },
+  "normal/aabflow_a0": {
+   "production_t": 6737.7413,
+   "mean_yield_t_ha": 2.1482,
+   "worst_ry": 0.3901,
+   "p10_ry": 0.5085,
+   "tail_head_ratio": 0.7465,
+   "outlet_m3": 6277874.4483,
+   "kg_per_m3": 1.073,
+   "production_vs_warabandi": 0.273
+  },
+  "normal/aabflow_a08": {
+   "production_t": 6666.0127,
+   "mean_yield_t_ha": 2.1253,
+   "worst_ry": 0.4113,
+   "p10_ry": 0.5329,
+   "tail_head_ratio": 0.8282,
+   "outlet_m3": 5915018.0311,
+   "kg_per_m3": 1.1275,
+   "production_vs_warabandi": 0.2594
+  },
+  "normal/equal_depth": {
+   "production_t": 6061.8148,
+   "mean_yield_t_ha": 1.9327,
+   "worst_ry": 0.446,
+   "p10_ry": 0.5344,
+   "tail_head_ratio": 0.9909,
+   "outlet_m3": 4967935.2293,
+   "kg_per_m3": 1.2199,
+   "production_vs_warabandi": 0.1453
+  },
+  "normal/hindsight": {
+   "production_t": 6793.266,
+   "mean_yield_t_ha": 2.1659,
+   "worst_ry": 0.4241,
+   "p10_ry": 0.5367,
+   "tail_head_ratio": 0.8367,
+   "outlet_m3": 6334308.4125,
+   "kg_per_m3": 1.0699,
+   "production_vs_warabandi": 0.2835
+  },
+  "normal/warabandi": {
+   "production_t": 5292.9517,
+   "mean_yield_t_ha": 1.6875,
+   "worst_ry": 0.3644,
+   "p10_ry": 0.4586,
+   "tail_head_ratio": 0.8699,
+   "outlet_m3": 6540708.4429,
+   "kg_per_m3": 0.8069,
+   "production_vs_warabandi": 0.0
+  },
+  "normal/warabandi_pooled": {
+   "production_t": 6092.1811,
+   "mean_yield_t_ha": 1.9424,
+   "worst_ry": 0.4363,
+   "p10_ry": 0.5351,
+   "tail_head_ratio": 0.8998,
+   "outlet_m3": 5106166.996,
+   "kg_per_m3": 1.1906,
+   "production_vs_warabandi": 0.151
+  }
+ },
+ "model_unseen": {
+  "cut20/aabflow_a0": {
+   "production_t": 6224.5989,
+   "mean_yield_t_ha": 1.9846,
+   "worst_ry": 0.363,
+   "p10_ry": 0.4624,
+   "tail_head_ratio": 0.6963,
+   "outlet_m3": 5346745.6347,
+   "kg_per_m3": 1.1649,
+   "production_vs_warabandi": 0.3798
+  },
+  "cut20/aabflow_a08": {
+   "production_t": 6180.1164,
+   "mean_yield_t_ha": 1.9704,
+   "worst_ry": 0.3648,
+   "p10_ry": 0.4771,
+   "tail_head_ratio": 0.7799,
+   "outlet_m3": 5069113.0583,
+   "kg_per_m3": 1.22,
+   "production_vs_warabandi": 0.3699
+  },
+  "cut20/equal_depth": {
+   "production_t": 5005.1185,
+   "mean_yield_t_ha": 1.5958,
+   "worst_ry": 0.3988,
+   "p10_ry": 0.4943,
+   "tail_head_ratio": 0.9864,
+   "outlet_m3": 4792274.0694,
+   "kg_per_m3": 1.0444,
+   "production_vs_warabandi": 0.1095
+  },
+  "cut20/hindsight": {
+   "production_t": 6206.4554,
+   "mean_yield_t_ha": 1.9788,
+   "worst_ry": 0.3566,
+   "p10_ry": 0.4722,
+   "tail_head_ratio": 0.8303,
+   "outlet_m3": 5042082.7002,
+   "kg_per_m3": 1.2284,
+   "production_vs_warabandi": 0.3758
+  },
+  "cut20/warabandi": {
+   "production_t": 4511.2362,
+   "mean_yield_t_ha": 1.4383,
+   "worst_ry": 0.3613,
+   "p10_ry": 0.4371,
+   "tail_head_ratio": 0.8855,
+   "outlet_m3": 5175915.3914,
+   "kg_per_m3": 0.8716,
+   "production_vs_warabandi": 0.0
+  },
+  "cut20/warabandi_pooled": {
+   "production_t": 5160.6322,
+   "mean_yield_t_ha": 1.6454,
+   "worst_ry": 0.3724,
+   "p10_ry": 0.4885,
+   "tail_head_ratio": 0.8519,
+   "outlet_m3": 4068338.3205,
+   "kg_per_m3": 1.2685,
+   "production_vs_warabandi": 0.144
+  },
+  "cut40/aabflow_a0": {
+   "production_t": 5568.8178,
+   "mean_yield_t_ha": 1.7755,
+   "worst_ry": 0.3475,
+   "p10_ry": 0.4423,
+   "tail_head_ratio": 0.6513,
+   "outlet_m3": 4222652.3348,
+   "kg_per_m3": 1.3191,
+   "production_vs_warabandi": 0.3967
+  },
+  "cut40/aabflow_a08": {
+   "production_t": 5533.0894,
+   "mean_yield_t_ha": 1.7641,
+   "worst_ry": 0.3482,
+   "p10_ry": 0.4486,
+   "tail_head_ratio": 0.7289,
+   "outlet_m3": 4032502.8315,
+   "kg_per_m3": 1.3757,
+   "production_vs_warabandi": 0.3877
+  },
+  "cut40/equal_depth": {
+   "production_t": 4780.3133,
+   "mean_yield_t_ha": 1.5241,
+   "worst_ry": 0.3269,
+   "p10_ry": 0.4017,
+   "tail_head_ratio": 0.9872,
+   "outlet_m3": 2482155.3793,
+   "kg_per_m3": 1.9259,
+   "production_vs_warabandi": 0.1989
+  },
+  "cut40/hindsight": {
+   "production_t": 5565.8231,
+   "mean_yield_t_ha": 1.7745,
+   "worst_ry": 0.345,
+   "p10_ry": 0.4365,
+   "tail_head_ratio": 0.8183,
+   "outlet_m3": 3938702.4122,
+   "kg_per_m3": 1.4074,
+   "production_vs_warabandi": 0.3959
+  },
+  "cut40/warabandi": {
+   "production_t": 3987.2651,
+   "mean_yield_t_ha": 1.2712,
+   "worst_ry": 0.349,
+   "p10_ry": 0.4189,
+   "tail_head_ratio": 0.9274,
+   "outlet_m3": 3889912.8368,
+   "kg_per_m3": 1.025,
+   "production_vs_warabandi": 0.0
+  },
+  "cut40/warabandi_pooled": {
+   "production_t": 4732.1992,
+   "mean_yield_t_ha": 1.5088,
+   "worst_ry": 0.315,
+   "p10_ry": 0.4079,
+   "tail_head_ratio": 0.9336,
+   "outlet_m3": 2482155.3793,
+   "kg_per_m3": 1.9065,
+   "production_vs_warabandi": 0.1868
+  },
+  "normal/aabflow_a0": {
+   "production_t": 6823.0654,
+   "mean_yield_t_ha": 2.1754,
+   "worst_ry": 0.3642,
+   "p10_ry": 0.5054,
+   "tail_head_ratio": 0.7757,
+   "outlet_m3": 6321624.2217,
+   "kg_per_m3": 1.0799,
+   "production_vs_warabandi": 0.289
+  },
+  "normal/aabflow_a08": {
+   "production_t": 6761.9775,
+   "mean_yield_t_ha": 2.1559,
+   "worst_ry": 0.3705,
+   "p10_ry": 0.5255,
+   "tail_head_ratio": 0.8287,
+   "outlet_m3": 6059486.5328,
+   "kg_per_m3": 1.1169,
+   "production_vs_warabandi": 0.2775
+  },
+  "normal/equal_depth": {
+   "production_t": 6172.6834,
+   "mean_yield_t_ha": 1.968,
+   "worst_ry": 0.4206,
+   "p10_ry": 0.523,
+   "tail_head_ratio": 0.9844,
+   "outlet_m3": 4964310.7586,
+   "kg_per_m3": 1.2434,
+   "production_vs_warabandi": 0.1661
+  },
+  "normal/hindsight": {
+   "production_t": 6797.1484,
+   "mean_yield_t_ha": 2.1671,
+   "worst_ry": 0.3803,
+   "p10_ry": 0.5119,
+   "tail_head_ratio": 0.839,
+   "outlet_m3": 6204452.7537,
+   "kg_per_m3": 1.0951,
+   "production_vs_warabandi": 0.2841
+  },
+  "normal/warabandi": {
+   "production_t": 5293.3245,
+   "mean_yield_t_ha": 1.6877,
+   "worst_ry": 0.3653,
+   "p10_ry": 0.4572,
+   "tail_head_ratio": 0.8308,
+   "outlet_m3": 6490906.6371,
+   "kg_per_m3": 0.8155,
+   "production_vs_warabandi": 0.0
+  },
+  "normal/warabandi_pooled": {
+   "production_t": 6187.8164,
+   "mean_yield_t_ha": 1.9728,
+   "worst_ry": 0.4087,
+   "p10_ry": 0.5239,
+   "tail_head_ratio": 0.8913,
+   "outlet_m3": 5063432.8871,
+   "kg_per_m3": 1.2221,
+   "production_vs_warabandi": 0.169
+  }
+ },
+ "seasons": [
+  2009,
+  2010,
+  2011,
+  2012,
+  2013,
+  2014,
+  2015,
+  2016,
+  2017,
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024
+ ],
+ "seconds": 2658
+}
