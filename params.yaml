@@ -1,0 +1,120 @@
+# Every tunable of the pipeline. DVC tracks these as stage parameters.
+
+area:
+  name: Lower Chenab canal area near Pir Mahal
+  bbox: [72.27, 30.74, 72.37, 30.84]   # lon_min, lat_min, lon_max, lat_max (WGS84)
+  crs: EPSG:32643                       # UTM 43N, metres
+  # English forms of the OSM canal names (OSM has only the Urdu name for these ways).
+  canal_names:
+    "گوگيره برانچ ﻧﻬﺮ": Gogera Branch
+
+season:
+  label: "2024-25"
+  start: "2024-10-01"
+  end: "2025-04-30"
+  kharif_start: "2024-07-01"
+  kharif_end: "2024-09-30"
+
+sentinel2:
+  stac_url: https://earth-search.aws.element84.com/v1
+  collection: sentinel-2-l2a
+  max_cloud: 40
+  min_valid_fraction: 0.6       # keep a date for NDVI when this share of pixels is clear
+  delineate_min_valid: 0.98     # stricter threshold for dates fed to Delineate
+  delineate_dates: 8
+
+weather:
+  start: "1980-10-01"
+  end: "2025-06-30"
+  points:                        # lat, lon
+    aoi: [30.79, 72.32]
+    toba_tek_singh: [30.97, 72.48]
+    jhang: [31.27, 72.32]
+    faisalabad: [31.42, 73.08]
+    kamalia: [30.73, 72.65]
+    chiniot: [31.72, 72.98]
+  holdout_point: chiniot
+
+fields:
+  min_area_ha: 0.2               # half a killa: smaller pieces are slivers between fields
+  delineate:
+    super_resolution: 4          # 10 m -> 2.5 m model pixels; a killa becomes ~24 x 27 px
+    min_confidence: 0.15
+    pixel_area_threshold: 256    # model pixels at 4x; 0.2 ha = 320 px
+  match_iou: 0.5
+  min_votes: 2                   # a field must be found on at least this many scenes
+  snap_rectangularity: 0.85
+  snap_angle_deg: 6
+  cropland_min_fraction: 0.5     # share of the field in ESA WorldCover cropland
+  layout:
+    ditch_assign_m: 300          # fields this close to a mapped watercourse are served by it
+    ditch_join_m: 25             # OSM ditch ways this close are one watercourse
+    min_command_ha: 40           # a mapped watercourse collecting less is a fragment of a real one
+    command_ha: 150              # typical Punjab watercourse command (~58k watercourses, ~21 Mac)
+  emergence_offset_days: 25
+  wheat:
+    nov_max: 0.4
+    peak_min: 0.5
+    peak_window: ["02-01", "03-25"]
+    end_max: 0.4
+    end_date: "04-30"
+
+crop:
+  engine_crop: WheatGDD
+  calibration:
+    district: Toba Tek Singh
+    weather_point: toba_tek_singh
+    fit_seasons: [2015, 2020]    # sowing years; CRS final estimates 2016-17..2024-25
+    test_seasons: [2021, 2024]
+    practice:
+      sowing: "11-20"
+      application_efficiency: 0.6
+      initial_moisture_pct: 60
+      irrigations_dap: [22, 50, 75, 95, 115]
+      depth_mm: 75
+    trials: 60
+
+sim:
+  n_runs: 200000
+  seed: 20261219
+  first_season: 1981             # sowing year
+  last_season: 2024
+  sowing_window: ["11-01", "12-20"]
+  moisture_pct: [30, 90]
+  efficiency: [0.45, 0.85]
+  blocks_dap: [0, 28, 56, 84, 112, 140]
+  max_events_per_block: 3
+  depth_mm: [30, 100]
+  closure_weeks: [0, 5]
+  closure_start: "12-26"
+  shard_size: 2000
+
+model:
+  test_last_seasons: 5
+  inner_folds: 5
+  optuna_trials: 40
+  interval_coverage: 0.8
+
+planner:
+  water_allowance_l_s_ha: 0.21   # ~3 cusecs per 1000 acres (assumed)
+  loss_per_km: 0.15              # share of flow lost per km of earthen watercourse (assumed)
+  depth_mm: 65                   # depth a full turn puts on a field (gross, at the field)
+  max_per_block: 3               # same range the training design covers
+  outlook_seasons: 10
+  application_efficiency: 0.6
+  initial_moisture_pct: 60
+  week_start: "MON"
+  closure: ["12-26", "01-20"]    # annual canal closure (assumed)
+  turn_start: "06:00"
+  time_limit_s: 10               # per solve stage, at least
+  time_per_field_s: 0.08         # ... plus this per wheat field in the watercourse
+  options_per_turn_count: 8      # timings kept per type for each number of turns
+  relative_gap: 0.005
+  workers_per_solve: 1
+
+backtest:
+  last_seasons: 15
+  supply_cases: {normal: 1.0, cut20: 0.8, cut40: 0.6}
+  alphas: [0.0, 0.8]
+  # 16 seasons x 3 supplies x 3 planned strategies = 144 area plans: a faster solver profile.
+  solver: {time_limit_s: 3, time_per_field_s: 0.015, relative_gap: 0.01, workers_per_solve: 1}

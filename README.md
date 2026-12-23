@@ -1,206 +1,103 @@
 # AabFlow
 
-**Test the season before you spend.**
+Canal water scheduling for wheat in Punjab. AabFlow maps every field from Sentinel-2, predicts
+how each one's yield responds to the timing of canal turns, and splits a watercourse's weekly
+water across fields to maximise production without starving the tail. It prints the result as a
+turn sheet, the same format farmers already use for *warabandi*.
 
-AabFlow is an AI planning agent for village water committees in Punjab's canal-irrigated
-areas. Before a rupee is spent, it shows how much crop each improvement grows, what it costs,
-how much water it uses, and which farmers at the far end of the canal still go short.
+- **Map:** delineated fields (Delineate Anything v2 on Sentinel-2), wheat and sowing date from
+  NDVI, soil, and the watercourse each field is on.
+- **Plan:** one HiGHS LP/MILP solve per watercourse command over 1,024 turn schedules per field type.
+  Fairness is set by α, and the canal supply can be cut and re-planned live.
+- **Results:** backtest against warabandi on past seasons, model accuracy against AquaCrop,
+  decision regret, crop calibration against district yields, and field delineation quality.
 
-![AabFlow landing page: the headline finding, the AI-inside strip and the Ask box](docs/pitch/shots/02-headline.png)
+How it was built and what went wrong along the way: [docs/REPORT.md](docs/REPORT.md).
+The design: [ARCHITECTURE.md](ARCHITECTURE.md).
 
-Built for **AICON 2026**. Every number in the app comes from an executed run that you can trace.
-Nothing is staged.
+## Headline results
 
----
+Across 16 historical Rabi seasons (2009–10 to 2024–25, ~71,000 AquaCrop evaluations on real
+weather) over 5,948 wheat fields (3,136 ha) across 44 watercourses:
 
-## The finding that started it
+| Supply case | Warabandi | Warabandi (pooled) | AabFlow (fair α=0.8) | AabFlow (max α=0) | Hindsight (α=0.8) |
+|---|---:|---:|---:|---:|---:|
+| Full supply (100%) | 5,293 t | 6,092 t (+15.1%) | **6,666 t (+25.9%)** | 6,738 t (+27.3%) | 6,793 t (+28.4%) |
+| 20% canal cut (80%) | 4,669 t | 5,237 t (+12.2%) | **6,138 t (+31.5%)** | 6,217 t (+33.1%) | 6,235 t (+33.5%) |
+| 40% canal cut (60%) | 4,205 t | 4,719 t (+12.2%) | **5,559 t (+32.2%)** | 5,629 t (+33.9%) | 5,619 t (+33.6%) |
 
-A few dozen farmers share one earthen *watercourse* and take fixed turns (*warabandi*). The
-**tail** fields at the far end get water last. Each season the committee can fund only some
-improvements: laser levelling, a farm pond, a canal repair, extra pumping.
+- On the 5 seasons held out from surrogate training (2020–2024), fair-share AabFlow delivers
+  **+27.8% / +37.0% / +38.8%** over warabandi at 100 / 80 / 60% supply — within 1% of
+  oracle-weather hindsight.
+- Monotone LightGBM surrogate: **0.076 t/ha MAE (3.0% nMAE), R² 0.964, bias +0.005 t/ha**
+  on 52,271 held-out runs; 80% conformal interval **±0.122 t/ha** (81.2% coverage); decision
+  regret rank correlation **0.955** (97.6%–99.6% of AquaCrop's best yield kept).
 
-On a real pilot (Lower Chenab pilot A, Rabi wheat 2027-28, 30 reviewed fields, ₨30 lakh budget):
+## Run it
 
-| Plan | Wheat | Worst-off tail field gets | New capital |
-|---|---|---|---|
-| **B0** · today's fixed turns | 129.7 t | 61% of its water | ₨0 |
-| **B1** · optimise what already exists | 140.5 t (+8.3%) | **44%** ⚠️ | ₨0 |
-| **P** · AabFlow's integrated plan | **154.1 t (+18.8%)** | **61%** | ₨19.5 lakh (65% of budget) |
+The data, trained model and built web app are in the repo, so a clone runs straight away, on CPU.
+No API keys are needed. Pick one of the two ways:
 
-"Just optimise what we have" grows more wheat but **quietly takes water from the tail farmer**.
-AabFlow catches that: more harvest, a fairer split, and money left over. The plan pumps
-8,288 m³ of groundwater where today's routine pumps none. It says so on screen.
-
-## Four AI engines, one loop: perceive → simulate → decide → explain
-
-| Engine | What it does | Proof |
-|---|---|---|
-| **Sees** | *Delineate Anything* segmentation finds **931** possible fields on one Sentinel-2 image. Review rules and a person keep the 30 clearest. | Tour step "The AI reveal" |
-| **Predicts** | A LightGBM model **we trained on GPU** on **45,619** executed AquaCrop simulations estimates yield in **~7 ms** (held-out error ≈ 7%). One click confirms it with the exact crop model. | What if › Quick estimate |
-| **Plans** | An exact CP-SAT optimiser searches **7,745** candidate field policies and **proves** the best plan within them, then checks it against a day-by-day water ledger. | "Best plan proven" badge on every result |
-| **Explains** | A GPT-6 Luna copilot with **27 real tools** answers in English or Urdu with server-built charts and tables. It never types a number: figures it cannot trace are withheld. | Ask box · Plan my season |
-
-### Plan my season
-
-Type one sentence, for example *"We have ₨10 lakh. Don't hurt the tail farmers, and make sure it
-survives a dry year."* The agent then runs the whole investigation with the app's own tools,
-streaming each step:
-
-1. It solves the plan ladder.
-2. It builds a budget frontier.
-3. It stress-tests the plan across 9 weather × canal-supply states.
-4. It checks who gains and who loses.
-5. It writes a one-page decision brief with dated actions and honest caveats.
-
-A live run took **93.7 s**. A saved investigation replays offline.
-
-![Plan my season: the investigation timeline, the map and the decision brief](docs/pitch/shots/08-plan-season.png)
-
-## What else you can do
-
-- **Compare plans fairly.** B0 → B1 → P → R are all solved under identical weather, water and prices.
-- **Re-plan live.** Change the budget or a canal cut and the exact optimiser re-solves in seconds.
-- **Replay the season.** Scrub day by day through canal receipts, pond levels, pumping and crop growth.
-- **See where money stops paying.** The first ₨5 lakh buys +12.4 t of wheat; the next ₨75 lakh buys only +1.7 t.
-- **Plan for bad years.** The robust plan holds in all 9 tested states. Plans that break a water rule get **no** yield, never an invented one.
-- **Ask "why not?"** Force in a disputed pond and see what it costs.
-- **See impact and fairness.** Head, middle and tail equity, economics, water flows, and SDG 2.4 / 6.4 / 13.1 proxy cards. There is no made-up 0–100 score, and CO₂ is honestly "not estimated".
-- **Take home an action plan.** A one-page, dated brief: who does what, when, at what cost (`make print-brief`).
-- **Add a new region.** Draw an area; the AI finds the fields; you review and publish a new pilot version.
-- **Trust every number.** Each one links to its run, source, licence and hash. Assumptions are labelled on screen.
-- **Use the guided tour.** A 14-step story over real saved runs. You can leave at any step and use everything live.
-- **Use a comfortable workspace.** Resize the side panels, open the assistant as a full chat, switch between dark and light themes, and use reduced motion if you prefer.
-
----
-
-## Quick start
-
-You need **Docker** (Engine and Compose v2) and `make`. Nothing else is installed on the host.
-
-```bash
-./scripts/setup.sh    # builds every image, downloads model weights, runs the checks
-make up               # API http://127.0.0.1:8000 · UI http://127.0.0.1:5173
-```
-
-On **Windows** you only need Docker Desktop (no `make`). From the project folder:
+### With Docker (any OS)
 
 ```powershell
-.\start
+git clone https://github.com/Sanehaakhtar/ML_Project.git
+cd ML_Project
+.\start                    # Windows: builds, starts and opens http://127.0.0.1:8000
 ```
 
-This starts Docker Desktop if needed, runs the API and UI and opens the browser. Also:
-`.\start restart` (after editing code), `.\start stop`, `.\start logs`, `.\start test`.
-The candidate libraries (`data/libraries/**/policies.jsonl`) and the crop simulations
-(`data/experiments/`) are not in git; copy both from a teammate or build them before solving.
+On Linux or macOS use `docker compose up -d --build` instead of `.\start`.
+Also: `.\start stop`, `.\start logs`, `.\start test`. Run `.\start` again after editing code.
 
-To use the copilot, put `OPENAI_API_KEY` in `.env`. Without a key, everything except chat
-still works offline.
+### Without Docker, on Windows
 
-### Try it like a judge
+```powershell
+.\start-windows.bat        # installs uv + Python deps on first run, serves http://127.0.0.1:8000
+```
+
+To edit the React UI with live reload (Node 22/24), keep the app running and:
+
+```powershell
+cd web
+npm ci
+npm run dev                # proxies /api and /layers to 127.0.0.1:8000
+npm run build              # refreshes web/dist, which is committed
+```
+
+### Linux / macOS
 
 ```bash
-make up
-make demo-seed        # solves B0/B1/P/R, a budget change, a frontier and a stress test (~1 min)
-docker compose exec -T api python scripts/seed_demo_session.py --plan-only \
-  --plan-goal "We have ₨10 lakh. Don't hurt the tail farmers, and make sure it survives a dry year."
+uv sync
+(cd web && npm ci && npm run build)
+uv run aab serve            # http://127.0.0.1:8000
 ```
 
-Open **http://127.0.0.1:5173** and try these:
+Build the data from scratch (downloads ~1 GB; the simulation takes ~45 min on 20 cores):
 
-1. Read the headline, then press **Take the 3-minute tour**.
-2. Try the Ask box. The Urdu chip answers in Urdu.
-3. Press **Replay the saved investigation**, then **Run it live**.
-4. Leave the tour anytime and press **Find the best plan** with your own budget.
-
-For a frozen, no-download build on :8000, use `make demo`.
-
----
-
-## How it works
-
-```
-Sentinel-2 + OSM/GRAIN canals ──► Delineate Anything ──► reviewed fields ──► pilot package
-                                                                               │
-Open-Meteo weather ──► AquaCrop (45k runs) ──► candidate libraries ◄───────────┘
-                              │                        │
-                              └─► LightGBM surrogate   ▼
-                                                CP-SAT portfolio + water ledger
-                                                       │
-                     FastAPI /api/v2 (SQLite, jobs) ◄──┘──► React UI · copilot (27 tools)
+```bash
+uv run aab data weather && uv run aab data sentinel2 && uv run aab data soil
+uv run aab data landcover && uv run aab data osm && uv run aab data yields
+bash vision/setup.sh cpu    # Delineate Anything in its own venv (CPU torch)
+uv run aab fields delineate && uv run aab fields build && uv run aab web-export
+uv run aab crop calibrate && uv run aab crop simulate
+uv run aab model train && uv run aab model regret
+uv run aab plan season && uv run aab plan backtest
+uv run aab figures          # reports/figures/*.png
 ```
 
-| Layer | Tech |
-|---|---|
-| API | Python 3.11, FastAPI, Pydantic, stdlib `sqlite3`, a SQLite-backed job queue (`api/aabflow`) |
-| Science | AquaCrop-OSPy, LightGBM (GPU training), OR-Tools CP-SAT, pandas/pyarrow |
-| Vision | Delineate Anything in its own image (`docker/vision.Dockerfile`) |
-| Web | React, TypeScript, Vite, Tailwind 4, MapLibre (3D terrain, extruded fields), ECharts (`web/`) |
-| Copilot | OpenAI Responses API (`gpt-6-luna`), strict tools, server-materialised visuals, SSE |
-| Tests | pytest (unit, property, scientific), Vitest, Playwright + axe |
+All settings are in [params.yaml](params.yaml). Tests: `uv run pytest`.
 
-All routes live under `/api/v2`. The contract is exported to `contracts/openapi.json` and to
-`web/src/generated/api.ts` (`make contracts`).
-
-### Repository map
+## Layout
 
 ```
-api/aabflow/       API, services, optimizer, science, surrogate, copilot
-web/src/           app shell, features (landing, workspace, compare, explore, impact, planner, copilot, tour)
-tests/             unit · integration · property · scientific · copilot · e2e (Playwright)
-scripts/           seeding, pipelines, evidence pack, print brief, cold-start probe
-docs/              status, UI system, copilot contract, pitch, talking points
-evidence/          benchmarks, screenshots, copilot smoke runs, print brief
-data/              pilots, libraries, models, runs (large data git-ignored)
+src/aabflow/
+  data/      weather, sentinel2, rasters (soil, landcover), osm, yields (CRS PDFs)
+  fields/    delineate, fuse, regularize, attributes, layout, build, evaluate
+  crop/      aquacrop adapter, design (Sobol), simulate, calibrate
+  model/     features, train, baselines, regret
+  plan/      options, score, solve (HiGHS LP/MILP), run, season, backtest
+  api/       FastAPI over the pipeline outputs
+  figures.py report figures
+web/         React + MapLibre + ECharts
+vision/      Delineate Anything (vendored at a pinned commit) and its setup
 ```
-
-## Commands
-
-| Task | Command |
-|---|---|
-| Start / stop the dev stack | `make up` / `make down` |
-| Python tests · lint | `make test` · `make lint` |
-| Web tests · production build | `make web-test` · `make web-build` |
-| Crop engine smoke test | `make science-smoke` |
-| Regenerate the API contract | `make contracts` |
-| Seed the guided demo | `make demo-seed` |
-| Frozen demo · browser checks | `make demo` · `make ui-checks` |
-| One-page brief PDF | `make print-brief` |
-| Cold-start timing · RECORDED fallback video | `make cold-demo` · `make record-tour` |
-| Proof package | `make evidence-pack` |
-| Shell in the API container | `make shell` |
-| Every target | `make help` |
-
-Added a dependency? Edit `pyproject.toml` or `web/package.json`, then run `make deps` and commit
-both lockfiles. Pulled someone else's dependency change? Run `make build`.
-
-## Honest limits
-
-- **The crop model is not calibrated** for these districts. Absolute yields are indicative; the comparisons between plans are the product.
-- **Water rights, roster rates and costs are assumed** from documented sources. They are labelled and editable.
-- **Field-detection accuracy is not estimated**, because there are no reference boundaries. The review rate is reported instead.
-- **The optimiser is optimal within its generated candidate options**, not over all possible farming.
-- **The copilot's formal 30×3 evaluation (AT17) has not been run.** Hosted chat needs the internet; planning doesn't.
-
-Progress against features F01–F20 and acceptance tests AT01–AT18, with evidence, is in
-[docs/STATUS.md](docs/STATUS.md).
-
-## Documentation
-
-| Doc | What's in it |
-|---|---|
-| [prd-flow-v2.md](prd-flow-v2.md) · [aab-flow-tech-doc-v2.md](aab-flow-tech-doc-v2.md) | Product spec and implementation contract |
-| [docs/UI_SYSTEM.md](docs/UI_SYSTEM.md) | "Furrow & Flow" design system, assistant slot, guided tour |
-| [docs/COPILOT.md](docs/COPILOT.md) | Copilot contract: routes, events, visual blocks, plan mode |
-| [docs/PITCH.md](docs/PITCH.md) · [docs/TALKING_POINTS.md](docs/TALKING_POINTS.md) | The story, the five-minute demo script, Q&A |
-| [docs/pitch/](docs/pitch/) | The pitch deck (`AabFlow-pitch.pptx`) and its generator |
-| [docs/LAPTOP_DEPLOYMENT.md](docs/LAPTOP_DEPLOYMENT.md) | Vercel frontend with the API on a laptop |
-| [review/CHANGES.md](review/CHANGES.md) | Spec change log |
-
-## Contributing
-
-Two contributors share the repo. Work on a branch, open a PR (`/ship` in Claude Code), and merge
-with a merge commit; never commit to `main` directly. The shared agent setup lives in `.claude/`:
-`/status`, `/milestone M2`, `/feature F05`, `/acceptance`, `/fix <error>`, `/spec <question>`.
-Cursor users have `/aabflow-build`, `/aabflow-resume` and `/aabflow-status`
-([workflow](docs/AGENT_WORKFLOW.md), [work DAG](docs/AGENT_DAG.md)). Containers run as your user
-(`HOST_UID`/`HOST_GID` in `.env`), so generated files stay yours.

@@ -1,8 +1,7 @@
-import "@/app/legacyStorage";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { App } from "@/app/App";
-import "@/app/index.css";
+import "./index.css";
+import App from "./App";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

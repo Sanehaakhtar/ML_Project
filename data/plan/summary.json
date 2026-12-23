@@ -1,0 +1,77 @@
+{
+ "season": 2024,
+ "plans": [
+  {
+   "case": "normal",
+   "supply": 1.0,
+   "alpha": 0.0,
+   "production_t": 7619.485824580706,
+   "warabandi_production_t": 6903.7464361790335,
+   "worst_ry": 0.3478137423601134,
+   "planned_m3": 6317259.167461454,
+   "capacity_m3": 12861330.594715707,
+   "optimal_share": 1.0,
+   "max_gap": 0.004961134302655239
+  },
+  {
+   "case": "normal",
+   "supply": 1.0,
+   "alpha": 0.8,
+   "production_t": 7612.605701971353,
+   "warabandi_production_t": 6903.7464361790335,
+   "worst_ry": 0.4271140490513648,
+   "planned_m3": 6215097.21307764,
+   "capacity_m3": 12861330.594715707,
+   "optimal_share": 0.9772727272727273,
+   "max_gap": 0.006765759557009586
+  },
+  {
+   "case": "cut20",
+   "supply": 0.8,
+   "alpha": 0.0,
+   "production_t": 7091.984960255859,
+   "warabandi_production_t": 6055.825209108889,
+   "worst_ry": 0.38105983807737376,
+   "planned_m3": 5316867.696345646,
+   "capacity_m3": 10289064.475772565,
+   "optimal_share": 0.9545454545454546,
+   "max_gap": 0.005650740612603614
+  },
+  {
+   "case": "cut20",
+   "supply": 0.8,
+   "alpha": 0.8,
+   "production_t": 7073.9583634688715,
+   "warabandi_production_t": 6055.825209108889,
+   "worst_ry": 0.4271140490513648,
+   "planned_m3": 5073082.167489129,
+   "capacity_m3": 10289064.475772565,
+   "optimal_share": 0.9772727272727273,
+   "max_gap": 0.005795555287408982
+  },
+  {
+   "case": "cut40",
+   "supply": 0.6,
+   "alpha": 0.0,
+   "production_t": 6488.515590904627,
+   "warabandi_production_t": 5280.766164578,
+   "worst_ry": 0.33728802178749756,
+   "planned_m3": 4240692.447354889,
+   "capacity_m3": 7716798.356829423,
+   "optimal_share": 0.8863636363636364,
+   "max_gap": 0.007190180236527633
+  },
+  {
+   "case": "cut40",
+   "supply": 0.6,
+   "alpha": 0.8,
+   "production_t": 6467.1286484182265,
+   "warabandi_production_t": 5280.766164578,
+   "worst_ry": 0.37171540173688317,
+   "planned_m3": 4112073.8772183587,
+   "capacity_m3": 7716798.356829423,
+   "optimal_share": 0.9090909090909091,
+   "max_gap": 0.009203986207064663
+  }
+ ]
+}

@@ -1,0 +1,272 @@
+@import "@fontsource-variable/archivo/wdth.css";
+@import "tailwindcss";
+@import "maplibre-gl/dist/maplibre-gl.css";
+
+/*
+  AabFlow design tokens.
+  One family (Archivo) on its width axis: expanded for the name, condensed for figures.
+  One accent: canal blue. Silt-grey ground, hairlines, square corners, no shadows or gradients.
+  Type scale (Bringhurst): 11 / 12 / 14 / 18 / 24 / 36.
+*/
+@theme {
+  --font-sans: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ground: #e4e8e3;
+  --color-panel: #fafbf9;
+  --color-raised: #ffffff;
+  --color-sunk: #eff1ee;
+  --color-line: #dadfd9;
+  --color-line-strong: #b5bdb4;
+  --color-ink: #14201c;
+  --color-ink-2: #46524d;
+  --color-ink-3: #6b7570;
+  --color-accent: #1f5fd1;
+  --color-accent-deep: #1749a8;
+  --color-accent-soft: #e4ecfa;
+  --color-wheat: #c8961c;
+  --color-warn: #b0412b;
+  --color-good: #2b7444;
+
+  --text-meta: 11px;
+  --text-meta--line-height: 15px;
+  --text-ui: 12px;
+  --text-ui--line-height: 17px;
+  --text-body: 14px;
+  --text-body--line-height: 21px;
+  --text-sub: 18px;
+  --text-sub--line-height: 24px;
+  --text-fig: 24px;
+  --text-fig--line-height: 26px;
+  --text-hero: 36px;
+  --text-hero--line-height: 36px;
+
+  --radius-xs: 2px;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 17px;
+  font-feature-settings: "tnum" 1;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Figures: tall condensed numerals. */
+.fig {
+  font-stretch: 72%;
+  font-weight: 620;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.005em;
+}
+.wordmark {
+  font-stretch: 125%;
+  font-weight: 720;
+  letter-spacing: -0.01em;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.cond {
+  font-stretch: 85%;
+}
+
+:focus-visible,
+[data-focus-visible] {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 1px;
+}
+
+::selection {
+  background: var(--color-accent-soft);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+table.tbl {
+  width: 100%;
+  border-collapse: collapse;
+}
+table.tbl th {
+  font-size: 11px;
+  font-weight: 560;
+  font-stretch: 90%;
+  color: var(--color-ink-3);
+  text-align: left;
+  padding: 7px 10px 6px;
+  border-bottom: 1px solid var(--color-line-strong);
+  background: var(--color-panel);
+  white-space: nowrap;
+}
+table.tbl.head-pinned th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+table.tbl td {
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--color-line);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+table.tbl td:first-child,
+table.tbl th:first-child {
+  padding-left: 20px;
+}
+table.tbl td:last-child,
+table.tbl th:last-child {
+  padding-right: 20px;
+}
+table.tbl.flush td:first-child,
+table.tbl.flush th:first-child {
+  padding-left: 0;
+}
+table.tbl.flush td:last-child,
+table.tbl.flush th:last-child {
+  padding-right: 0;
+}
+table.tbl td.r,
+table.tbl th.r {
+  text-align: right;
+}
+table.tbl tbody tr:hover td {
+  background: var(--color-sunk);
+}
+table.tbl tr[data-selected] td {
+  background: var(--color-accent-soft);
+}
+table.tbl tr[data-selected] td:first-child {
+  box-shadow: inset 3px 0 0 var(--color-accent);
+}
+table.tbl tr[data-focus-visible] td {
+  background: var(--color-sunk);
+}
+table.tbl th[data-allows-sorting] {
+  cursor: default;
+}
+table.tbl tr.em td {
+  font-weight: 620;
+}
+
+/* MapLibre controls, flattened to match. */
+.maplibregl-ctrl-group {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+  border: 1px solid var(--color-line-strong);
+}
+.maplibregl-ctrl-group button {
+  width: 30px;
+  height: 30px;
+}
+.maplibregl-ctrl-attrib {
+  font-size: 10px;
+  background: rgba(250, 251, 249, 0.85) !important;
+}
+.maplibregl-ctrl-scale {
+  border-color: var(--color-ink-2);
+  color: var(--color-ink-2);
+  font-size: 10px;
+  font-family: var(--font-sans);
+  background: rgba(250, 251, 249, 0.85);
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Paper turn sheet: only the sheet prints, on plain white, in ink. */
+.print-sheet {
+  display: none;
+}
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  html,
+  body {
+    height: auto;
+    overflow: visible;
+    background: white;
+  }
+  #root {
+    display: none;
+  }
+  .print-sheet {
+    display: block;
+    color: #000;
+    font-size: 11pt;
+    line-height: 1.35;
+  }
+  .print-sheet h1 {
+    font-size: 16pt;
+    font-weight: 700;
+    margin: 0 0 4pt;
+  }
+  .print-sheet p {
+    margin: 0 0 10pt;
+  }
+  .print-sheet table {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+    margin-bottom: 10pt;
+  }
+  .print-sheet th,
+  .print-sheet td {
+    border: 0.5pt solid #000;
+    padding: 4pt 6pt;
+    text-align: left;
+  }
+  .print-sheet td:last-child {
+    width: 28mm;
+  }
+  .print-sheet tr {
+    break-inside: avoid;
+  }
+}
+
+/* Names on the map (HTML markers): a white halo keeps them legible over imagery. */
+.map-label {
+  font: 600 11px/14px var(--font-sans);
+  font-stretch: 88%;
+  color: var(--color-accent-deep);
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 4px #fff;
+}
+.map-label-outlet {
+  color: var(--color-ink);
+  font-weight: 560;
+}
+
+/* Scrolls without a visible bar (the step bar on narrow screens). */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,41 @@
+{
+ "n_fields": 12637,
+ "consistency": {
+  "scenes": [
+   "2024-09-06_fcc",
+   "2024-09-06_rgb",
+   "2024-10-01_fcc",
+   "2024-10-01_rgb",
+   "2024-10-31_fcc",
+   "2024-10-31_rgb",
+   "2024-11-30_fcc",
+   "2024-11-30_rgb",
+   "2025-01-04_fcc",
+   "2025-01-04_rgb",
+   "2025-02-03_fcc",
+   "2025-02-03_rgb",
+   "2025-03-05_fcc",
+   "2025-03-05_rgb",
+   "2025-04-29_fcc",
+   "2025-04-29_rgb"
+  ],
+  "match_iou": 0.5,
+  "median_best_iou": 0.5256176332465776,
+  "median_share_of_scenes_matched": 0.5,
+  "fields_matched_in_half_or_more": 0.5695180818232175,
+  "share_matched_hist": [
+   26,
+   1338,
+   851,
+   2050,
+   1175,
+   2272,
+   2174,
+   864,
+   1322,
+   565
+  ]
+ },
+ "accuracy": null,
+ "accuracy_note": "no hand-drawn labels at data/labels/fields_labels.gpkg: accuracy not measured"
+}
