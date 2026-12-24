@@ -35,7 +35,8 @@ checking the method.
 Flat surfaces, 1 px hairlines, square corners (2 px at most), no shadows, no gradients, no glows,
 no pill-shaped controls or badges. One accent: canal blue `#1f5fd1`, used for water and the
 current plan. Selection is shown in ink, not in the accent. Greens are only for yield and
-vegetation, brick red only for losses. Categorical data colours are checked for colour-blind
+vegetation, brick red only for losses. Map lines are the exception, so they can be told apart:
+canals green, watercourses (ditches, outlets and the dashed edge of the land they serve) red. Categorical data colours are checked for colour-blind
 separation.
 
 One typeface, Archivo, on its width axis: expanded for the wordmark, condensed with tabular

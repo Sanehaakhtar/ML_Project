@@ -2,7 +2,7 @@ import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } fro
 import { SlidersHorizontal } from "lucide-react";
 import { api, get, type AreaPreview, type Canals, type Limits, type Meta, type Overlay, type RunEntry } from "./api";
 import { MapView, boundsOf, type MapLayers } from "./MapView";
-import { NO_VIEW, type View } from "./mapkit";
+import { LineKey, NO_VIEW, type View } from "./mapkit";
 import { SeasonStrip } from "./strip";
 import { Cmd, Empty, Mark, PopoverButton, Range, Toggle, fmt } from "./ui";
 import { STEPS, draftStepModified, useDraft, useRoute, useSettled, type Step } from "./workspace";
@@ -313,6 +313,7 @@ export default function App() {
                       <div className="pointer-events-auto min-h-0 overflow-y-auto bg-panel border border-line-strong px-3.5 pt-3 pb-3.5">
                         {view.legendTitle && <div className="text-meta text-ink-3 mb-1.5">{view.legendTitle}</div>}
                         {view.legend}
+                        <LineKey waterways={layers.waterways} commands={layers.commands} />
                       </div>
                     ) : (
                       <div />

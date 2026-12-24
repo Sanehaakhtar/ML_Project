@@ -37,6 +37,27 @@ export function mondayOf(s: string) {
   return d.toISOString().slice(0, 10);
 }
 
+/** What the lines and dots on the map are; shown under every page's own key. */
+export function LineKey(props: { waterways: boolean; commands: boolean }) {
+  const row = (label: string, mark: ReactNode) => (
+    <span className="flex items-center gap-2 text-ui text-ink-2">
+      <svg width="26" height="12" aria-hidden className="shrink-0">
+        {mark}
+      </svg>
+      {label}
+    </span>
+  );
+  if (!props.waterways && !props.commands) return null;
+  return (
+    <div className="mt-3 pt-2.5 border-t border-line grid gap-1.5">
+      {props.waterways && row("Canal", <path d="M1 6H25" stroke={COLORS.canal} strokeWidth="5" />)}
+      {props.waterways && row("Watercourse", <path d="M1 6H25" stroke={COLORS.watercourse} strokeWidth="2.6" />)}
+      {props.commands && row("Land one watercourse serves", <path d="M1 6H25" stroke={COLORS.watercourse} strokeWidth="1.8" strokeDasharray="5 3.5" />)}
+      {props.waterways && row("Outlet", <circle cx="13" cy="6" r="4.4" fill="#fff" stroke={COLORS.watercourse} strokeWidth="2.2" />)}
+    </div>
+  );
+}
+
 export function Legend(props: { items?: [string, string][]; stops?: [number, string][]; format?: (v: number) => string; note?: ReactNode }) {
   const s = props.stops;
   return (

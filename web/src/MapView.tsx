@@ -14,6 +14,7 @@ import { setWorkerUrl } from "maplibre-gl";
 // MapLibre 6 loads its worker from a file next to its module; Vite bundles it and gives the URL.
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import type { Meta, Overlay } from "./api";
+import { COLORS } from "./ui";
 
 setWorkerUrl(workerUrl);
 
@@ -238,7 +239,7 @@ export function MapView(props: {
         type: "line",
         source: "network",
         layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": "#6f93d6", "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.6, 12, 1.6], "line-opacity": 0.85 },
+        paint: { "line-color": COLORS.canal, "line-width": ["interpolate", ["linear"], ["zoom"], 7, 0.6, 12, 1.6], "line-opacity": 0.85 },
       });
       m.addSource("rgb", { type: "image", url: BLANK, coordinates: corners });
       m.addLayer({
@@ -275,11 +276,12 @@ export function MapView(props: {
         },
       });
       m.addSource("commands", { type: "geojson", data: "/layers/commands.geojson" });
+      m.addLayer({ id: "commands-casing", type: "line", source: "commands", paint: { "line-color": "#ffffff", "line-width": 3.6, "line-opacity": 0.7 } });
       m.addLayer({
         id: "commands-line",
         type: "line",
         source: "commands",
-        paint: { "line-color": "#ffffff", "line-width": 1.2, "line-opacity": 0.85, "line-dasharray": [3, 2] },
+        paint: { "line-color": COLORS.watercourse, "line-width": 1.8, "line-dasharray": [3, 2] },
       });
       m.addSource("waterways", { type: "geojson", data: "/layers/waterways.geojson" });
       m.addLayer({
@@ -288,7 +290,7 @@ export function MapView(props: {
         source: "waterways",
         filter: ["!=", ["get", "waterway"], "drain"],
         layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-color": "#ffffff", "line-opacity": 0.85, "line-width": ["match", ["get", "waterway"], "canal", 5, 3] },
+        paint: { "line-color": "#ffffff", "line-opacity": 0.95, "line-width": ["match", ["get", "waterway"], "canal", 8, 5] },
       });
       m.addLayer({
         id: "waterways",
@@ -296,8 +298,8 @@ export function MapView(props: {
         source: "waterways",
         layout: { "line-cap": "round", "line-join": "round" },
         paint: {
-          "line-color": ["match", ["get", "waterway"], "drain", "#6b5a4a", ACCENT],
-          "line-width": ["match", ["get", "waterway"], "canal", 2.6, "ditch", 1.3, 1.1],
+          "line-color": ["match", ["get", "waterway"], "canal", COLORS.canal, "ditch", COLORS.watercourse, "#6b5a4a"],
+          "line-width": ["match", ["get", "waterway"], "canal", 5, "ditch", 2.6, 1.1],
           "line-dasharray": ["match", ["get", "waterway"], "drain", ["literal", [2, 1.5]], ["literal", [1, 0]]],
         },
       });
@@ -348,10 +350,10 @@ export function MapView(props: {
         type: "circle",
         source: "outlets",
         paint: {
-          "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 2, 15, 4.5],
+          "circle-radius": ["interpolate", ["linear"], ["zoom"], 11, 2.5, 15, 5.5],
           "circle-color": "#ffffff",
-          "circle-stroke-color": ACCENT,
-          "circle-stroke-width": 1.5,
+          "circle-stroke-color": COLORS.watercourse,
+          "circle-stroke-width": 2.2,
         },
       });
       m.addSource("draw", { type: "geojson", data: EMPTY });
@@ -641,7 +643,7 @@ export function MapView(props: {
     m.setLayoutProperty("rgb", "visibility", hasRgb ? "visible" : "none");
     m.setPaintProperty("ndvi", "raster-opacity", hasNdvi ? props.layers.ndviOpacity : 0);
     for (const id of ["waterways", "waterways-casing", "outlets"]) m.setLayoutProperty(id, "visibility", props.layers.waterways ? "visible" : "none");
-    m.setLayoutProperty("commands-line", "visibility", props.layers.commands ? "visible" : "none");
+    for (const id of ["commands-line", "commands-casing"]) m.setLayoutProperty(id, "visibility", props.layers.commands ? "visible" : "none");
   }, [ready, hasRgb, hasNdvi, props.layers.ndviOpacity, props.layers.waterways, props.layers.commands]);
 
   return (
