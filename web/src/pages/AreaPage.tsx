@@ -169,7 +169,7 @@ export function AreaPage() {
     <div>
       <PageHead title="Where do you want to plan?">
         <p>
-          Fields are mapped from Sentinel-2 for one block of the Lower Chenab canal area, near Pir Mahal. Plan along a canal, draw your own outline, or take the whole block. The thin green
+          Fields are mapped from Sentinel-2 for one block of the Lower Chenab canal area, near Pir Mahal. Plan along a canal, draw your own outline, or take the whole block. The thin blue
           lines around it are the wider canal system, from OpenStreetMap.
         </p>
       </PageHead>

@@ -253,7 +253,7 @@ table.tbl tr.em td {
 .map-label {
   font: 600 11px/14px var(--font-sans);
   font-stretch: 88%;
-  color: #00692a;
+  color: var(--color-accent-deep);
   white-space: nowrap;
   pointer-events: none;
   text-shadow: 0 0 2px #fff, 0 0 2px #fff, 0 0 4px #fff;
