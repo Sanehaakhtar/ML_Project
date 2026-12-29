@@ -61,6 +61,9 @@ export const COLORS = {
   accent: "#1f5fd1",
   water: "#1f5fd1",
   waterLine: "#3d8bff",
+  // Map lines: canals blue, watercourses red, so the two are never confused.
+  canal: "#0b63f6",
+  watercourse: "#d9182b",
   wheat: "#c8961c",
   warn: "#b0412b",
   good: "#2b7444",
